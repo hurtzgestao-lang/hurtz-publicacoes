@@ -268,13 +268,14 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
   .wa2-top{display:none}.wa2 .msg{font-size:11px;padding:5px 8px}.ad-card{padding:6px}.ad-card img{width:32px}.ad-card b{font-size:11.5px}
   .scene[data-label="Funil"] .step .fill{height:48px}.scene[data-label="Funil"] .funnel{gap:8px}
 }
+@media (max-width:860px){.jbolha+div{grid-column:2 / -1}}
 </style>
 </head>
 <body>
 <div class="bg" id="bg"></div>
 <div class="grain"></div>
 <div class="glow" id="glow"></div>
-<header class="top"><img src="logo-hurtz.png" alt="Hurtz Company"><div class="count"><b id="cur">01</b> / <span id="tot">07</span></div></header>
+<header class="top"><img src="logo-hurtz.png" alt="Hurtz Company"><div class="count"><b id="cur">01</b> / <span id="tot">11</span></div></header>
 <nav class="dots" id="dots" aria-label="Seções"></nav>
 <div class="progress" id="prog"></div>
 <div class="hint" id="hint"><div class="mouse"></div>ROLE PARA AVANÇAR</div>
@@ -377,6 +378,70 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
   </div>
 </section>
 
+<section class="scene" data-label="Funil">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow in">Do anúncio ao consultório</div>
+      <h2 class="in d1">Do anúncio até o comparecimento</h2>
+      <p class="lead in d2" style="margin-top:14px">Pacientes identificadas pelo telefone, cruzando o WhatsApp com a agenda da clínica.</p>
+      <div class="prova v2 in d2"><div class="jt"><div class="jn">1</div><img class="jimg" src="img/consulta.jpg" alt=""><div><small><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Anúncio</small><b>Consulta ginecológica</b><span>a pessoa toca em "Enviar mensagem"</span></div></div><div class="jseta"></div><div class="jt"><div class="jn">2</div><div class="jbolha">Olá! Tenho interesse e gostaria de agendar uma consulta</div><div><small><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>WhatsApp</small><b>Chega já marcado com o anúncio</b><span>sabemos de qual anúncio veio</span></div></div><div class="jseta"></div><div class="jt last"><div class="jn">3</div><div class="jcrm"><small>Agenda</small><b style="font-size:12px">Atendida</b><em>consulta realizada</em></div><div><small>Agenda da clínica</small><b>Paciente compareceu</b><span>conta pro resultado do anúncio</span></div></div></div>
+    </div>
+    <div class="funnel" id="funnel">
+      <div class="step" data-w="100"><div class="fill"><b data-count="217">0</b><span>conversas no WhatsApp</span></div></div>
+      <div class="step" data-w="78"><div class="fill"><b data-count="108">0</b><span>seguiram a conversa</span></div><div class="pct">50% das conversas</div></div>
+      <div class="step" data-w="62"><div class="fill"><b data-count="11">0</b><span>consulta marcada</span></div></div>
+      <div class="step last" data-w="56"><div class="fill"><b data-count="7">0</b><span>compareceram</span></div><div class="pct">em novembro</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-label="Agendamentos">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow in">Quais viraram agendamento</div>
+      <h2 class="in d1">Os anúncios que viraram consulta</h2>
+      <p class="lead in d2">11 pacientes com consulta na agenda, identificadas pelo telefone. Já compareceram 7: 5 do anúncio de consulta e 2 do laser íntimo.</p>
+    </div>
+    <div class="hbars" data-m="5">
+      <div class="hb max in d2" data-v="5"><span>Consulta</span><div class="tr"><i></i></div><b data-count="5">0</b></div>
+      <div class="hb in d3" data-v="3"><span>Laser íntimo</span><div class="tr"><i></i></div><b data-count="3">0</b></div>
+      <div class="hb in d4" data-v="2"><span>Reposição</span><div class="tr"><i></i></div><b data-count="2">0</b></div>
+      <div class="hb in d5" data-v="1"><span>Ninfoplastia</span><div class="tr"><i></i></div><b data-count="1">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-label="Procura">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow in">O que mais procuraram</div>
+      <h2 class="in d1">Ninfoplastia liderou a procura</h2>
+      <p class="lead in d2">Conversas no WhatsApp por procedimento do anúncio.</p>
+    </div>
+    <div class="hbars" data-m="61">
+      <div class="hb max in d2" data-v="61"><span>Ninfoplastia</span><div class="tr"><i></i></div><b data-count="61">0</b></div>
+      <div class="hb in d3" data-v="44"><span>Reposição</span><div class="tr"><i></i></div><b data-count="44">0</b></div>
+      <div class="hb in d4" data-v="39"><span>Implante</span><div class="tr"><i></i></div><b data-count="39">0</b></div>
+      <div class="hb in d5" data-v="32"><span>Laser íntimo</span><div class="tr"><i></i></div><b data-count="32">0</b></div>
+      <div class="hb in d6" data-v="19"><span>Depilação</span><div class="tr"><i></i></div><b data-count="19">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-label="Campeões">
+  <div class="wrap one">
+    <div>
+      <div class="eyebrow in">Os campeões do mês</div>
+      <h2 class="in d1" style="max-width:24ch">Os melhores criativos de novembro</h2>
+    </div>
+    <div class="champs">
+      <div class="card champ tilt"><div class="rank">1</div><img class="thumb" src="img/consulta.jpg" alt="Anúncio: Consulta ginecológica"><h3>Consulta</h3><div class="sub">vídeo do Dr. Alan no consultório</div><div class="big" data-count="5" data-decimals="0" data-prefix="">0</div><div class="lbl">pacientes agendadas, e as 5 compareceram</div></div>
+      <div class="card champ tilt"><div class="rank">2</div><img class="thumb" src="img/laser.jpg" alt="Anúncio: Laser íntimo"><h3>Laser íntimo</h3><div class="sub">vídeo do Dr. Alan na clínica</div><div class="big" data-count="3" data-decimals="0" data-prefix="">0</div><div class="lbl">pacientes agendadas, 2 já compareceram</div></div>
+      <div class="card champ tilt"><div class="rank">3</div><img class="thumb" src="img/depilacao.jpg" alt="Anúncio: Depilação a laser"><h3>Depilação a laser</h3><div class="sub">vídeo "Parauapebas"</div><div class="big" data-count="7.01" data-decimals="2" data-prefix="R$ ">0</div><div class="lbl">por conversa, e 67% seguiram conversando</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="scene" data-label="Público">
   <div class="wrap">
     <div>
@@ -448,7 +513,7 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
     s.querySelectorAll('.bar i').forEach(i=>i.style.width=i.style.getPropertyValue('--w'));
     s.querySelectorAll('.split div').forEach(i=>i.style.width=i.style.getPropertyValue('--w'));
     s.querySelectorAll('.step').forEach((st,k)=>{const f=st.querySelector('.fill');f.style.transitionDelay=(.35+k*.18)+'s';f.style.width=st.dataset.w+'%'});
-    s.querySelectorAll('.hb').forEach((h,k)=>{const i=h.querySelector('i');i.style.transitionDelay=(.5+k*.12)+'s';i.style.width=(h.dataset.v/58*100)+'%'});
+    s.querySelectorAll('.hb').forEach((h,k)=>{const i=h.querySelector('i');i.style.transitionDelay=(.5+k*.12)+'s';i.style.width=(h.dataset.v/h.parentNode.dataset.m*100)+'%'});
     s.querySelectorAll('.col').forEach((c,k)=>{const b=c.querySelector('.c');b.style.transitionDelay=(.5+k*.08)+'s';b.style.height=c.dataset.h+'%'});
     const arc=s.querySelector('#igArc'); if(arc){const C=2*Math.PI*48;arc.style.strokeDasharray=(C*.65)+' '+C}
   }
