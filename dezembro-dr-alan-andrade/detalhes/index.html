@@ -88,6 +88,7 @@ main{padding:24px 28px}
 @media (max-width:1100px){.des{grid-template-columns:repeat(3,minmax(0,1fr))}.des button small{display:none}}
 @media (max-width:900px){.des{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.cvia{height:auto}.tabs{flex-wrap:wrap}.tabs button,.volta{padding:7px 11px;font-size:12px}header{padding:14px 16px}main{padding:18px 16px}.fase input{min-width:0;flex:1 1 100%}}
 @media (max-width:900px){.cv{grid-template-columns:1fr;height:auto}.lista{height:45vh}.chat{height:75vh}header{flex-wrap:wrap}.tabs{margin-left:0}}
+.l1 em{font-style:normal;font-weight:400;color:var(--pedra);margin-left:8px;font-size:12px}.ch-top .fone{margin:4px 0 6px;font-size:15px}.ch-top .fone a{color:var(--brasa-clara);text-decoration:none;font-weight:600}.corte{margin:14px 0;padding:8px 12px;border-radius:10px;background:rgba(192,96,24,.15);color:var(--brasa-clara);font-size:12px;text-align:center}.b .cit{display:block;border-left:3px solid rgba(232,228,220,.3);padding:2px 8px;margin-bottom:6px;font-size:12px;opacity:.75}.b .rea{display:inline-block;margin-left:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -98,9 +99,9 @@ main{padding:24px 28px}
 </header>
 <main>
   <section id="ia" hidden>
-    <div class="ia-top"><div><h2 id="iaTit"></h2><p><b>Fonte:</b> WhatsApp da clínica (todas as mensagens) e registro da IA da recepção, lidos em 10/12/2026. Mensagem da IA = enviada pelo sistema da IA, sem ninguém da equipe digitar. <b>Desfecho</b> = o que aconteceu na conversa, lido conversa por conversa. Nome e telefone da paciente ocultos: aparece só o primeiro nome e o final do número.</p></div></div>
+    <div class="ia-top"><div><h2 id="iaTit"></h2><p><b>Período:</b> IA no ar desde 03/12/2026 às 18h até 10/12/2026. <b>Fonte:</b> WhatsApp da clínica, conferido em três registros (servidor do WhatsApp do HurtzCRM, HurtzCRM e sistema da IA), lido em 10/12/2026. Cada conversa abre inteira, desde a primeira mensagem já registrada com a paciente. Mensagem da IA = enviada pelo sistema da IA, sem ninguém da equipe digitar. <b>Desfecho</b> = o que aconteceu na conversa, lido conversa por conversa.</p></div></div>
     <div class="des" id="des"></div>
-    <div class="fase" id="fase" style="margin-bottom:12px"><button data-f="" class="on">Todas</button><button data-f="ar">IA no ar (desde 03/12 18h)</button><button data-f="teste">Teste de 24 e 25/11</button><input id="iq" placeholder="Buscar palavra na conversa"></div>
+    <div class="fase" id="fase" style="margin-bottom:12px"><input id="iq" placeholder="Buscar nome, número ou palavra na conversa"></div>
     <div class="cv cvia">
       <div class="lista" id="ilista"></div>
       <div class="chat" id="ichat"><div class="vazio">Escolha uma conversa na lista.</div></div>
@@ -115,9 +116,9 @@ main{padding:24px 28px}
     <div class="cv">
       <div>
         <div class="filtros">
-          <input id="fq" placeholder="Buscar palavra na conversa">
+          <input id="fq" placeholder="Buscar nome, número ou palavra">
           <select id="fm"><option value="">Nov e dez</option><option value="nov">Novembro</option><option value="dez">Dezembro</option></select>
-          <select id="fa"><option value="">Quem atendeu: todos</option><option value="ia">Com a IA</option><option value="eq">Só equipe</option></select>
+          <select id="fa"><option value="">Quem atendeu: todos</option><option value="ia">Com a IA (desde 03/12)</option><option value="eq">Só equipe</option></select>
           <select id="fr"><option value="">Resultado: todos</option></select>
           <select id="fp"><option value="">Procedimento: todos</option></select>
           <select id="fo"><option value="">Origem: todas</option><option value="ad">Vieram de anúncio</option><option value="org">Sem anúncio</option></select>
@@ -133,7 +134,7 @@ main{padding:24px 28px}
 </main>
 <script src="dados.js"></script>
 <script>
-const D=window.DADOS, $=s=>document.querySelector(s);
+const D=window.DADOS, $=s=>document.querySelector(s), IA0=Date.UTC(2026,11,3,21)/1000;
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dt=t=>{const d=new Date((t-10800)*1000);return d.toISOString().slice(8,10)+'/'+d.toISOString().slice(5,7)};
 const hr=t=>new Date((t-10800)*1000).toISOString().slice(11,16);
@@ -163,40 +164,45 @@ D.ads.filter(a=>D.conv.some(c=>c.ad===a.id)).forEach(a=>$('#fad').insertAdjacent
 let sel=null;
 function lista(){
   const q=$('#fq').value.trim().toLowerCase(),m=$('#fm').value,a=$('#fa').value,r=$('#fr').value,p=$('#fp').value,o=$('#fo').value,h=$('#fh').value,ad=$('#fad').value;
-  const L=D.conv.filter(c=>(!m||c.m.includes(m))&&(!a||(a==='ia'?c.ia>0:c.ia===0))&&(!r||c.r===r)&&(!p||c.pr===p)&&(!o||(o==='ad'?c.ad:!c.ad))&&(!h||c.fh)&&(!ad||c.ad===ad)&&(!q||c.s.some(x=>x[2].toLowerCase().includes(q))));
+  const L=D.conv.filter(c=>(!m||c.m.includes(m))&&(!a||(a==='ia'?c.iaAr>0:c.iaAr===0))&&(!r||c.r===r)&&(!p||c.pr===p)&&(!o||(o==='ad'?c.ad:!c.ad))&&(!h||c.fh)&&(!ad||c.ad===ad)&&(!q||busca(c,q)));
   $('#cont').textContent=L.length+' conversas'+(a==='ia'?' com a IA':'');
-  $('#lista').innerHTML=L.map(c=>'<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+esc(c.n)+(c.f?' · final '+c.f:'')+'<span>'+dt(c.t0)+' '+hr(c.t0)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg">'+(c.ia?'<span class="tag ia">IA · '+c.ia+' msgs</span>':'')+(c.r==='Marcou'?'<span class="tag ok">Marcou'+(c.dm?' · '+esc(c.dm):'')+'</span>':(c.r?'<span class="tag">'+c.r+'</span>':''))+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.ad?'<span class="tag">Anúncio</span>':'')+(c.fh?'<span class="tag">Fora do horário</span>':'')+'</div></div>').join('');
+  $('#lista').innerHTML=L.map(c=>'<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+dt(c.t0)+' '+hr(c.t0)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg">'+(c.iaAr?'<span class="tag ia">IA · '+c.iaAr+' msgs</span>':'')+(c.r==='Marcou'?'<span class="tag ok">Marcou'+(c.dm?' · '+esc(c.dm):'')+'</span>':(c.r?'<span class="tag">'+c.r+'</span>':''))+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.ad?'<span class="tag">Anúncio</span>':'')+(c.fh?'<span class="tag">Fora do horário</span>':'')+'</div></div>').join('');
   document.querySelectorAll('.it').forEach(e=>e.onclick=()=>abrir(e.dataset.id));
 }
 function abrir(id,alvo){
   alvo=alvo||'#chat';sel=id;const c=D.conv.find(x=>x.id===id);document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
-  let h='<div class="ch-top"><b>'+esc(c.n)+(c.f?' · final '+c.f:'')+'</b><small>'+(c.adn?'Veio do anúncio: '+esc(c.adn)+' · ':'')+(c.pr||'')+(c.r?' · '+c.r:'')+(c.ia?' · IA enviou '+c.ia+' mensagens':'')+(c.iarr!=null?' · IA respondeu em '+mins(c.iarr):'')+'<br>'+esc(c.rs||'')+'</small></div><div class="ch-body">';
-  let dia='';
-  for(const [t,a,x] of c.s){const d=dt(t);if(d!==dia){dia=d;const w=SEM[new Date((t-10800)*1000).getUTCDay()];h+='<div class="dia">'+w+', '+d+'</div>';}
-    h+='<div class="b '+a+'">'+(a!=='p'?'<span class="who">'+(a==='ia'?'IA da recepção':'Equipe')+'</span>':'')+esc(x||'(mensagem sem texto)')+'<i>'+hr(t)+'</i></div>';}
+  const wa=c.fn?'https://wa.me/'+c.fn.replace(/\D/g,''):'';
+  let h='<div class="ch-top"><b>'+esc(c.nc||c.n)+'</b><div class="fone">'+(c.fn?'<a href="'+wa+'" target="_blank" rel="noopener">'+esc(c.fn)+'</a>':'Número não informado pelo WhatsApp: o contato só aparece com código interno nas três fontes')+'</div><small>'+(c.adn?'Veio do anúncio: '+esc(c.adn)+' · ':'')+(c.pr||'')+(c.r?' · '+c.r:'')+(c.iaAr?' · IA enviou '+c.iaAr+' mensagens':'')+(c.iarr!=null&&c.iaAr?' · IA respondeu em '+mins(c.iarr):'')+'<br>'+c.s.length+' mensagens desde '+dt(c.desde)+'/'+new Date((c.desde-10800)*1000).getUTCFullYear()+(c.rs?' · '+esc(c.rs):'')+'</small></div><div class="ch-body">';
+  let dia='',marcou=false;
+  for(const [t,a,x,fl] of c.s){
+    if(!marcou&&t>=INI&&c.desde<INI){marcou=true;h+='<div class="corte">A partir daqui: período do relatório (01/11 a 10/12/2026)</div>';}
+    const d=dt(t)+'/'+new Date((t-10800)*1000).getUTCFullYear();if(d!==dia){dia=d;const w=SEM[new Date((t-10800)*1000).getUTCDay()];h+='<div class="dia">'+w+', '+d+'</div>';}
+    const teste=a==='ia'&&t<IA0;
+    h+='<div class="b '+a+'">'+(a!=='p'?'<span class="who">'+(a==='ia'?(teste?'IA da recepção · teste de 24 e 25/11':'IA da recepção'):'Equipe')+'</span>':'')+(fl&&fl.q?'<span class="cit">'+esc(fl.q)+'</span>':'')+esc(x||'(mensagem sem texto)')+'<i>'+(fl&&fl.e?'editada · ':'')+(fl&&fl.d?'apagada por quem enviou · ':'')+hr(t)+'</i>'+(fl&&fl.r?'<span class="rea">'+esc(fl.r)+'</span>':'')+'</div>';}
   $(alvo).innerHTML=h+'</div>';$(alvo+' .ch-body').scrollTop=0;
 }
+const quem=c=>esc(c.nc||c.n)+'<em>'+(c.fn?esc(c.fn):'sem número')+'</em>';
+const busca=(c,q)=>{const qd=q.replace(/\D/g,'');return (c.nc||'').toLowerCase().includes(q)||(qd.length>=4&&c.fn.replace(/\D/g,'').includes(qd))||c.s.some(x=>x[2].toLowerCase().includes(q));};
+const INI=Date.UTC(2026,10,1,3)/1000;
 // conversas da IA
-const IA0=Date.UTC(2026,11,3,21)/1000;
 const mins=m=>m<1?'menos de 1 min':m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';
 const DES=[['Marcou sozinha','A IA fechou dia e período com a paciente e avisou a equipe.'],['Encaminhou para a equipe e a equipe concluiu','A IA atendeu e a equipe terminou a marcação.'],['Respondeu dúvidas','A IA respondeu valor, endereço ou como funciona.'],['Passou para humano','A IA passou para a equipe um caso que pede pessoa.'],['Paciente parou de responder','A IA respondeu e a paciente não voltou.']];
 const ROT={'Passou para humano':'Passou para a equipe','Encaminhou para a equipe e a equipe concluiu':'Equipe concluiu o que a IA encaminhou'};
 const desf=c=>c.iar&&DES.some(d=>d[0]===c.iar)?c.iar:'Respondeu dúvidas';
-const IAC=D.conv.filter(c=>c.ia>0).map(c=>Object.assign(c,{fs:c.ia1>=IA0?'ar':'teste',de:desf(c)})).sort((a,b)=>b.ia1-a.ia1);
+const IAC=D.conv.filter(c=>c.iaAr>0).map(c=>Object.assign(c,{de:desf(c)})).sort((a,b)=>b.ia1-a.ia1);
 let iaF='',iaD='';
 function iaLista(){
   const q=$('#iq').value.trim().toLowerCase();
-  const B=IAC.filter(c=>(!iaF||c.fs===iaF)&&(!q||c.s.some(x=>x[2].toLowerCase().includes(q))));
-  $('#iaTit').textContent=B.length+' conversas em que a IA respondeu'+(iaF==='ar'?', de 03/12 18h a 10/12':iaF==='teste'?', em 24 e 25/11':', de 24/11 a 10/12/2026');
+  const B=IAC.filter(c=>!q||busca(c,q));
+  $('#iaTit').textContent=B.length+' conversas em que a IA respondeu, de 03/12 18h a 10/12/2026';
   $('#des').innerHTML='<button data-d="" class="'+(iaD?'':'on')+'"><b>'+B.length+'</b>Todas</button>'+DES.map(([k,t])=>'<button data-d="'+k+'" class="'+(k==='Marcou sozinha'?'ok ':'')+(iaD===k?'on':'')+'"><b>'+B.filter(c=>c.de===k).length+'</b>'+(ROT[k]||k)+'<small>'+t+'</small></button>').join('');
   document.querySelectorAll('#des button').forEach(b=>b.onclick=()=>{iaD=b.dataset.d;iaLista();});
   const L=B.filter(c=>!iaD||c.de===iaD);let h='',dia='';
   for(const c of L){const d=dt(c.ia1);if(d!==dia){dia=d;h+='<div class="gd">'+SEM[new Date((c.ia1-10800)*1000).getUTCDay()]+', '+d+' · '+L.filter(x=>dt(x.ia1)===d).length+'</div>';}
-    h+='<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+esc(c.n)+(c.f?' · final '+c.f:'')+'<span>'+hr(c.ia1)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg"><span class="tag '+(c.de==='Marcou sozinha'?'ok':'ia')+'">'+(ROT[c.de]||c.de)+(c.de==='Marcou sozinha'&&c.dm?' · '+esc(c.dm):'')+'</span>'+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.iarr!=null&&c.iarr<=15?'<span class="tag rap">Respondeu em '+mins(c.iarr)+'</span>':'')+'<span class="tag">'+c.ia+' msgs da IA</span>'+(c.ad?'<span class="tag">Anúncio</span>':'')+'</div></div>';}
+    h+='<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+hr(c.ia1)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg"><span class="tag '+(c.de==='Marcou sozinha'?'ok':'ia')+'">'+(ROT[c.de]||c.de)+(c.de==='Marcou sozinha'&&c.dm?' · '+esc(c.dm):'')+'</span>'+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.iarr!=null&&c.iarr<=15?'<span class="tag rap">Respondeu em '+mins(c.iarr)+'</span>':'')+'<span class="tag">'+c.iaAr+' msgs da IA</span>'+(c.ad?'<span class="tag">Anúncio</span>':'')+'</div></div>';}
   $('#ilista').innerHTML=h||'<div class="vazio">Nenhuma conversa com esse filtro.</div>';
   document.querySelectorAll('#ilista .it').forEach(e=>e.onclick=()=>{abrir(e.dataset.id,'#ichat');document.querySelectorAll('#ilista .it').forEach(x=>x.classList.toggle('on',x.dataset.id===e.dataset.id));});
 }
-document.querySelectorAll('#fase button').forEach(b=>b.onclick=()=>{iaF=b.dataset.f;document.querySelectorAll('#fase button').forEach(x=>x.classList.toggle('on',x===b));iaLista();});
 $('#iq').addEventListener('input',iaLista);
 ['#fq','#fm','#fa','#fr','#fp','#fo','#fh','#fad'].forEach(s=>$(s).addEventListener(s==='#fq'?'input':'change',lista));
 const ini=new URLSearchParams(location.hash.split('?')[1]||'');
