@@ -269,7 +269,7 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .ia-msg{background:#4a2a12!important;border:1px solid rgba(226,168,122,.35)}
 .scene[data-label="Exemplo"] .wa-print{width:340px;max-width:none;margin-top:0;max-height:calc(100vh - 190px);overflow:hidden;position:relative}.scene[data-label="Exemplo"] .wa-print:after{content:'';position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#0b141a)}
 .scene[data-label="Noite"] .cols{height:200px}.scene[data-label="Noite"] .col .k{font-size:11px}
-.stage{transition:opacity .7s}.formando .stage,.formando .dots,.formando .hint{opacity:0}#enx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.stage,.top,.secs,.dots,.progress{transition:opacity 1s}.formando .stage,.formando .dots,.formando .hint,.formando .top,.formando .secs,.formando .progress{opacity:0!important}#enx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 .secs{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:22;display:flex;gap:4px;background:rgba(24,22,20,.6);backdrop-filter:blur(10px);border:1px solid rgba(232,228,220,.1);border-radius:999px;padding:4px}
 .secs a{font-size:12px;font-weight:700;color:var(--areia);text-decoration:none;padding:7px 13px;border-radius:999px;white-space:nowrap}
 .secs a:hover{color:var(--off)}.secs a.on{background:var(--brasa);color:var(--off)}
@@ -426,56 +426,87 @@ a.ir:hover{border-color:var(--brasa-clara)}
   void document.body.offsetWidth; setTimeout(()=>go(start),60);
 })();
 </script>
-<script>// Entrada vinda da página inicial: o enxame chega espalhado, gira e forma a primeira tela (título + círculo).
+<script>// Entrada vinda da página inicial: o enxame continua girando de onde parou e forma a primeira tela inteira
+// (cada palavra na posição e cor reais, número final e círculo preenchido). Depois a tela real aparece por baixo.
 (() => {
-  let veio = false; try { veio = sessionStorage.getItem('enxame') === '1'; sessionStorage.removeItem('enxame'); } catch (_) {}
+  let ini = null; try { const v = sessionStorage.getItem('enxame'); sessionStorage.removeItem('enxame'); if (v) ini = JSON.parse(v); } catch (_) {}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!veio || reduce || (parseInt(location.hash.slice(1)) || 1) !== 1) return;
+  if (!Array.isArray(ini) || !ini.length || reduce || (parseInt(location.hash.slice(1)) || 1) !== 1) return;
   document.body.classList.add('formando');
   const cv = document.createElement('canvas'); cv.id = 'enx'; document.body.appendChild(cv);
   const ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const OFF = [245, 242, 236], BR = [192, 96, 24], BRC = [226, 168, 122];
-  const N = W < 640 ? 1500 : 2800;
-  // começam espalhadas pela tela, como saíram da página inicial
-  const P = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: OFF, s: 1.6 }));
-  const t0 = performance.now(); let alvos = false, fim = 0;
+  const COR = [[245, 242, 236], [192, 96, 24], [226, 168, 122]];
+  const P = ini.map(([x, y, vx, vy, c]) => ({ x, y, vx, vy, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: COR[c] || COR[0], s: 1.6, al: .85 }));
+  const t0 = performance.now(); let alvos = false, fim = 0, pronto = 0, NPRONTO = 0;
 
+  const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function desenhar(cena) {
+    const A = document.createElement('canvas'), B = document.createElement('canvas'); A.width = B.width = W; A.height = B.height = H;
+    const a = A.getContext('2d'), b = B.getContext('2d');
+    // formas: círculo preenchido do número, anéis e selos
+    cena.querySelectorAll('.orb .core').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#C06018'; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.fill(); });
+    cena.querySelectorAll('.orb .ring').forEach(el => { const r = el.getBoundingClientRect(); b.strokeStyle = '#E2A87A'; b.lineWidth = 2; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.stroke(); });
+    cena.querySelectorAll('.selos span').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, r.height / 2) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
+    // texto: palavra por palavra, na posição real, com a fonte e a cor do elemento
+    const contadores = new Set(cena.querySelectorAll('[data-count]'));
+    const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      const el = n.parentElement; if (!el || contadores.has(el) || el.closest('svg')) continue;
+      const st = getComputedStyle(el); if (st.visibility === 'hidden' || st.display === 'none') continue;
+      a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle'; a.textAlign = 'left';
+      if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+      const up = st.textTransform === 'uppercase', re = /\S+/g; let m;
+      while ((m = re.exec(n.data))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const r = rg.getClientRects()[0]; if (!r || !r.width) continue; a.fillText(up ? m[0].toUpperCase() : m[0], r.left, r.top + r.height / 2); }
+    }
+    // números que contam: desenha o valor final
+    contadores.forEach(el => { const st = getComputedStyle(el), r = el.getBoundingClientRect(), d = +(el.dataset.decimals || 0);
+      const txt = (el.dataset.prefix || '') + fmt(parseFloat(el.dataset.count), d) + (el.dataset.suffix || '');
+      a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle';
+      if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+      const cx = st.textAlign === 'center' || getComputedStyle(el.parentElement).textAlign === 'center'; a.textAlign = cx ? 'center' : 'left';
+      a.fillText(txt, cx ? r.left + r.width / 2 : r.left, r.top + r.height / 2); });
+    return [a.getImageData(0, 0, W, H).data, b.getImageData(0, 0, W, H).data];
+  }
   function amostrar() {
-    const cena = document.querySelector('.scene'), h1 = cena.querySelector('h1'), core = cena.querySelector('.orb .core'), pts = [], cor = [];
-    const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
-    if (h1) { const st = getComputedStyle(h1), r = h1.getBoundingClientRect(), fs = parseFloat(st.fontSize) * (r.height / (h1.offsetHeight || r.height));
-      const linhas = h1.innerText.split('\n').filter(Boolean), lh = r.height / linhas.length;
-      o.font = st.fontWeight + ' ' + fs + 'px ' + st.fontFamily; o.fillStyle = '#fff'; o.textBaseline = 'middle'; o.textAlign = 'left';
-      linhas.forEach((l, i) => o.fillText(l, r.left, r.top + lh * (i + .5))); }
-    if (core) { const r = core.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, rr = r.width / 2;
-      o.fillStyle = '#c06018'; o.beginPath(); o.arc(cx, cy, rr, 0, 6.29); o.arc(cx, cy, rr - Math.max(6, rr * .1), 0, 6.29, true); o.fill(); }
-    const d = o.getImageData(0, 0, W, H).data; let cheios = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 140) cheios += 4;
-    const gap = Math.max(2, Math.round(Math.sqrt(cheios / N)));
-    for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) { const k = (y * W + x) * 4; if (d[k + 3] > 140) { pts.push([x, y]); cor.push(d[k + 2] < 100); } }
-    const ord = pts.map((_, i) => i).sort(() => Math.random() - .5);
-    P.forEach((p, i) => { const j = ord[i % ord.length]; if (j === undefined) return; p.tx = pts[j][0]; p.ty = pts[j][1]; p.c = cor[j] ? (Math.random() < .5 ? BR : BRC) : (Math.random() < .1 ? BRC : OFF); p.s = gap * (.5 + Math.random() * .25); });
-    alvos = true;
+    const cena = document.querySelector('.scene'), [dt, ds] = desenhar(cena);
+    const conta = d => { let c = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 110) c += 4; return c; };
+    const ORC = W < 640 ? 4200 : 8500, ct = conta(dt), cs = conta(ds);
+    const gt = Math.max(2, Math.ceil(Math.sqrt(ct / (ORC * .62)))), gs = Math.max(3, Math.ceil(Math.sqrt(cs / (ORC * .38))));
+    const pts = [];
+    const pega = (d, g, tipo) => { for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) { const k = (y * W + x) * 4; if (d[k + 3] > 110) pts.push([x, y, d[k], d[k + 1], d[k + 2], g, tipo]); } };
+    pega(ds, gs, 0); pega(dt, gt, 1);
+    // mais partículas do que vieram da página inicial: as novas nascem junto das que já giram
+    while (P.length < pts.length) { const o = P[(Math.random() * ini.length) | 0]; P.push({ ...o, x: o.x + (Math.random() - .5) * 30, y: o.y + (Math.random() - .5) * 30, a: Math.random() * 6.28, d: Math.random(), al: 0 }); }
+    const ord = pts.map((_, i) => i); for (let i = ord.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [ord[i], ord[j]] = [ord[j], ord[i]]; }
+    P.forEach((p, i) => { if (i >= pts.length) { p.tx = null; p.sobra = 1; return; } const q = pts[ord[i]]; p.tx = q[0]; p.ty = q[1]; p.c = [q[2], q[3], q[4]]; p.s = q[5] * (q[6] ? .85 : .75); p.tp = q[6]; });
+    P.sort((x, y) => (x.tp || 0) - (y.tp || 0)); // texto por cima do círculo
+    NPRONTO = Math.min(P.length, pts.length); alvos = true;
   }
   function quadro(now) {
     const t = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
-    if (!alvos && t > 1.25) amostrar();
-    const cx = W / 2, cy = H / 2;
-    const e0 = alvos ? Math.min(1, (t - 1.25) / 1.1) : 0;
-    let longe = 0;
+    if (!alvos && t > 1.3) amostrar();
+    const cx = W / 2, cy = H / 2, e0 = alvos ? Math.min(1, (t - 1.3) / 1.2) : 0;
+    let perto = 0;
     for (const p of P) {
       const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) + 1;
       const ox = -dy / dist * 2 - dx / dist * .25 + Math.sin(t * 1.6 + p.a) * .6, oy = dx / dist * 2 - dy / dist * .25 + Math.cos(t * 1.4 + p.a) * .6;
       const e = p.tx === null ? 0 : Math.max(0, Math.min(1, (e0 - p.d * .3) / .7)), ee = e * e * (3 - 2 * e);
-      const ax = (1 - ee) * ox * .3 + (p.tx === null ? 0 : ee * (p.tx - p.x) * .1), ay = (1 - ee) * oy * .3 + (p.ty === null ? 0 : ee * (p.ty - p.y) * .1);
-      p.vx = p.vx * (.8 + .1 * (1 - ee)) + ax; p.vy = p.vy * (.8 + .1 * (1 - ee)) + ay; p.x += p.vx; p.y += p.vy;
-      if (p.tx !== null && Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 3) longe++;
-      const al = fim ? Math.max(0, 1 - (now - fim) / 700) : 1;
-      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (.85 * al) + ')'; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+      let ax = (1 - ee) * ox * .3, ay = (1 - ee) * oy * .3;
+      if (p.tx !== null) { ax += ee * (p.tx - p.x) * .12; ay += ee * (p.ty - p.y) * .12; }
+      const amort = ee > .98 ? .6 : .9 - .12 * ee;
+      p.vx = p.vx * amort + ax; p.vy = p.vy * amort + ay; p.x += p.vx; p.y += p.vy;
+      if (p.tx !== null && Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 1.5) perto++;
+      p.al += ((p.sobra && alvos ? 0 : .95) - p.al) * .06;
+      const al = p.al * (fim ? Math.max(0, 1 - (now - fim) / 950) : 1);
+      if (al < .02) continue;
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + al + ')'; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
     }
-    // formado: a tela real aparece por baixo e o enxame some
-    if (alvos && !fim && (longe < N * .04 || t > 3.6)) { fim = now; document.body.classList.remove('formando'); }
-    if (fim && now - fim > 750) { cv.remove(); return; }
+    // formado: a tela real aparece por baixo das partículas e elas somem
+    if (alvos && !pronto && perto > NPRONTO * .9) pronto = now;
+    if (alvos && !fim && ((pronto && now - pronto > 650) || t > 5)) { fim = now; document.body.classList.remove('formando'); }
+    if (fim && now - fim > 1000) { cv.remove(); return; }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
