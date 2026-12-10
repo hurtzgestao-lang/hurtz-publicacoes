@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Dr. Alan Andrade | Novembro e dezembro 2026</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="prefetch" href="dezembro/"><link rel="prefetch" href="novembro/"><link rel="prefetch" href="ia/">
+<script type="speculationrules">{"prerender":[{"source":"list","urls":["dezembro/","novembro/","ia/"],"eagerness":"immediate"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--carvao:#181614;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;--brasa:#C06018;--brasa-clara:#E2A87A}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,7 +24,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lead{font-size:17px;color:var(--areia);text-align:center;max-width:60ch;line-height:1.5}
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:22px;margin-top:38px;pointer-events:auto}
-.pick{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;border-radius:24px;text-decoration:none;color:var(--off);background:linear-gradient(180deg,rgba(61,58,54,.62),rgba(37,34,31,.72));border:1px solid rgba(232,228,220,.12);backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.pick{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;border-radius:24px;text-decoration:none;color:var(--off);background:linear-gradient(180deg,rgba(55,52,48,.92),rgba(34,31,28,.94));border:1px solid rgba(232,228,220,.12);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
 .pick:hover,.pick:focus-visible{transform:translateY(-6px) scale(1.02);border-color:rgba(226,168,122,.6);box-shadow:0 20px 60px -20px rgba(192,96,24,.55);outline:none}
 .pick .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pedra);font-weight:600}
 .pick b{font-size:30px;font-weight:800;letter-spacing:-.02em}
@@ -83,8 +85,8 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     return pts.slice(0, META * 1.3);
   }
   // borda arredondada dos botões (superelipse)
-  function borda(b, t) {
-    const r = b.el.getBoundingClientRect(), a = r.width / 2 + 3, bb = r.height / 2 + 3, c = Math.cos(t), s = Math.sin(t), n = 10;
+  function borda(b, t, r) {
+    const a = r.width / 2 + 3, bb = r.height / 2 + 3, c = Math.cos(t), s = Math.sin(t), n = 10;
     return [r.left + r.width / 2 + a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), r.top + r.height / 2 + bb * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)];
   }
   function montar(inicio) {
@@ -135,7 +137,7 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
       b.hover += ((b.el.matches(':hover,:focus-visible') ? 1 : 0) - b.hover) * .12;
       for (const q of b.q) {
         q.t += q.v * (1 + b.hover * 3.5);
-        const [x, y] = borda(b, q.t); const o = q.o * (1 + b.hover * 2.5);
+        const [x, y] = borda(b, q.t, r); const o = q.o * (1 + b.hover * 2.5);
         const nx = x - (r.left + r.width / 2), ny = y - (r.top + r.height / 2), nd = Math.hypot(nx, ny) + 1;
         ctx.fillStyle = 'rgba(' + (b.k === 2 ? '226,168,122' : '245,242,236') + ',' + (vis * (.35 + b.hover * .55)) + ')';
         ctx.fillRect(x + nx / nd * o - q.s / 2, y + ny / nd * o - q.s / 2, q.s, q.s);

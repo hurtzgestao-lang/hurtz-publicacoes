@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Dezembro | Dr. Alan Andrade</title>
 <link rel="icon" type="image/png" href="../favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --carvao:#181614;--carvao2:#211e1b;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;
@@ -269,7 +269,7 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .ia-msg{background:#4a2a12!important;border:1px solid rgba(226,168,122,.35)}
 .scene[data-label="Exemplo"] .wa-print{width:340px;max-width:none;margin-top:0;max-height:calc(100vh - 190px);overflow:hidden;position:relative}.scene[data-label="Exemplo"] .wa-print:after{content:'';position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#0b141a)}
 .scene[data-label="Noite"] .cols{height:200px}.scene[data-label="Noite"] .col .k{font-size:11px}
-.stage,.top,.secs,.dots,.progress{transition:opacity 1s}.formando .stage,.formando .dots,.formando .hint,.formando .top,.formando .secs,.formando .progress{opacity:0!important}#enx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+#enx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;transition:opacity 1s ease;background:radial-gradient(1200px 700px at 50% 30%,rgba(192,96,24,.13),transparent 60%),#181614}.semtrans .scene,.semtrans .scene *{transition:none!important}.semtrans:not(.mostra) *{animation-play-state:paused!important}
 .secs{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:22;display:flex;gap:4px;background:rgba(24,22,20,.6);backdrop-filter:blur(10px);border:1px solid rgba(232,228,220,.1);border-radius:999px;padding:4px}
 .secs a{font-size:12px;font-weight:700;color:var(--areia);text-decoration:none;padding:7px 13px;border-radius:999px;white-space:nowrap}
 .secs a:hover{color:var(--off)}.secs a.on{background:var(--brasa);color:var(--off)}
@@ -428,66 +428,86 @@ a.ir:hover{border-color:var(--brasa-clara)}
 </script>
 <script>// Entrada vinda da página inicial: o enxame continua girando de onde parou e forma a primeira tela inteira
 // (cada palavra na posição e cor reais, número final e círculo preenchido). Depois a tela real aparece por baixo.
+// Desempenho: a tela real fica pronta por baixo sem animação (coberta pelo canvas), a amostragem é dividida em
+// quadros, o desenho é agrupado por cor e a revelação é só a opacidade do canvas.
 (() => {
+  // página pré-carregada pela inicial: só começa quando o visitante chega de fato (clique)
+  if (document.prerendering) { document.addEventListener('prerenderingchange', iniciar, { once: true }); return; }
+  iniciar();
+  function iniciar() {
   let ini = null; try { const v = sessionStorage.getItem('enxame'); sessionStorage.removeItem('enxame'); if (v) ini = JSON.parse(v); } catch (_) {}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!Array.isArray(ini) || !ini.length || reduce || (parseInt(location.hash.slice(1)) || 1) !== 1) return;
-  document.body.classList.add('formando');
+  const DBG = (() => { try { return localStorage.getItem('enxdbg') === '1'; } catch (_) { return false; } })(), FR = []; if (DBG) window.__FRL = FR;
+  const LOAF = []; if (DBG && window.PerformanceObserver) try { new PerformanceObserver(l => l.getEntries().forEach(e => LOAF.push({ t: Math.round(e.startTime - performance.now() + (performance.now() - (window.__t0 || 0))), dur: Math.round(e.duration), blk: Math.round(e.blockingDuration), render: Math.round(e.renderStart ? e.startTime + e.duration - e.renderStart : 0), estilo: Math.round(e.styleAndLayoutStart ? e.startTime + e.duration - e.styleAndLayoutStart : 0), scripts: (e.scripts || []).map(x => (x.sourceURL || '').split('/').slice(-2).join('/') + ':' + x.invoker + ':' + Math.round(x.duration) + ':' + x.sourceFunctionName + '@' + x.sourceCharPosition).join(' | ') }))).observe({ type: 'long-animation-frame', buffered: true }); } catch (_) {}
+  document.body.classList.add('semtrans');
   const cv = document.createElement('canvas'); cv.id = 'enx'; document.body.appendChild(cv);
-  const ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  const ctx = cv.getContext('2d', { alpha: true }), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  const ES = W >= 640 ? .5 : 1, SW = Math.ceil(W * ES), SH = Math.ceil(H * ES);
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const COR = [[245, 242, 236], [192, 96, 24], [226, 168, 122]];
-  const P = ini.map(([x, y, vx, vy, c]) => ({ x, y, vx, vy, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: COR[c] || COR[0], s: 1.6, al: .85 }));
-  const t0 = performance.now(); let alvos = false, fim = 0, pronto = 0, NPRONTO = 0;
-
+  let P = ini.map(([x, y, vx, vy, c]) => ({ x, y, vx, vy, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: COR[c] || COR[0], s: 1.6, al: .85, tp: 0, sobra: 0 }));
+  const t0 = performance.now(); let fase = 0, alvos = false, fim = 0, pronto = 0, NPRONTO = 0, tConv = 0, A, B, dt, ds;
   const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  function desenhar(cena) {
-    const A = document.createElement('canvas'), B = document.createElement('canvas'); A.width = B.width = W; A.height = B.height = H;
-    const a = A.getContext('2d'), b = B.getContext('2d');
-    // formas: círculo preenchido do número, anéis e selos
+
+  // agrupa partículas por cor (paleta reduzida) para desenhar com poucas trocas de estilo
+  let GR = [];
+  function agrupar() { const m = new Map(); for (const p of P) { const r = p.c[0] >> 4 << 4, g = p.c[1] >> 4 << 4, b = p.c[2] >> 4 << 4, k = r << 16 | g << 8 | b; let o = m.get(k); if (!o) m.set(k, o = { cor: 'rgb(' + r + ',' + g + ',' + b + ')', L: [], tp: p.tp }); o.L.push(p); }
+    GR = [...m.values()].sort((x, y) => x.tp - y.tp); }
+  agrupar();
+
+  // etapa 1: desenha a tela real (já parada por baixo) em dois canvases fora da tela
+  function desenhar() {
+    const cena = document.querySelector('.scene');
+    A = document.createElement('canvas'); B = document.createElement('canvas'); A.width = B.width = SW; A.height = B.height = SH;
+    const a = A.getContext('2d', { willReadFrequently: true }), b = B.getContext('2d', { willReadFrequently: true }); a.scale(ES, ES); b.scale(ES, ES);
     cena.querySelectorAll('.orb .core').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#C06018'; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.fill(); });
     cena.querySelectorAll('.orb .ring').forEach(el => { const r = el.getBoundingClientRect(); b.strokeStyle = '#E2A87A'; b.lineWidth = 2; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.stroke(); });
-    cena.querySelectorAll('.selos span').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, r.height / 2) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
-    // texto: palavra por palavra, na posição real, com a fonte e a cor do elemento
+    cena.querySelectorAll('.selos span, .eyebrow b').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = el.tagName === 'B' ? '#C06018' : '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, Math.min(r.height / 2, 8)) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
     const contadores = new Set(cena.querySelectorAll('[data-count]'));
-    const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
+    const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT), rg = document.createRange();
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-      const el = n.parentElement; if (!el || contadores.has(el) || el.closest('svg')) continue;
+      const el = n.parentElement; if (!el || contadores.has(el) || el.closest('svg') || !n.data.trim()) continue;
       const st = getComputedStyle(el); if (st.visibility === 'hidden' || st.display === 'none') continue;
       a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle'; a.textAlign = 'left';
       if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
       const up = st.textTransform === 'uppercase', re = /\S+/g; let m;
-      while ((m = re.exec(n.data))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+      while ((m = re.exec(n.data))) { rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
         const r = rg.getClientRects()[0]; if (!r || !r.width) continue; a.fillText(up ? m[0].toUpperCase() : m[0], r.left, r.top + r.height / 2); }
     }
-    // números que contam: desenha o valor final
+    rg.detach && rg.detach();
     contadores.forEach(el => { const st = getComputedStyle(el), r = el.getBoundingClientRect(), d = +(el.dataset.decimals || 0);
       const txt = (el.dataset.prefix || '') + fmt(parseFloat(el.dataset.count), d) + (el.dataset.suffix || '');
       a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle';
       if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
       const cx = st.textAlign === 'center' || getComputedStyle(el.parentElement).textAlign === 'center'; a.textAlign = cx ? 'center' : 'left';
       a.fillText(txt, cx ? r.left + r.width / 2 : r.left, r.top + r.height / 2); });
-    return [a.getImageData(0, 0, W, H).data, b.getImageData(0, 0, W, H).data];
   }
-  function amostrar() {
-    const cena = document.querySelector('.scene'), [dt, ds] = desenhar(cena);
-    const conta = d => { let c = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 110) c += 4; return c; };
+  // etapa 2: lê os pixels
+  function ler() { dt = A.getContext('2d').getImageData(0, 0, SW, SH).data; ds = B.getContext('2d').getImageData(0, 0, SW, SH).data; A.width = A.height = B.width = B.height = 0; }
+  // etapa 3: escolhe os pontos e dá um destino para cada partícula
+  function distribuir() {
+    const conta = d => { let c = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 110) c += 4; return c / (ES * ES); };
     const ORC = W < 640 ? 4200 : 8500, ct = conta(dt), cs = conta(ds);
     const gt = Math.max(2, Math.ceil(Math.sqrt(ct / (ORC * .62)))), gs = Math.max(3, Math.ceil(Math.sqrt(cs / (ORC * .38))));
     const pts = [];
-    const pega = (d, g, tipo) => { for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) { const k = (y * W + x) * 4; if (d[k + 3] > 110) pts.push([x, y, d[k], d[k + 1], d[k + 2], g, tipo]); } };
+    const pega = (d, g, tipo) => { const st = Math.max(1, Math.round(g * ES)), gg = st / ES; for (let y = 0; y < SH; y += st) for (let x = 0; x < SW; x += st) { const k = (y * SW + x) * 4; if (d[k + 3] > 110) pts.push([x / ES, y / ES, d[k], d[k + 1], d[k + 2], gg, tipo]); } };
     pega(ds, gs, 0); pega(dt, gt, 1);
-    // mais partículas do que vieram da página inicial: as novas nascem junto das que já giram
-    while (P.length < pts.length) { const o = P[(Math.random() * ini.length) | 0]; P.push({ ...o, x: o.x + (Math.random() - .5) * 30, y: o.y + (Math.random() - .5) * 30, a: Math.random() * 6.28, d: Math.random(), al: 0 }); }
+    while (P.length < pts.length) { const o = P[(Math.random() * ini.length) | 0]; P.push({ x: o.x + (Math.random() - .5) * 30, y: o.y + (Math.random() - .5) * 30, vx: o.vx, vy: o.vy, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: o.c, s: o.s, al: 0, tp: 0, sobra: 0 }); }
     const ord = pts.map((_, i) => i); for (let i = ord.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [ord[i], ord[j]] = [ord[j], ord[i]]; }
     P.forEach((p, i) => { if (i >= pts.length) { p.tx = null; p.sobra = 1; return; } const q = pts[ord[i]]; p.tx = q[0]; p.ty = q[1]; p.c = [q[2], q[3], q[4]]; p.s = q[5] * (q[6] ? .85 : .75); p.tp = q[6]; });
-    P.sort((x, y) => (x.tp || 0) - (y.tp || 0)); // texto por cima do círculo
-    NPRONTO = Math.min(P.length, pts.length); alvos = true;
+    NPRONTO = Math.min(P.length, pts.length); agrupar(); alvos = true;
   }
+
   function quadro(now) {
-    const t = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
-    if (!alvos && t > 1.3) amostrar();
-    const cx = W / 2, cy = H / 2, e0 = alvos ? Math.min(1, (t - 1.3) / 1.2) : 0;
+    if (DBG) FR.push([Math.round(now - t0), Math.round(now - (FR.ult || now))]), FR.ult = now;
+    const t = (now - t0) / 1000, Q0 = performance.now(); let Q1 = 0, Q2 = 0;
+    // amostragem em 3 quadros, depois que a tela real assentou e a fonte carregou
+    if (fase === 0 && !(DBG && localStorage.getItem('enxsem') === 'amostra') && t > .2 && document.querySelector('.scene.active') && (!document.fonts || document.fonts.status === 'loaded')) { fase = 1; const q = performance.now(); desenhar(); FR.d1 = Math.round(performance.now() - q); }
+    else if (fase === 1) { fase = 2; const q = performance.now(); ler(); FR.d2 = Math.round(performance.now() - q); }
+    else if (fase === 2) { fase = 3; const q = performance.now(); distribuir(); FR.d3 = Math.round(performance.now() - q); tConv = Math.max(t, 1.0); }
+    Q1 = performance.now();
+    const cx = W / 2, cy = H / 2, e0 = alvos && t > tConv ? Math.min(1, (t - tConv) / 1.2) : 0;
     let perto = 0;
     for (const p of P) {
       const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) + 1;
@@ -499,17 +519,25 @@ a.ir:hover{border-color:var(--brasa-clara)}
       p.vx = p.vx * amort + ax; p.vy = p.vy * amort + ay; p.x += p.vx; p.y += p.vy;
       if (p.tx !== null && Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 1.5) perto++;
       p.al += ((p.sobra && alvos ? 0 : .95) - p.al) * .06;
-      const al = p.al * (fim ? Math.max(0, 1 - (now - fim) / 950) : 1);
-      if (al < .02) continue;
-      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + al + ')'; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
     }
-    // formado: a tela real aparece por baixo das partículas e elas somem
+    Q2 = performance.now();
+    // desenho agrupado: uma troca de cor por grupo, três níveis de transparência
+    ctx.clearRect(0, 0, W, H);
+    for (const g of GR) {
+      ctx.fillStyle = g.cor; let ga = -1;
+      for (const p of g.L) { if (p.al < .1) continue; const a = p.al > .7 ? .92 : p.al > .4 ? .6 : .3; if (a !== ga) { ctx.globalAlpha = ga = a; } const h = p.s / 2; ctx.fillRect(p.x - h, p.y - h, p.s, p.s); }
+    }
+    ctx.globalAlpha = 1;
+    if (DBG && (performance.now() - Q0 > 40 || (pronto && !FR.mp && (FR.mp = 1)))) (FR.br = FR.br || []).push([Math.round(t*1000), fase, Math.round(Q1-Q0), Math.round(Q2-Q1), Math.round(performance.now()-Q2), P.length, GR.length].join('/'));
+    // formado: segura um instante e some (só a opacidade do canvas, a tela real já está por baixo)
     if (alvos && !pronto && perto > NPRONTO * .9) pronto = now;
-    if (alvos && !fim && ((pronto && now - pronto > 650) || t > 5)) { fim = now; document.body.classList.remove('formando'); }
-    if (fim && now - fim > 1000) { cv.remove(); return; }
+    // a página real volta a ser pintada enquanto o enxame está parado e cobrindo tudo
+    if (alvos && !fim && ((pronto && now - pronto > 650) || t > 5)) { fim = now; FR.fim = Math.round(t * 1000); FR.pr = Math.round(pronto - t0); document.body.classList.add('mostra'); cv.style.opacity = 0; }
+    if (fim && now - fim > 1050) { cv.remove(); A = B = dt = ds = null; document.body.classList.remove('semtrans', 'mostra'); if (DBG) window.__FR = { FR, br: FR.br, fimT: FR.fim, prT: FR.pr, LOAF, t0, etapas: [FR.d1, FR.d2, FR.d3], nav: performance.getEntriesByType('navigation')[0].toJSON() }; return; }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
+}
 })();
 </script>
 </body>
