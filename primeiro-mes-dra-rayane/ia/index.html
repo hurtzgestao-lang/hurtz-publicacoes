@@ -443,11 +443,11 @@ a.ir:hover{border-color:var(--brasa-clara)}
     const a = CTXA = A.getContext('2d', { willReadFrequently: true }), b = B.getContext('2d', { willReadFrequently: true }); a.scale(ES, ES); b.scale(ES, ES);
     cena.querySelectorAll('.orb .core').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#C06018'; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.fill(); });
     cena.querySelectorAll('.orb .ring').forEach(el => { const r = el.getBoundingClientRect(); b.strokeStyle = '#E2A87A'; b.lineWidth = 2; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.stroke(); });
-    // só o que é grande vira enxame (título, número, círculo); texto pequeno e selos aparecem pela página real, por baixo
+    cena.querySelectorAll('.selos span, .eyebrow b').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = el.tagName === 'B' ? '#C06018' : '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, Math.min(r.height / 2, 8)) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
     const contadores = new Set(cena.querySelectorAll('[data-count]'));
     FILA = []; const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
-    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const el = n.parentElement; if (el && !contadores.has(el) && !el.closest('svg') && n.data.trim() && parseFloat(estilo(el).fontSize) >= 30) FILA.push(n); }
-    contadores.forEach(el => { if (parseFloat(estilo(el).fontSize) >= 30) FILA.push(el); });
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const el = n.parentElement; if (el && !contadores.has(el) && !el.closest('svg') && n.data.trim()) FILA.push(n); }
+    contadores.forEach(el => FILA.push(el));
   }
   function desenharPasso(limite) {
     const a = CTXA, rg = document.createRange(), q0 = performance.now();
