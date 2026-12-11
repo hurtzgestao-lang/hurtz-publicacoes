@@ -363,7 +363,7 @@ a.ir:hover{border-color:var(--brasa-clara)}
     const to=parseFloat(el.dataset.count),d=+(el.dataset.decimals||0),p=el.dataset.prefix||'',s=el.dataset.suffix||'';
     if(reduce){el.textContent=p+fmt(to,d)+s;return}
     const t0=performance.now(),dur=1400,delay=450;
-    const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=1-Math.pow(1-k,3);el.textContent=p+fmt(to*e,d)+s;if(k<1)el._raf=requestAnimationFrame(tick)};
+    const tick=t=>{if(document.body.classList.contains('semtrans')){el.textContent=p+fmt(to,d)+s;return}const k=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=1-Math.pow(1-k,3);el.textContent=p+fmt(to*e,d)+s;if(k<1)el._raf=requestAnimationFrame(tick)};
     cancelAnimationFrame(el._raf);el._raf=requestAnimationFrame(tick);
   }
   function enter(s){
@@ -453,43 +453,52 @@ a.ir:hover{border-color:var(--brasa-clara)}
     GR = [...m.values()].sort((x, y) => x.tp - y.tp); }
   agrupar();
 
-  // etapa 1: desenha a tela real (já parada por baixo) em dois canvases fora da tela
-  function desenhar() {
-    const cena = document.querySelector('.scene');
+  // etapa 1: desenha a tela real (já parada por baixo) em dois canvases fora da tela, em pedaços de até 6 ms por quadro
+  let FILA = null, CEN, CTXA, CST = new Map();
+  const estilo = el => { let st = CST.get(el); if (!st) CST.set(el, st = getComputedStyle(el)); return st; };
+  const fonte = (a, st) => { a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle'; if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing; };
+  function desenharIni() {
+    const cena = CEN = document.querySelector('.scene');
     A = document.createElement('canvas'); B = document.createElement('canvas'); A.width = B.width = SW; A.height = B.height = SH;
-    const a = A.getContext('2d', { willReadFrequently: true }), b = B.getContext('2d', { willReadFrequently: true }); a.scale(ES, ES); b.scale(ES, ES);
+    const a = CTXA = A.getContext('2d', { willReadFrequently: true }), b = B.getContext('2d', { willReadFrequently: true }); a.scale(ES, ES); b.scale(ES, ES);
     cena.querySelectorAll('.orb .core').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#C06018'; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.fill(); });
     cena.querySelectorAll('.orb .ring').forEach(el => { const r = el.getBoundingClientRect(); b.strokeStyle = '#E2A87A'; b.lineWidth = 2; b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); b.stroke(); });
     cena.querySelectorAll('.selos span, .eyebrow b').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = el.tagName === 'B' ? '#C06018' : '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, Math.min(r.height / 2, 8)) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
     const contadores = new Set(cena.querySelectorAll('[data-count]'));
-    const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT), rg = document.createRange();
-    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-      const el = n.parentElement; if (!el || contadores.has(el) || el.closest('svg') || !n.data.trim()) continue;
-      const st = getComputedStyle(el); if (st.visibility === 'hidden' || st.display === 'none') continue;
-      a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle'; a.textAlign = 'left';
-      if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+    FILA = []; const tw = document.createTreeWalker(cena, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const el = n.parentElement; if (el && !contadores.has(el) && !el.closest('svg') && n.data.trim()) FILA.push(n); }
+    contadores.forEach(el => FILA.push(el));
+  }
+  function desenharPasso(limite) {
+    const a = CTXA, rg = document.createRange(), q0 = performance.now();
+    while (FILA.length && performance.now() - q0 < limite) {
+      const n = FILA.shift();
+      if (n.nodeType === 1) { const el = n, st = estilo(el), r = el.getBoundingClientRect(), d = +(el.dataset.decimals || 0);
+        const txt = (el.dataset.prefix || '') + fmt(parseFloat(el.dataset.count), d) + (el.dataset.suffix || '');
+        fonte(a, st); const cx = st.textAlign === 'center' || estilo(el.parentElement).textAlign === 'center'; a.textAlign = cx ? 'center' : 'left';
+        a.fillText(txt, cx ? r.left + r.width / 2 : r.left, r.top + r.height / 2); continue; }
+      const el = n.parentElement, st = estilo(el); if (st.visibility === 'hidden' || st.display === 'none') continue;
+      fonte(a, st); a.textAlign = 'left';
       const up = st.textTransform === 'uppercase', re = /\S+/g; let m;
       while ((m = re.exec(n.data))) { rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
         const r = rg.getClientRects()[0]; if (!r || !r.width) continue; a.fillText(up ? m[0].toUpperCase() : m[0], r.left, r.top + r.height / 2); }
     }
-    rg.detach && rg.detach();
-    contadores.forEach(el => { const st = getComputedStyle(el), r = el.getBoundingClientRect(), d = +(el.dataset.decimals || 0);
-      const txt = (el.dataset.prefix || '') + fmt(parseFloat(el.dataset.count), d) + (el.dataset.suffix || '');
-      a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle';
-      if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
-      const cx = st.textAlign === 'center' || getComputedStyle(el.parentElement).textAlign === 'center'; a.textAlign = cx ? 'center' : 'left';
-      a.fillText(txt, cx ? r.left + r.width / 2 : r.left, r.top + r.height / 2); });
+    return !FILA.length;
   }
   // etapa 2: lê os pixels
   function ler() { dt = A.getContext('2d').getImageData(0, 0, SW, SH).data; ds = B.getContext('2d').getImageData(0, 0, SW, SH).data; A.width = A.height = B.width = B.height = 0; }
   // etapa 3: escolhe os pontos e dá um destino para cada partícula
-  function distribuir() {
+  let PTS = null;
+  function escolher() {
     const conta = d => { let c = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 110) c += 4; return c / (ES * ES); };
     const ORC = W < 640 ? 4200 : 8500, ct = conta(dt), cs = conta(ds);
     const gt = Math.max(2, Math.ceil(Math.sqrt(ct / (ORC * .62)))), gs = Math.max(3, Math.ceil(Math.sqrt(cs / (ORC * .38))));
     const pts = [];
     const pega = (d, g, tipo) => { const st = Math.max(1, Math.round(g * ES)), gg = st / ES; for (let y = 0; y < SH; y += st) for (let x = 0; x < SW; x += st) { const k = (y * SW + x) * 4; if (d[k + 3] > 110) pts.push([x / ES, y / ES, d[k], d[k + 1], d[k + 2], gg, tipo]); } };
-    pega(ds, gs, 0); pega(dt, gt, 1);
+    pega(ds, gs, 0); pega(dt, gt, 1); PTS = pts;
+  }
+  function distribuir() {
+    const pts = PTS;
     while (P.length < pts.length) { const o = P[(Math.random() * ini.length) | 0]; P.push({ x: o.x + (Math.random() - .5) * 30, y: o.y + (Math.random() - .5) * 30, vx: o.vx, vy: o.vy, a: Math.random() * 6.28, d: Math.random(), tx: null, ty: null, c: o.c, s: o.s, al: 0, tp: 0, sobra: 0 }); }
     const ord = pts.map((_, i) => i); for (let i = ord.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [ord[i], ord[j]] = [ord[j], ord[i]]; }
     P.forEach((p, i) => { if (i >= pts.length) { p.tx = null; p.sobra = 1; return; } const q = pts[ord[i]]; p.tx = q[0]; p.ty = q[1]; p.c = [q[2], q[3], q[4]]; p.s = q[5] * (q[6] ? .85 : .75); p.tp = q[6]; });
@@ -500,14 +509,16 @@ a.ir:hover{border-color:var(--brasa-clara)}
     if (DBG) FR.push([Math.round(now - t0), Math.round(now - (FR.ult || now))]), FR.ult = now;
     const t = (now - t0) / 1000, Q0 = performance.now(); let Q1 = 0, Q2 = 0;
     // amostragem em 3 quadros, depois que a tela real assentou e a fonte carregou
-    if (fase === 0 && !(DBG && localStorage.getItem('enxsem') === 'amostra') && t > .2 && document.querySelector('.scene.active') && (!document.fonts || document.fonts.status === 'loaded')) { fase = 1; const q = performance.now(); desenhar(); FR.d1 = Math.round(performance.now() - q); }
-    else if (fase === 1) { fase = 2; const q = performance.now(); ler(); FR.d2 = Math.round(performance.now() - q); }
-    else if (fase === 2) { fase = 3; const q = performance.now(); distribuir(); FR.d3 = Math.round(performance.now() - q); tConv = Math.max(t, 1.0); }
+    if (fase === 0 && !(DBG && localStorage.getItem('enxsem') === 'amostra') && t > .2 && document.querySelector('.scene.active') && (!document.fonts || document.fonts.status === 'loaded')) { fase = 1; const q = performance.now(); desenharIni(); FR.d1 = Math.round(performance.now() - q); }
+    else if (fase === 1) { const q = performance.now(); if (desenharPasso(6)) fase = 2; FR.d1b = Math.max(FR.d1b || 0, Math.round(performance.now() - q)); }
+    else if (fase === 2) { fase = 3; const q = performance.now(); ler(); FR.d2 = Math.round(performance.now() - q); }
+    else if (fase === 3) { fase = 4; const q = performance.now(); escolher(); FR.d3 = Math.round(performance.now() - q); }
+    else if (fase === 4) { fase = 5; const q = performance.now(); distribuir(); FR.d4 = Math.round(performance.now() - q); tConv = Math.max(t, 1.0); }
     Q1 = performance.now();
     const cx = W / 2, cy = H / 2, e0 = alvos && t > tConv ? Math.min(1, (t - tConv) / 1.2) : 0;
     let perto = 0;
     for (const p of P) {
-      const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) + 1;
+      const dx = p.x - cx, dy = p.y - cy, dist = Math.sqrt(dx * dx + dy * dy) + 1;
       const ox = -dy / dist * 2 - dx / dist * .25 + Math.sin(t * 1.6 + p.a) * .6, oy = dx / dist * 2 - dy / dist * .25 + Math.cos(t * 1.4 + p.a) * .6;
       const e = p.tx === null ? 0 : Math.max(0, Math.min(1, (e0 - p.d * .3) / .7)), ee = e * e * (3 - 2 * e);
       let ax = (1 - ee) * ox * .3, ay = (1 - ee) * oy * .3;
@@ -530,7 +541,7 @@ a.ir:hover{border-color:var(--brasa-clara)}
     if (alvos && !pronto && perto > NPRONTO * .9) pronto = now;
     // a página real volta a ser pintada enquanto o enxame está parado e cobrindo tudo
     if (alvos && !fim && ((pronto && now - pronto > 650) || t > 5)) { fim = now; FR.fim = Math.round(t * 1000); FR.pr = Math.round(pronto - t0); document.body.classList.add('mostra'); cv.style.opacity = 0; }
-    if (fim && now - fim > 1050) { cv.remove(); A = B = dt = ds = null; document.body.classList.remove('semtrans', 'mostra'); if (DBG) window.__FR = { FR, br: FR.br, fimT: FR.fim, prT: FR.pr, LOAF, t0, etapas: [FR.d1, FR.d2, FR.d3], nav: performance.getEntriesByType('navigation')[0].toJSON() }; return; }
+    if (fim && now - fim > 1050) { cv.remove(); A = B = dt = ds = PTS = CTXA = null; CST.clear(); document.body.classList.remove('semtrans', 'mostra'); if (DBG) window.__FR = { FR, br: FR.br, fimT: FR.fim, prT: FR.pr, LOAF, t0, etapas: [FR.d1, FR.d1b, FR.d2, FR.d3, FR.d4], nav: performance.getEntriesByType('navigation')[0].toJSON() }; return; }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
