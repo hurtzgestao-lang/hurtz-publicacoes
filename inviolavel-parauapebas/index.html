@@ -183,6 +183,62 @@ footer a{color:#F0A57E}
  .gaps{gap:8px}.gap{padding:14px 16px;border-radius:16px;gap:10px}.gap p{font-size:14px}.gap h3{font-size:15px}
  .opps{gap:8px}.opp{padding:16px;border-radius:16px}.opp p{font-size:14px}
 }
+/* ===== dobras: topo e blocos de texto numa tela só ===== */
+.band{padding:clamp(28px,6vh,72px) clamp(16px,4vw,56px)}
+h2{font-size:clamp(24px,min(3vw,4.8vh),40px);margin-bottom:6px}
+.intro{font-size:clamp(14px,2.2vh,17px);margin-bottom:clamp(14px,2.8vh,28px);max-width:95ch}
+@media(min-width:900px){nav{position:relative}}
+@media(min-width:900px) and (min-height:860px){nav{position:sticky}}
+html{scroll-padding-top:8px}
+nav{padding-block:6px}nav a{padding:6px 12px;font-size:13px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:end}
+.brand{grid-column:1/-1}
+.brand .hz{height:22px}
+.hero .inv{grid-column:1;height:clamp(28px,5.5vh,50px);margin:clamp(18px,6vh,60px) 0 clamp(10px,2vh,18px)}
+.hero h1{grid-column:1;font-size:clamp(30px,min(4vw,6.6vh),58px);max-width:18ch}
+.hero p{grid-column:1;font-size:clamp(14px,2.3vh,18px);margin:clamp(10px,2vh,18px) 0 0}
+.stats{grid-column:2;grid-row:2/5;margin:0;grid-template-columns:1fr 1fr;align-self:end;gap:10px}
+.stat{padding:clamp(12px,2.4vh,20px)}
+.stat b{font-size:clamp(22px,min(4.4vh,3.6vw),36px);margin-bottom:4px;white-space:nowrap}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{padding:clamp(12px,2vh,18px) 16px;gap:6px;border-radius:16px}
+.step .num{width:26px;height:26px;font-size:12px;border-radius:8px}
+.step h3{font-size:15px}
+.step p{font-size:13px;line-height:1.45}
+.meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px;font-size:12px;line-height:1.35}
+.meta div{flex-direction:column;gap:0}.meta span{min-width:0;font-size:11px}
+.areas{gap:10px}.area{padding:14px 16px;border-radius:16px}.area p{font-size:13px}
+#modelo .tbl{background:none;border:0;border-radius:0;overflow:visible}
+#modelo table,#modelo tbody{display:block}
+#modelo thead{display:none}
+#modelo tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#modelo tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:10px 12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;align-content:start}
+#modelo td{display:block;padding:0;border:0;text-align:left;font-size:13px;line-height:1.4;white-space:normal}
+#modelo td::before{display:none}
+#modelo td:nth-child(1),#modelo td:nth-child(2){grid-column:1/-1}
+#modelo td:nth-child(2){color:var(--mut);font-size:12px;margin-bottom:4px}
+#modelo td:nth-child(3){grid-column:1}#modelo td:nth-child(4){grid-column:2}
+#modelo td:nth-child(n+3)::before{display:block;float:none;width:auto;margin:0;padding:0;font-size:11px;color:var(--mut);content:attr(data-l)}
+#modelo td:empty{display:none}
+.panel{padding:clamp(14px,2.6vh,24px)}
+.bars{gap:clamp(5px,1.2vh,10px)}
+.quote{padding:clamp(12px,2.4vh,20px) 20px;font-size:clamp(16px,2.6vh,21px);margin-bottom:clamp(12px,2.4vh,22px)}
+.gaps{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gap{padding:14px;grid-template-columns:1fr;gap:6px;border-radius:16px}
+.gap i{margin:0}.gap h3{font-size:15px}.gap p{font-size:13px;line-height:1.45;margin:0}
+.opps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opp{padding:16px;border-radius:16px}.opp p{font-size:13.5px;line-height:1.5}
+@media(max-width:1100px){#modelo tbody{grid-template-columns:repeat(3,minmax(0,1fr))}.gaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stats{grid-column:1;grid-row:auto;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(16px,3vh,28px)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.opps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .hero .wrap{grid-template-columns:1fr}
+ .stats{grid-column:1;grid-row:auto;margin-top:18px;gap:8px;grid-template-columns:1fr 1fr}
+ .stat{padding:12px 14px}
+ .steps,.gaps,.opps{grid-template-columns:1fr}
+ #modelo tbody{grid-template-columns:1fr 1fr;gap:6px}
+ #modelo tr{padding:9px 10px}
+ .areas{grid-template-columns:1fr 1fr;gap:8px}.area{padding:12px}.area p{font-size:12px}
+}
 @media(prefers-reduced-motion:no-preference){.node,.dia{transition:transform .2s}.node:hover{transform:translateY(-2px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -244,7 +300,7 @@ footer a{color:#F0A57E}
 <section class="band" id="modelo" style="padding-top:0">
  <div class="wrap">
   <h2>Contrato: implantação à parte e mensalidade por 36 meses</h2>
-  <p class="intro">Toda proposta tem duas linhas: a implantação (parcelada no boleto, em até 10x) e a mensalidade de comodato ou locação, que já inclui monitoramento e manutenção. Em obras grandes o equipamento sai direto do distribuidor no CNPJ do cliente e a Inviolável cobra a mão de obra. Para quem já é cliente, ampliação entra como aditivo.</p>
+  <p class="intro">Toda proposta tem implantação (no boleto, em até 10x) e mensalidade de comodato ou locação, com monitoramento e manutenção inclusos. Ampliação de cliente ativo entra como aditivo; em obra grande, o equipamento sai no CNPJ do cliente e a Inviolável cobra a mão de obra.</p>
   <div class="tbl"><table class="stack">
    <thead><tr><th>Cliente</th><th>O que foi proposto</th><th class="n">Implantação</th><th class="n">Mensalidade</th></tr></thead>
    <tbody id="price"></tbody>
@@ -340,34 +396,35 @@ let h=`<div class="entries">
  <div class="entry"><b>Prospecção ativa</b><span>Visita e abordagem fria</span></div>
  <div class="entry"><b>Cliente da carteira</b><span>Ampliação ou mudança</span></div>
 </div><div class="merge"></div>`;
+const LOOP=`<div class="loop">
+ <div><b>Atalho da carteira</b>Cliente ativo com orçamento aprovado pelo faturamento vai direto para OS, por aditivo, sem passar pela pré-vendas.</div>
+ <div><b>Relato de invasão ou furto</b>Cliente formaliza por e-mail; o comercial encaminha ao administrativo e à diretoria e responde que o caso foi direcionado.</div>
+</div>`;
 lanes.forEach((L,li)=>{
  h+=`<div class="lane ${L.c}"><div class="tagc"><span>${esc(L.name)}</span></div><div class="col">`;
  L.items.forEach((it,i)=>{
   if(it.k==='n') h+=`<div class="node"><b>${esc(it.t)}</b><small>${esc(it.s)}</small>${it.tag?`<em>${esc(it.tag)}</em>`:''}</div>`;
-  else h+=`<div class="dec"><div></div><div class="dia">${esc(it.q)}</div><div class="side"><div class="ln"><b>${esc(it.noLabel)}</b></div><div class="box${it.bad?' bad':''}"><b>${esc(it.noTitle)}</b>${esc(it.noText)}</div></div></div><div class="yes">${esc(it.yes)}</div>`;
+  else h+=`<div class="dec"><div></div><div class="dia">${esc(it.q)}</div><div class="side"><div class="ln"><b>${esc(it.noLabel)}</b></div><div class="box${it.bad?' bad':''}"><b>${esc(it.noTitle)}</b>${esc(it.noText)}</div></div></div><div class="yes">${esc(it.yes)}${i===L.items.length-1&&lanes[li+1]?' → '+esc(lanes[li+1].name):''}</div>`;
   const last=li===lanes.length-1&&i===L.items.length-1;
   if(!last) h+=`<div class="down"></div>`;
  });
  h+=`</div></div>`;
 });
-h+=`<div class="loop">
- <div><b>Atalho da carteira</b>Cliente ativo com orçamento aprovado pelo faturamento vai direto para OS, por aditivo, sem passar pela pré-vendas.</div>
- <div><b>Relato de invasão ou furto</b>Cliente formaliza por e-mail; o comercial encaminha ao administrativo e à diretoria e responde que o caso foi direcionado.</div>
-</div>`;
+h+=LOOP;
 document.getElementById('chart').innerHTML=h;
 
 /* ---------- etapas ---------- */
 const P={1:'var(--p1)',2:'var(--p2)',3:'var(--p3)',4:'var(--p4)'};
 const steps=[
- [1,'Captação','Anúncio no Instagram e Meta chega pelo SZchat ou formulário; a pré-vendas qualifica e repassa. Também entra lead por indicação, associação comercial e prospecção.','Pré-vendas','SZchat, WhatsApp','Mesmo dia'],
- [1,'Primeiro contato','O comercial se apresenta, registra no CRM e marca a visita. Segundo a pré-vendas, quem procura a Inviolável já está decidido e desiste se a resposta demora.','Gestor comercial','RD Station CRM','Mesmo dia'],
- [2,'Visita e levantamento','Vistoria no local para mapear pontos de câmera, sensores e infraestrutura de cabos. Em empresa, o comercial identifica quem aprova.','Comercial (técnico quando precisa)','Agenda, fotos','Sem prazo definido'],
- [2,'Projeto e orçamento','Projeto desenhado e orçamento lançado no sistema da franquia, com cotação de equipamento no distribuidor. Mão de obra e equipamento podem sair separados.','Comercial e compras','Service, distribuidores','Sem prazo definido'],
- [2,'Proposta e negociação','Proposta com implantação e mensalidade, muitas vezes em duas opções. Follow-up periódico; o desconto é o principal argumento para fechar.','Gestor comercial','WhatsApp, e-mail, Meet','Retorno a cada 5 a 10 dias'],
- [3,'Contrato','Contrato ou aditivo de 36 meses (48 em alguns casos) feito pelo administrativo e assinado no D4Sign. Grandes empresas pedem minuta e passam pelo jurídico.','Administrativo (Belém)','D4Sign','Sem prazo definido'],
- [3,'Instalação','Contrato assinado vira OS. O operacional compra material, agenda a equipe e os técnicos instalam e configuram app e senhas.','Operacional e técnicos','Service, grupo operacional','Até 15 dias'],
- [3,'Faturamento','Primeira cobrança 30 dias após a instalação, por boleto e nota. A comissão do vendedor sai com contrato assinado e cliente pagando.','Faturamento (Belém)','Boleto, NF','30 dias'],
- [4,'Pós-venda e retenção','Suporte, manutenção, mudança de endereço e titularidade, ampliação por aditivo. Pedido de cancelamento vira negociação antes do distrato.','Pós-venda e financeiro','E-mail do pós-venda, D4Sign','Contínuo']];
+ [1,'Captação','Anúncio no Meta chega pelo SZchat ou formulário; a pré-vendas qualifica e repassa. Também entra indicação e prospecção.','Pré-vendas','SZchat, WhatsApp','Mesmo dia'],
+ [1,'Primeiro contato','O comercial se apresenta, registra no CRM e marca a visita. Quem procura já está decidido e desiste se a resposta demora.','Gestor comercial','RD Station CRM','Mesmo dia'],
+ [2,'Visita e levantamento','Vistoria para mapear câmeras, sensores e cabos. Em empresa, o comercial identifica quem aprova a compra.','Comercial (técnico quando precisa)','Agenda, fotos','Sem prazo definido'],
+ [2,'Projeto e orçamento','Projeto e orçamento no sistema da franquia, com o equipamento cotado no distribuidor.','Comercial e compras','Service, distribuidores','Sem prazo definido'],
+ [2,'Proposta e negociação','Implantação e mensalidade, muitas vezes em duas opções. Follow-up periódico; o desconto é o principal argumento.','Gestor comercial','WhatsApp, e-mail, Meet','Retorno a cada 5 a 10 dias'],
+ [3,'Contrato','Contrato ou aditivo de 36 meses feito pelo administrativo e assinado no D4Sign. Empresa grande passa pelo jurídico.','Administrativo (Belém)','D4Sign','Sem prazo definido'],
+ [3,'Instalação','Contrato assinado vira OS: compra de material, agenda da equipe, instalação e configuração do app.','Operacional e técnicos','Service, grupo operacional','Até 15 dias'],
+ [3,'Faturamento','Primeira cobrança 30 dias após a instalação. A comissão sai com contrato assinado e cliente pagando.','Faturamento (Belém)','Boleto, NF','30 dias'],
+ [4,'Pós-venda e retenção','Suporte, manutenção, mudança de cadastro e ampliação por aditivo. Pedido de cancelamento vira negociação.','Pós-venda e financeiro','E-mail do pós-venda, D4Sign','Contínuo']];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="top"><span class="num" style="background:${P[s[0]]}">${i+1}</span><h3>${esc(s[1])}</h3></div><p>${esc(s[2])}</p><div class="meta"><div><span>Dono</span>${esc(s[3])}</div><div><span>Ferramenta</span>${esc(s[4])}</div><div><span>Prazo</span>${esc(s[5])}</div></div></div>`).join('');
 
 /* ---------- áreas ---------- */
