@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conversas da IA | Dra. Rayane Silva</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--carvao:#181614;--carvao2:#211e1b;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;--brasa:#C06018;--brasa-clara:#E2A87A;--verde:#5BD98B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--carvao);color:var(--off);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{display:flex;align-items:center;gap:22px;padding:16px 28px;border-bottom:1px solid rgba(232,228,220,.08);position:sticky;top:0;background:var(--carvao);z-index:5}
+header img{height:20px}
+header h1{font-size:16px;font-weight:700}
+header h1 small{display:block;font-size:12px;color:var(--pedra);font-weight:400;margin-top:2px}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button,.volta{background:rgba(61,58,54,.5);border:1px solid rgba(232,228,220,.1);color:var(--areia);padding:9px 16px;border-radius:999px;font:600 13px Inter,Arial;cursor:pointer;text-decoration:none}
+.tabs button.on{background:var(--brasa);border-color:var(--brasa);color:var(--off)}
+main{padding:24px 28px}
+.nota{font-size:13px;color:var(--pedra);line-height:1.5;max-width:110ch;margin-bottom:18px}
+.nota b{color:var(--areia)}
+/* anúncios */
+.per{display:flex;gap:6px;margin-bottom:16px}
+.per button{background:transparent;border:1px solid rgba(232,228,220,.15);color:var(--areia);padding:7px 14px;border-radius:999px;font:600 12px Inter;cursor:pointer}
+.per button.on{background:var(--off);color:var(--carvao)}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.ad{background:linear-gradient(180deg,rgba(61,58,54,.55),rgba(61,58,54,.28));border:1px solid rgba(232,228,220,.08);border-radius:18px;padding:16px;display:grid;grid-template-columns:92px 1fr;gap:14px}
+.ad img{width:92px;border-radius:10px;align-self:start}
+.ad .nm{font-weight:700;font-size:14px;line-height:1.3}
+.st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin:6px 6px 0 0;background:rgba(232,228,220,.1);color:var(--areia)}
+.st.on{background:rgba(91,217,139,.15);color:var(--verde)}
+.st.top{background:rgba(192,96,24,.25);color:var(--brasa-clara)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin-top:12px}
+.kp div{font-size:11px;color:var(--pedra)}
+.kp b{display:block;font-size:16px;color:var(--off);margin-bottom:1px}
+.ad .ver{grid-column:1/-1;font-size:12.5px;color:var(--brasa-clara);cursor:pointer;text-align:left;background:none;border:0;font-weight:600;padding:4px 0 0}
+.ad .tx{grid-column:1/-1;font-size:12px;color:var(--areia);line-height:1.45;max-height:3.6em;overflow:hidden}
+/* conversas */
+.cv{display:grid;grid-template-columns:400px 1fr;gap:18px;height:calc(100vh - 120px)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filtros select,.filtros input{background:var(--carvao2);border:1px solid rgba(232,228,220,.14);color:var(--off);border-radius:10px;padding:8px 10px;font:13px Inter;flex:1 1 150px;min-width:0}
+.cont{font-size:12px;color:var(--pedra);margin-bottom:8px}
+.lista{overflow:auto;border:1px solid rgba(232,228,220,.08);border-radius:14px;height:calc(100% - 120px)}
+.it{padding:12px 14px;border-bottom:1px solid rgba(232,228,220,.06);cursor:pointer}
+.it:hover,.it.on{background:rgba(192,96,24,.12)}
+.it .l1{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.it .l1 span{margin-left:auto;font-size:11px;color:var(--pedra);font-weight:400}
+.it .l2{font-size:12px;color:var(--areia);margin-top:4px;line-height:1.4}
+.it .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(232,228,220,.09);color:var(--areia)}
+.tag.ia{background:var(--brasa);color:var(--off)}
+.tag.ok{background:rgba(91,217,139,.16);color:var(--verde)}
+.chat{border:1px solid rgba(232,228,220,.08);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;background:#0b141a}
+.ch-top{padding:12px 16px;background:#202c33;font-size:14px}
+.ch-top small{display:block;color:#8696a0;font-size:12px;margin-top:3px;line-height:1.4}
+.ch-body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:6px;background:#0b141a radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/14px 14px}
+.dia{align-self:center;background:#182229;color:#8696a0;font-size:11.5px;padding:4px 10px;border-radius:8px;margin:8px 0}
+.b{max-width:72%;padding:7px 10px 5px;border-radius:9px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.b i{display:block;font-style:normal;font-size:10.5px;color:#8696a0;text-align:right;margin-top:2px}
+.b.p{background:#202c33;align-self:flex-start}
+.b.eq{background:#005c4b;align-self:flex-end}
+.b.ia{background:#4a2a12;border:1px solid rgba(226,168,122,.35);align-self:flex-end}
+.b .who{display:block;font-size:10.5px;font-weight:700;margin-bottom:2px;color:#a6d6cb}
+.b.ia .who{color:var(--brasa-clara)}
+.vazio{margin:auto;color:#8696a0;font-size:14px;text-align:center;padding:30px}
+/* conversas da IA */
+.ia-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:14px}
+.ia-top h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ia-top p{font-size:13px;color:var(--pedra);line-height:1.5;max-width:90ch;margin-top:6px}
+.ia-top p b{color:var(--areia)}
+.des{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.des button{background:linear-gradient(180deg,rgba(61,58,54,.55),rgba(61,58,54,.28));border:1px solid rgba(232,228,220,.1);border-radius:14px;padding:10px 12px;text-align:left;color:var(--areia);cursor:pointer;font:12px/1.35 Inter,Arial}
+.des button b{display:block;font-size:22px;color:var(--off);margin-bottom:2px}
+.des button.ok b{color:var(--verde)}
+.des button.on{border-color:var(--brasa);background:rgba(192,96,24,.18)}
+.des button small{display:block;color:var(--pedra);font-size:11px;margin-top:4px}
+.fase{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fase button{background:transparent;border:1px solid rgba(232,228,220,.15);color:var(--areia);padding:7px 14px;border-radius:999px;font:600 12px Inter;cursor:pointer}
+.fase button.on{background:var(--off);color:var(--carvao)}
+.fase input{background:var(--carvao2);border:1px solid rgba(232,228,220,.14);color:var(--off);border-radius:999px;padding:7px 14px;font:13px Inter;min-width:220px}
+.cv.cvia{height:calc(100vh - 330px);min-height:420px}
+.cvia .lista{height:100%}
+.gd{position:sticky;top:0;background:var(--carvao2);padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pedra);border-bottom:1px solid rgba(232,228,220,.06);z-index:1}
+.tag.rap{background:rgba(91,217,139,.12);color:var(--verde)}
+@media (max-width:1100px){.des{grid-template-columns:repeat(3,minmax(0,1fr))}.des button small{display:none}}
+@media (max-width:900px){.des{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.cvia{height:auto}.tabs{flex-wrap:wrap}.tabs button,.volta{padding:7px 11px;font-size:12px}header{padding:14px 16px}main{padding:18px 16px}.fase input{min-width:0;flex:1 1 100%}}
+@media (max-width:900px){.cv{grid-template-columns:1fr;height:auto}.lista{height:45vh}.chat{height:75vh}header{flex-wrap:wrap}.tabs{margin-left:0}}
+.l1 em{font-style:normal;font-weight:400;color:var(--pedra);margin-left:8px;font-size:12px}.ch-top .fone{margin:4px 0 6px;font-size:15px}.ch-top .fone a{color:var(--brasa-clara);text-decoration:none;font-weight:600}.corte{margin:14px 0;padding:8px 12px;border-radius:10px;background:rgba(192,96,24,.15);color:var(--brasa-clara);font-size:12px;text-align:center}.b .cit{display:block;border-left:3px solid rgba(232,228,220,.3);padding:2px 8px;margin-bottom:6px;font-size:12px;opacity:.75}.b .rea{display:inline-block;margin-left:6px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <a href="../"><img src="../logo-hurtz.png" alt="Hurtz Company"></a>
+  <h1>Dra. Rayane Silva<small>Conversas da IA, todas as conversas e anúncios · 10/11 a 10/12/2026</small></h1>
+  <div class="tabs"><button data-t="ia">Conversas da IA</button><button data-t="conversas">Todas as conversas</button><button data-t="anuncios">Anúncios</button><a class="volta" href="../">Voltar ao resumo</a></div>
+</header>
+<main>
+  <section id="ia" hidden>
+    <div class="ia-top"><div><h2 id="iaTit"></h2><p><b>Período:</b> IA (Isa) no WhatsApp desde 12/11/2026, atendendo 24 horas, até 10/12/2026. <b>Fonte:</b> WhatsApp da clínica, conferido em três registros (servidor do WhatsApp do HurtzCRM, HurtzCRM e sistema da IA), lido em 11/12/2026. Cada conversa abre inteira, desde a primeira mensagem já registrada com a paciente. Mensagem da IA = enviada pelo sistema da IA, sem ninguém da equipe digitar. <b>Desfecho</b> = o que aconteceu na conversa, lido conversa por conversa.</p></div></div>
+    <div class="des" id="des"></div>
+    <div class="fase" id="fase" style="margin-bottom:12px"><input id="iq" placeholder="Buscar nome, número ou palavra na conversa"></div>
+    <div class="cv cvia">
+      <div class="lista" id="ilista"></div>
+      <div class="chat" id="ichat"><div class="vazio">Escolha uma conversa na lista.</div></div>
+    </div>
+  </section>
+  <section id="anuncios" hidden>
+    <p class="nota"><b>Fonte:</b> Gerenciador de Anúncios da Meta (conta da Dra. Rayane), lido em 11/12/2026, 09:11:50. <b>Conversas</b> = conversas iniciadas no WhatsApp pelo anúncio, contadas pela Meta. <b>Seguiram</b> = pessoas que mandaram a 2ª mensagem. <b>Custo</b> = valor investido dividido pelas conversas. Conversas do anúncio no WhatsApp = conversas da clínica que chegaram com a marca desse anúncio.</p>
+    <div class="per"><button data-p="tudo" class="on">Nov + Dez</button><button data-p="nov">Novembro (10 a 30)</button><button data-p="dez">Dezembro (01 a 10)</button></div>
+    <div class="ads" id="ads"></div>
+  </section>
+  <section id="conversas" hidden>
+    <div class="cv">
+      <div>
+        <div class="filtros">
+          <input id="fq" placeholder="Buscar nome, número ou palavra">
+          <select id="fm"><option value="">Nov e dez</option><option value="nov">Novembro</option><option value="dez">Dezembro</option></select>
+          <select id="fa"><option value="">Quem atendeu: todos</option><option value="ia">Com a IA</option><option value="eq">Só a Dra.</option></select>
+          <select id="fr"><option value="">Resultado: todos</option></select>
+          <select id="fp"><option value="">Procedimento: todos</option></select>
+          <select id="fo"><option value="">Origem: todas</option><option value="ad">Vieram de anúncio</option><option value="org">Sem anúncio</option></select>
+          <select id="fh"><option value="">Horário: todos</option><option value="1">Fora do horário comercial</option></select>
+          <select id="fad" style="flex-basis:100%"><option value="">Anúncio: todos</option></select>
+        </div>
+        <div class="cont" id="cont"></div>
+        <div class="lista" id="lista"></div>
+      </div>
+      <div class="chat" id="chat"><div class="vazio">Escolha uma conversa na lista.</div></div>
+    </div>
+  </section>
+</main>
+<script src="dados.js"></script>
+<script>
+const D=window.DADOS, $=s=>document.querySelector(s), IA0=Date.UTC(2026,10,12,3)/1000;
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=t=>{const d=new Date((t-10800)*1000);return d.toISOString().slice(8,10)+'/'+d.toISOString().slice(5,7)};
+const hr=t=>new Date((t-10800)*1000).toISOString().slice(11,16);
+const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)});
+// anúncios
+let per='tudo';
+function ads(){
+  const v=a=>per==='tudo'?{g:a.nov.g+a.dez.g,c:a.nov.c+a.dez.c,s:a.nov.s+a.dez.s,al:Math.max(a.nov.al,a.dez.al)}:a[per];
+  const L=D.ads.map(a=>({a,m:v(a)})).filter(x=>x.m.g>0).sort((x,y)=>y.m.c-x.m.c||x.m.g-y.m.g);
+  const comC=L.filter(x=>x.m.c>=5), menor=comC.length?comC.reduce((p,x)=>x.m.g/x.m.c<p.m.g/p.m.c?x:p):null;
+  $('#ads').innerHTML=L.map((x,i)=>{const a=x.a,m=x.m;const n=D.conv.filter(c=>c.ad===a.id).length;
+    return '<div class="ad">'+(a.img?'<img src="../'+a.img+'" alt="">':'<div></div>')+'<div><div class="nm">'+a.nome+'</div>'+
+    '<span class="st'+(a.ativo?' on':'')+'">'+(a.ativo?'No ar':'Pausado')+'</span>'+(i===0&&m.c?'<span class="st top">Mais conversas</span>':'')+(menor&&menor.a===a?'<span class="st top">Menor custo por conversa</span>':'')+
+    '<div class="kp"><div><b>'+m.c+'</b>conversas</div><div><b>'+(m.c?brl(m.g/m.c):'-')+'</b>por conversa</div><div><b>'+brl(m.g)+'</b>investido</div><div><b>'+m.s+'</b>seguiram</div><div><b>'+(m.al||0).toLocaleString('pt-BR')+'</b>alcance</div><div><b>'+n+'</b>no WhatsApp</div></div></div>'+
+    (a.texto?'<div class="tx">'+esc(a.texto)+'</div>':'')+(n?'<button class="ver" data-ad="'+a.id+'">Ver as '+n+' conversas deste anúncio →</button>':'')+'</div>';}).join('');
+  document.querySelectorAll('.ver').forEach(b=>b.onclick=()=>{$('#fad').value=b.dataset.ad;tab('conversas');lista();});
+}
+document.querySelectorAll('.per button').forEach(b=>b.onclick=()=>{per=b.dataset.p;document.querySelectorAll('.per button').forEach(x=>x.classList.toggle('on',x===b));ads();});
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);}
+// conversas
+const uniq=k=>[...new Set(D.conv.map(c=>c[k]).filter(Boolean))].sort();
+uniq('r').forEach(v=>$('#fr').insertAdjacentHTML('beforeend','<option>'+v+'</option>'));
+uniq('pr').forEach(v=>$('#fp').insertAdjacentHTML('beforeend','<option>'+v+'</option>'));
+D.ads.filter(a=>D.conv.some(c=>c.ad===a.id)).forEach(a=>$('#fad').insertAdjacentHTML('beforeend','<option value="'+a.id+'">'+esc(a.nome)+'</option>'));
+let sel=null;
+function lista(){
+  const q=$('#fq').value.trim().toLowerCase(),m=$('#fm').value,a=$('#fa').value,r=$('#fr').value,p=$('#fp').value,o=$('#fo').value,h=$('#fh').value,ad=$('#fad').value;
+  const L=D.conv.filter(c=>(!m||c.m.includes(m))&&(!a||(a==='ia'?c.iaAr>0:c.iaAr===0))&&(!r||c.r===r)&&(!p||c.pr===p)&&(!o||(o==='ad'?c.ad:!c.ad))&&(!h||c.fh)&&(!ad||c.ad===ad)&&(!q||busca(c,q)));
+  $('#cont').textContent=L.length+' conversas'+(a==='ia'?' com a IA':'');
+  $('#lista').innerHTML=L.map(c=>'<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+dt(c.t0)+' '+hr(c.t0)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg">'+(c.iaAr?'<span class="tag ia">IA · '+c.iaAr+' msgs</span>':'')+(c.r==='Marcou'?'<span class="tag ok">Marcou'+(c.dm?' · '+esc(c.dm):'')+'</span>':(c.r?'<span class="tag">'+c.r+'</span>':''))+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.ad?'<span class="tag">Anúncio</span>':'')+(c.fh?'<span class="tag">Fora do horário</span>':'')+'</div></div>').join('');
+  document.querySelectorAll('.it').forEach(e=>e.onclick=()=>abrir(e.dataset.id));
+}
+function abrir(id,alvo){
+  alvo=alvo||'#chat';sel=id;const c=D.conv.find(x=>x.id===id);document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+  const wa=c.fn?'https://wa.me/'+c.fn.replace(/\D/g,''):'';
+  let h='<div class="ch-top"><b>'+esc(c.nc||c.n)+'</b><div class="fone">'+(c.fn?'<a href="'+wa+'" target="_blank" rel="noopener">'+esc(c.fn)+'</a>':'Número não informado pelo WhatsApp: o contato só aparece com código interno nas três fontes')+'</div><small>'+(c.adn?'Veio do anúncio: '+esc(c.adn)+' · ':'')+(c.pr||'')+(c.r?' · '+c.r:'')+(c.iaAr?' · IA enviou '+c.iaAr+' mensagens':'')+(c.iarr!=null&&c.iaAr?' · IA respondeu em '+mins(c.iarr):'')+'<br>'+c.s.length+' mensagens desde '+dt(c.desde)+'/'+new Date((c.desde-10800)*1000).getUTCFullYear()+(c.rs?' · '+esc(c.rs):'')+'</small></div><div class="ch-body">';
+  let dia='',marcou=false;
+  for(const [t,a,x,fl] of c.s){
+    if(!marcou&&t>=INI&&c.desde<INI){marcou=true;h+='<div class="corte">A partir daqui: período do relatório (10/11 a 10/12/2026)</div>';}
+    const d=dt(t)+'/'+new Date((t-10800)*1000).getUTCFullYear();if(d!==dia){dia=d;const w=SEM[new Date((t-10800)*1000).getUTCDay()];h+='<div class="dia">'+w+', '+d+'</div>';}
+    const teste=a==='ia'&&t<IA0;
+    h+='<div class="b '+a+'">'+(a!=='p'?'<span class="who">'+(a==='ia'?'IA (Isa)':'Dra. Rayane')+'</span>':'')+(fl&&fl.q?'<span class="cit">'+esc(fl.q)+'</span>':'')+esc(x||'(mensagem sem texto)')+'<i>'+(fl&&fl.e?'editada · ':'')+(fl&&fl.d?'apagada por quem enviou · ':'')+hr(t)+'</i>'+(fl&&fl.r?'<span class="rea">'+esc(fl.r)+'</span>':'')+'</div>';}
+  $(alvo).innerHTML=h+'</div>';$(alvo+' .ch-body').scrollTop=0;
+}
+const quem=c=>esc(c.nc||c.n)+'<em>'+(c.fn?esc(c.fn):'sem número')+'</em>';
+const busca=(c,q)=>{const qd=q.replace(/\D/g,'');return (c.nc||'').toLowerCase().includes(q)||(qd.length>=4&&c.fn.replace(/\D/g,'').includes(qd))||c.s.some(x=>x[2].toLowerCase().includes(q));};
+const INI=Date.UTC(2026,10,10,3)/1000;
+// conversas da IA
+const mins=m=>m<1?'menos de 1 min':m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';
+const DES=[['Marcou sozinha','A IA fechou dia e horário com a paciente na agenda da Dra.'],['Encaminhou para a Dra e a Dra concluiu','A IA atendeu e a Dra. terminou a marcação.'],['Respondeu dúvidas','A IA respondeu valor, endereço ou como funciona.'],['Passou para a Dra','A IA passou para a Dra. um caso que pede a profissional.'],['Paciente parou de responder','A IA respondeu e a paciente não voltou.']];
+const ROT={'Passou para a Dra':'Passou para a Dra.','Encaminhou para a Dra e a Dra concluiu':'Dra. concluiu o que a IA encaminhou'};
+const desf=c=>c.iar&&DES.some(d=>d[0]===c.iar)?c.iar:'Respondeu dúvidas';
+const IAC=D.conv.filter(c=>c.iaAr>0).map(c=>Object.assign(c,{de:desf(c)})).sort((a,b)=>b.ia1-a.ia1);
+let iaF='',iaD='';
+function iaLista(){
+  const q=$('#iq').value.trim().toLowerCase();
+  const B=IAC.filter(c=>!q||busca(c,q));
+  $('#iaTit').textContent=B.length+' conversas em que a IA respondeu, de 12/11 a 10/12/2026';
+  $('#des').innerHTML='<button data-d="" class="'+(iaD?'':'on')+'"><b>'+B.length+'</b>Todas</button>'+DES.map(([k,t])=>'<button data-d="'+k+'" class="'+(k==='Marcou sozinha'?'ok ':'')+(iaD===k?'on':'')+'"><b>'+B.filter(c=>c.de===k).length+'</b>'+(ROT[k]||k)+'<small>'+t+'</small></button>').join('');
+  document.querySelectorAll('#des button').forEach(b=>b.onclick=()=>{iaD=b.dataset.d;iaLista();});
+  const L=B.filter(c=>!iaD||c.de===iaD);let h='',dia='';
+  for(const c of L){const d=dt(c.ia1);if(d!==dia){dia=d;h+='<div class="gd">'+SEM[new Date((c.ia1-10800)*1000).getUTCDay()]+', '+d+' · '+L.filter(x=>dt(x.ia1)===d).length+'</div>';}
+    h+='<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+hr(c.ia1)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg"><span class="tag '+(c.de==='Marcou sozinha'?'ok':'ia')+'">'+(ROT[c.de]||c.de)+(c.de==='Marcou sozinha'&&c.dm?' · '+esc(c.dm):'')+'</span>'+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.iarr!=null&&c.iarr<=15?'<span class="tag rap">Respondeu em '+mins(c.iarr)+'</span>':'')+'<span class="tag">'+c.iaAr+' msgs da IA</span>'+(c.ad?'<span class="tag">Anúncio</span>':'')+'</div></div>';}
+  $('#ilista').innerHTML=h||'<div class="vazio">Nenhuma conversa com esse filtro.</div>';
+  document.querySelectorAll('#ilista .it').forEach(e=>e.onclick=()=>{abrir(e.dataset.id,'#ichat');document.querySelectorAll('#ilista .it').forEach(x=>x.classList.toggle('on',x.dataset.id===e.dataset.id));});
+}
+$('#iq').addEventListener('input',iaLista);
+['#fq','#fm','#fa','#fr','#fp','#fo','#fh','#fad'].forEach(s=>$(s).addEventListener(s==='#fq'?'input':'change',lista));
+const ini=new URLSearchParams(location.hash.split('?')[1]||'');
+['m','a','r','o','h'].forEach(k=>{if(ini.get(k))$('#f'+k).value=ini.get(k)});
+ads();lista();iaLista();const h0=location.hash.slice(1).split('?')[0];tab(['conversas','anuncios'].includes(h0)?h0:'ia');
+addEventListener('hashchange',()=>{if(location.hash.includes('?'))location.reload();});
+</script>
+</body>
+</html>

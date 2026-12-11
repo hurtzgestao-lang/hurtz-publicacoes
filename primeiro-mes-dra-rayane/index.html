@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dra. Rayane Silva | 1º mês, 10/11 a 10/12/2026</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="prefetch" href="primeiro-mes/"><link rel="prefetch" href="ia/">
+<script type="speculationrules">{"prerender":[{"source":"list","urls":["primeiro-mes/","ia/"],"eagerness":"immediate"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--carvao:#181614;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;--brasa:#C06018;--brasa-clara:#E2A87A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--carvao);color:var(--off);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{background:radial-gradient(1200px 700px at 50% 30%,rgba(192,96,24,.13),transparent 60%),var(--carvao)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;z-index:3}
+.top img{height:22px}
+.top span{font-size:12px;letter-spacing:.12em;color:var(--pedra);font-weight:600}
+.ui{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 32px 40px;pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brasa-clara);font-weight:600}
+#alvo{width:min(1100px,100%);height:min(34vh,300px);margin:14px 0 8px}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead{font-size:17px;color:var(--areia);text-align:center;max-width:60ch;line-height:1.5}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:22px;margin-top:38px;pointer-events:auto}
+.pick{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;border-radius:24px;text-decoration:none;color:var(--off);background:linear-gradient(180deg,rgba(55,52,48,.92),rgba(34,31,28,.94));border:1px solid rgba(232,228,220,.12);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.pick:hover,.pick:focus-visible{transform:translateY(-6px) scale(1.02);border-color:rgba(226,168,122,.6);box-shadow:0 20px 60px -20px rgba(192,96,24,.55);outline:none}
+.pick .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pedra);font-weight:600}
+.pick b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pick .d{font-size:13.5px;color:var(--areia);line-height:1.45;min-height:3em}
+.pick .n{font-size:13px;color:var(--pedra);margin-top:6px;padding-top:12px;border-top:1px solid rgba(232,228,220,.1)}
+.pick .n em{font-style:normal;color:var(--off);font-weight:700}
+.pick.ia{background:linear-gradient(165deg,rgba(192,96,24,.62),rgba(80,40,14,.72));border-color:rgba(226,168,122,.45)}
+.pick.ia .k{color:var(--brasa-clara)}.pick.ia .n em{color:var(--off)}
+.pick .seta{position:absolute;top:22px;right:22px;font-size:20px;color:var(--brasa-clara);transition:transform .3s}
+.pick:hover .seta{transform:translateX(5px)}
+.det{margin-top:22px;font-size:13px;color:var(--pedra);text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(140,136,128,.4)}
+.det:hover{color:var(--areia)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.on .fade{opacity:1;transform:none}
+.on .f1{transition-delay:.05s}.on .f2{transition-delay:.25s}.on .p1{transition-delay:.45s}.on .p2{transition-delay:.6s}.on .p3{transition-delay:.75s}.on .f3{transition-delay:1s}
+.saindo .ui{opacity:0;transition:opacity .5s}
+@media (max-width:900px){.top{position:absolute}html{overflow:auto;height:auto}body{overflow:visible;height:auto;min-height:100%}.ui{position:relative;min-height:100%;justify-content:flex-start;padding:84px 18px 30px}.top{padding:18px 18px}#alvo{height:150px;margin:8px 0}.lead{font-size:15px}.picks{grid-template-columns:1fr;gap:12px;margin-top:22px;width:100%}.pick{padding:18px 18px 16px}.pick b{font-size:24px}.pick .d{min-height:0}canvas{position:fixed}}
+@media (prefers-reduced-motion:reduce){.fade{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><img src="logo-hurtz.png" alt="Hurtz Company"><span>10/11 A 10/12/2026</span></div>
+<div class="ui" id="ui">
+  <div class="eyebrow fade f1">Resultado do 1º mês</div>
+  <h1 class="sr">Dra. Rayane Silva</h1>
+  <div id="alvo" aria-hidden="true"></div>
+  <p class="lead fade f2">Escolha o que ver: o resultado do 1º mês ou o atendimento da IA no WhatsApp.</p>
+  <nav class="picks">
+    <a class="pick fade p1" href="primeiro-mes/"><span class="seta">→</span><span class="k">10/11 a 10/12</span><b>1º mês</b><span class="d">Anúncios, procura, atendimento no WhatsApp e marcações do primeiro mês.</span><span class="n"><em>161</em> conversas · <em>23</em> pacientes marcadas</span></a>
+    <a class="pick ia fade p2" href="ia/"><span class="seta">→</span><span class="k">Desde 12/11, 24 horas</span><b>Atendimento da IA</b><span class="d">O que a Isa fez no WhatsApp, a qualquer hora, com todas as conversas.</span><span class="n"><em>188</em> pacientes · <em>19</em> marcadas pela IA</span></a>
+  </nav>
+  <a class="det fade f3" href="detalhes/#ia">Ir direto para todas as conversas e anúncios</a>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'), alvo = document.getElementById('alvo');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const OFF = [245, 242, 236], BR = [192, 96, 24], BRC = [226, 168, 122];
+  let GAP = 4, W, H, dpr, P = [], S = [], B = [], t0 = performance.now(), formado = false, saindo = null, mouse = { x: -9e3, y: -9e3 };
+
+  // pontos do título, amostrados de um canvas fora da tela
+  function alvos() {
+    const r = alvo.getBoundingClientRect(), off = document.createElement('canvas'), o = off.getContext('2d');
+    off.width = Math.max(1, Math.round(r.width)); off.height = Math.max(1, Math.round(r.height));
+    const duas = r.width < 640, linhas = duas ? ['Dra. Rayane', 'Silva'] : ['Dra. Rayane Silva'];
+    let fs = duas ? r.height / 2.35 : Math.min(r.height * .78, r.width / 7.2);
+    o.font = '800 ' + fs + 'px Inter, Arial, sans-serif';
+    const larg = Math.max(...linhas.map(l => o.measureText(l).width)); if (larg > r.width * .96) { fs *= r.width * .96 / larg; o.font = '800 ' + fs + 'px Inter, Arial, sans-serif'; }
+    o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
+    linhas.forEach((l, i) => o.fillText(l, off.width / 2, off.height / 2 + (i - (linhas.length - 1) / 2) * fs * 1.02));
+    const d = o.getImageData(0, 0, off.width, off.height).data, pts = [];
+    let cheios = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 140) cheios += 4;
+    const META = r.width < 640 ? 1500 : 3000, gap = Math.max(2, Math.round(Math.sqrt(cheios / META))); GAP = gap;
+    for (let y = 0; y < off.height; y += gap) for (let x = 0; x < off.width; x += gap) if (d[(y * off.width + x) * 4 + 3] > 140) pts.push([r.left + x, r.top + scrollY + y]);
+    for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+    return pts.slice(0, META * 1.3);
+  }
+  // borda arredondada dos botões (superelipse)
+  function borda(b, t, r) {
+    const a = r.width / 2 + 3, bb = r.height / 2 + 3, c = Math.cos(t), s = Math.sin(t), n = 10;
+    return [r.left + r.width / 2 + a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), r.top + r.height / 2 + bb * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)];
+  }
+  function montar(inicio) {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = Math.max(innerHeight, document.documentElement.scrollHeight);
+    cv.width = W * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pts = alvos();
+    if (inicio) P = pts.map(([tx, ty], i) => { const a = Math.random() * Math.PI * 2, rr = Math.max(W, innerHeight) * (.55 + Math.random() * .5);
+      return { x: W / 2 + Math.cos(a) * rr, y: innerHeight / 2 + Math.sin(a) * rr, vx: 0, vy: 0, tx, ty, a: Math.random() * 6.28, s: GAP * (Math.random() < .14 ? .75 : .5 + Math.random() * .2), c: Math.random() < .12 ? BR : Math.random() < .1 ? BRC : OFF, d: Math.random() * .9 }; });
+    else { while (P.length < pts.length) P.push({ ...P[P.length % Math.max(1, P.length)] }); P.length = pts.length; P.forEach((p, i) => { p.tx = pts[i][0]; p.ty = pts[i][1]; }); }
+    B = [...document.querySelectorAll('.pick')].map((el, k) => ({ el, k, hover: 0, q: Array.from({ length: 70 }, () => ({ t: Math.random() * 6.28, v: .0025 + Math.random() * .004, o: Math.random() * 4 - 2, s: .8 + Math.random() * 1.4 })) }));
+    if (reduce) { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); revelar(); }
+  }
+  function revelar() { if (formado) return; formado = true; document.body.classList.add('on'); }
+  function faisca(x, y, n, f, cor) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = f * (.4 + Math.random()); S.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: cor || (Math.random() < .5 ? BRC : OFF) }); } }
+
+  function quadro(now) {
+    const t = (now - t0) / 1000, sy = scrollY;
+    ctx.clearRect(0, 0, W, innerHeight);
+    // enxame: gira em volta do centro e depois converge para o título
+    const junta = reduce ? 1 : Math.min(1, Math.max(0, (t - .9) / 1.6));
+    const cx = W / 2, cy = alvo.getBoundingClientRect().top + alvo.offsetHeight / 2 + sy;
+    for (const p of P) {
+      let ax, ay;
+      if (saindo) { // o nome se separa e o enxame começa a girar em volta do centro da tela
+        const cx2 = W / 2, cy2 = sy + innerHeight / 2, dx = p.x - cx2, dy = p.y - cy2, dist = Math.hypot(dx, dy) + 1;
+        if (!p.ex) { p.ex = 1; const f = 2 + Math.random() * 5; p.vx += dx / dist * f + (Math.random() - .5) * 3; p.vy += dy / dist * f + (Math.random() - .5) * 3; }
+        const ox = -dy / dist * 2 - dx / dist * .25 + Math.sin(t * 1.6 + p.a) * .6, oy = dx / dist * 2 - dy / dist * .25 + Math.cos(t * 1.4 + p.a) * .6;
+        ax = ox * .3; ay = oy * .3; p.vx = p.vx * .9 + ax; p.vy = p.vy * .9 + ay; }
+      else {
+        const e = Math.max(0, Math.min(1, (junta - p.d * .35) / .65)), ee = e * e * (3 - 2 * e);
+        const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) + 1;
+        const ox = -dy / dist * 2.2 - dx / dist * .35 + Math.sin(t * 1.7 + p.a) * .5, oy = dx / dist * 2.2 - dy / dist * .35 + Math.cos(t * 1.3 + p.a) * .5;
+        const jx = Math.sin(t * 2 + p.a * 3) * .5, jy = Math.cos(t * 2.3 + p.a * 2) * .5;
+        ax = (1 - ee) * ox * .35 + ee * ((p.tx + jx - p.x) * .09); ay = (1 - ee) * oy * .35 + ee * ((p.ty + jy - p.y) * .09);
+        const mx = p.x - mouse.x, my = p.y - (mouse.y + sy), md = mx * mx + my * my;
+        if (ee > .9 && md < 4900) { const f = (4900 - md) / 4900 * 3.2; ax += mx / Math.sqrt(md + 1) * f; ay += my / Math.sqrt(md + 1) * f; }
+        p.vx = p.vx * (.78 + .1 * (1 - ee)) + ax; p.vy = p.vy * (.78 + .1 * (1 - ee)) + ay;
+      }
+      p.x += p.vx; p.y += p.vy;
+      const sp = Math.min(1, Math.hypot(p.vx, p.vy) / 6), al = saindo ? .85 : .55 + .45 * (1 - sp);
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + al + ')';
+      ctx.fillRect(p.x - p.s / 2, p.y - sy - p.s / 2, p.s, p.s);
+    }
+    if (!formado && junta >= 1 && t > 2.9) revelar();
+    // partículas correndo na borda dos botões
+    if (formado) for (const b of B) {
+      const r = b.el.getBoundingClientRect(), vis = Math.min(1, Math.max(0, (t - 3.3 - b.k * .15) / .8));
+      b.hover += ((b.el.matches(':hover,:focus-visible') ? 1 : 0) - b.hover) * .12;
+      for (const q of b.q) {
+        q.t += q.v * (1 + b.hover * 3.5);
+        const [x, y] = borda(b, q.t, r); const o = q.o * (1 + b.hover * 2.5);
+        const nx = x - (r.left + r.width / 2), ny = y - (r.top + r.height / 2), nd = Math.hypot(nx, ny) + 1;
+        ctx.fillStyle = 'rgba(' + (b.k === 2 ? '226,168,122' : '245,242,236') + ',' + (vis * (.35 + b.hover * .55)) + ')';
+        ctx.fillRect(x + nx / nd * o - q.s / 2, y + ny / nd * o - q.s / 2, q.s, q.s);
+        if (b.hover > .5 && Math.random() < .015) S.push({ x, y: y + sy, vx: nx / nd * (1 + Math.random() * 1.5), vy: ny / nd * (1 + Math.random() * 1.5), l: 1, c: b.k === 2 ? BRC : OFF });
+      }
+    }
+    // faíscas
+    for (let i = S.length - 1; i >= 0; i--) { const f = S[i]; f.x += f.vx; f.y += f.vy; f.vx *= .96; f.vy *= .96; f.l -= .022; if (f.l <= 0) { S.splice(i, 1); continue; }
+      ctx.fillStyle = 'rgba(' + f.c[0] + ',' + f.c[1] + ',' + f.c[2] + ',' + f.l + ')'; ctx.fillRect(f.x - 1, f.y - sy - 1, 2, 2); }
+    requestAnimationFrame(quadro);
+  }
+
+  document.querySelectorAll('.pick,.det').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;
+    e.preventDefault(); const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2 + scrollY;
+    saindo = { x, y, t: performance.now() }; faisca(e.clientX || x, (e.clientY || y - scrollY) + scrollY, 40, 5);
+    document.body.classList.add('saindo');
+    setTimeout(() => { try { sessionStorage.setItem('enxame', JSON.stringify(P.map(p => [Math.round(p.x), Math.round(p.y - scrollY), +p.vx.toFixed(2), +p.vy.toFixed(2), p.c === BR ? 1 : p.c === BRC ? 2 : 0]))); } catch (_) {} location.href = a.href; }, 750);
+  }));
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('mouseleave', () => { mouse.x = mouse.y = -9e3; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => montar(false), 150); });
+  addEventListener('pageshow', e => { if (e.persisted) { saindo = null; P.forEach(p => p.ex = 0); document.body.classList.remove('saindo'); montar(false); } });
+  (document.fonts && document.fonts.load ? document.fonts.load('800 80px Inter') : Promise.resolve()).catch(() => {}).then(() => { montar(true); requestAnimationFrame(quadro); });
+})();
+</script>
+</body>
+</html>
