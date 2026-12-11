@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:#F5F2EC;--card:#FFFFFF;--soft:#F7F4EE;--line:#E8E4DC;--ink:#181614;--ink2:#3D3A36;--mut:#8C8880;
---acc:#C06018;--acc-d:#974A12;--acc-s:#F9EDE3;--acc-m:#E2A87A;--ok:#1A7A4A;--ok-s:#E3F0E8;--bad:#B52A2A;--bad-s:#FBE9E7;--warn:#9A6B05;--warn-s:#FBF1D4;
+--bg:#F5F2EC;--card:#FFFFFF;--soft:#F7F4EE;--line:#E8E4DC;--ink:#181614;--ink2:#3D3A36;--mut:#67635C;
+--acc:#C06018;--acc-d:#974A12;--acc-s:#F9EDE3;--acc-m:#E2A87A;--ok:#1A7A4A;--ok-s:#E3F0E8;--bad:#B52A2A;--bad-s:#FBE9E7;--warn:#7F5804;--warn-s:#FBF1D4;
 --o1:#C06018;--o2:#E2A87A;--o3:#3D3A36;--o4:#BDB6AA;
 --sh:0 1px 2px rgba(24,22,20,.04),0 10px 30px -14px rgba(24,22,20,.14);
 --fd:"Outfit",Inter,sans-serif;--fb:Inter,system-ui,sans-serif}
@@ -28,7 +28,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.5vw,16px)}
 .mut{color:var(--mut)}
 /* ===== HERO ===== */
-:root{--h-bg:#FFFFFF;--h-ink:#181614;--h-mut:#8C8880;--h-txt:#3D3A36;--h-line:#E8E4DC;--h-soft:#F7F4EE;--h-soft2:#EFEBE3;--h-acc:#974A12;--h-bad-bg:#FBE9E7;--h-bad:#B52A2A}
+:root{--h-bg:#FFFFFF;--h-ink:#181614;--h-mut:#67635C;--h-txt:#3D3A36;--h-line:#E8E4DC;--h-soft:#F7F4EE;--h-soft2:#EFEBE3;--h-acc:#974A12;--h-bad-bg:#FBE9E7;--h-bad:#B52A2A}
 :root[data-theme=dark]{--h-bg:#181614;--h-ink:#F5F2EC;--h-mut:rgba(245,242,236,.6);--h-txt:rgba(245,242,236,.82);--h-line:rgba(255,255,255,.12);--h-soft:rgba(255,255,255,.05);--h-soft2:rgba(255,255,255,.1);--h-acc:#E2A87A;--h-bad-bg:rgba(242,122,114,.18);--h-bad:#F7A59E}
 .lg-l{display:none!important}:root[data-theme=dark] .lg-l{display:block!important}:root[data-theme=dark] .lg-d{display:none!important}
 .hero{background:var(--h-bg);color:var(--h-ink);padding-bottom:28px;border-bottom:1px solid var(--h-line)}
@@ -57,7 +57,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .isa-btns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .hbtn{border:1px solid var(--h-line);background:var(--h-soft);color:var(--h-ink);border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer}
 .hbtn:hover{background:var(--h-soft2)}
-.hbtn.pri{background:#C06018;border-color:#C06018;color:#fff;font-weight:600}
+.hbtn.pri{background:#A8520F;border-color:#A8520F;color:#fff;font-weight:600}
 .queue{background:var(--h-soft);border:1px solid var(--h-line);border-radius:22px;padding:18px}
 .queue h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .queue h3 small{font:500 12px var(--fb);color:var(--h-mut)}
@@ -68,7 +68,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .qi input{width:17px;height:17px;margin:2px 0 0;accent-color:#C06018;cursor:pointer}
 .qi b{font-size:14px;font-weight:600;display:block;line-height:1.3}
 .qi small{font-size:12px;color:var(--h-mut)}
-.qi .t{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--h-soft2);color:var(--h-txt)}
+.qi .t{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--h-soft2);color:var(--h-txt)}
 .qi .t.bad{background:var(--h-bad-bg);color:var(--h-bad)}
 .qi.done{opacity:.45}.qi.done b{text-decoration:line-through}
 .qempty{padding:20px;text-align:center;color:var(--h-mut);font-size:14px}
@@ -92,7 +92,7 @@ select.act{border-color:var(--acc);color:var(--acc-d)}
 .sec-h p{font-size:14px;color:var(--mut);max-width:620px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-d);margin-bottom:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
-.card h3{margin-bottom:2px}.card .sub{font-size:13px;color:var(--mut);margin-bottom:14px}
+.card h3{margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.per{font:600 12px var(--fb);padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}.card .sub{font-size:13px;color:var(--mut);margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 /* KPIs */
@@ -126,9 +126,9 @@ select.act{border-color:var(--acc);color:var(--acc-d)}
 .fn .pb{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:8px}.fn .pb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .5s}
 .fn .p{font-size:12px;color:var(--mut)}
 .fn .p b{color:var(--ink);font-weight:600}
-.fn .tm{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink2)}
+.fn .tm{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink2)}
 .fn .ob{display:flex;height:8px;border-radius:9px;overflow:hidden;margin:2px 0 6px}
-.fn .ol{display:grid;gap:2px;font-size:11px;color:var(--mut)}
+.fn .ol{display:grid;gap:2px;font-size:12px;color:var(--mut)}
 .fn .ol span{display:flex;align-items:center;gap:6px}.fn .ol i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .fx{grid-row:3;grid-column:var(--c);border-radius:14px;padding:10px 12px;font-size:12px;background:var(--soft);color:var(--ink2);position:relative;cursor:pointer;border:1px dashed var(--line)}
 .fx::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:2px dashed var(--line)}
@@ -161,7 +161,7 @@ td small{display:block;font-size:12px;color:var(--mut)}
 .jr s{flex:1;height:2px;background:var(--line);text-decoration:none}
 .jr s.d{background:var(--acc)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,96,24,.45)}70%{box-shadow:0 0 0 7px rgba(192,96,24,0)}100%{box-shadow:0 0 0 0 rgba(192,96,24,0)}}
-.jl{display:flex;justify-content:space-between;width:210px;font-size:10px;color:var(--mut);margin-top:4px}
+.jl{display:flex;justify-content:space-between;width:210px;font-size:12px;color:var(--mut);margin-top:4px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--ink2)}
 .p-ok{background:var(--ok-s);color:var(--ok)}.p-bad{background:var(--bad-s);color:var(--bad)}.p-warn{background:var(--warn-s);color:var(--warn)}.p-acc{background:var(--acc-s);color:var(--acc-d)}
 .more{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
@@ -178,7 +178,7 @@ td small{display:block;font-size:12px;color:var(--mut)}
 .insight{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--acc-s);font-size:14px;color:var(--ink)}
 .stg{display:grid;gap:8px}
 .stg .r{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
-.stg .r .t{height:26px;background:var(--soft);border-radius:8px;overflow:hidden}.stg .r .t i{display:flex;align-items:center;height:100%;padding-left:8px;font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:8px;min-width:fit-content}
+.stg .r .t{height:26px;display:flex;align-items:center;gap:8px}.stg .r .t i{display:block;height:100%;background:var(--acc);border-radius:8px}.stg .r .t em{font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
 .stg .r .v{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}
 .cov{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .cov b{font:600 28px var(--fd);flex:none}
@@ -197,12 +197,12 @@ td small{display:block;font-size:12px;color:var(--mut)}
 .idea ol{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);display:grid;gap:4px}
 .idea .acts{display:flex;gap:8px;margin-top:auto;align-items:center;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;height:40px;font-size:13px;font-weight:600;cursor:pointer}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri{background:#A8520F;border-color:#A8520F;color:#fff}
 .idea.plan{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-s)}
 .idea.dis{opacity:.5}
 .idea .stt{font-size:13px;font-weight:600;color:var(--acc-d)}
-.foot{padding:30px 0 100px;font-size:12px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.demo{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--warn-s);color:var(--warn)}
+.foot{padding:30px 0 110px;font-size:12px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--warn-s);color:var(--warn)}
 .empty{padding:22px;text-align:center;color:var(--mut);font-size:14px}
 /* chat */
 .chat{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:60;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.18)}
@@ -215,7 +215,7 @@ td small{display:block;font-size:12px;color:var(--mut)}
 .msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
 .m{max-width:92%;font-size:14px;line-height:1.5;padding:10px 13px;border-radius:16px}
 .m.isa{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
-.m.me{background:var(--acc);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.m.me{background:#A8520F;color:#fff;border-top-right-radius:4px;align-self:flex-end}
 .m ul{margin:6px 0 0;padding-left:18px}.m li{margin:2px 0}
 .m .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .m .acts button{border:1px solid var(--acc);background:var(--card);color:var(--acc-d);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
@@ -226,13 +226,15 @@ td small{display:block;font-size:12px;color:var(--mut)}
 .sugs button:hover{border-color:var(--acc);color:var(--acc-d)}
 .chat form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
 .chat input{flex:1;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
-.chat form button{height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;padding:0 16px;font-weight:600;cursor:pointer}
+.chat form button{height:44px;border:0;border-radius:12px;background:#A8520F;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}
 .launch{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 18px 5px 5px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.25);font-weight:600;font-size:14px}
 .launch .f{width:46px;height:46px;border-radius:50%;background:#F9EDE3;overflow:hidden;position:relative}
 .launch .f svg{width:46px;height:46px;display:block}
 .launch::before{content:"";position:absolute;left:3px;top:3px;width:50px;height:50px;border-radius:50%;border:2px solid #C06018;animation:ring 2.6s infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.4);opacity:0}}
 .launch.hide{display:none}
+.launch.away{opacity:0;pointer-events:none;transform:translateY(12px)}.launch{transition:opacity .2s,transform .2s}
+@media(max-width:640px){.launch{right:12px;bottom:12px}.launch .f{width:40px;height:40px}.launch .f svg{width:40px;height:40px}.launch::before{width:44px;height:44px}}
 /* responsivo */
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.isa-hero{grid-template-columns:auto minmax(0,1fr)}.queue{grid-column:1/-1}.ideas{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -287,7 +289,7 @@ td small{display:block;font-size:12px;color:var(--mut)}
  .fsel select,.fsel .clear{flex:none}
  .kpis{gap:10px}
  .kpi{padding:12px 12px 10px;border-radius:16px}
- .kpi .l{font-size:12px}.kpi .v{font-size:22px;margin:6px 0 4px}.kpi .s{font-size:11px;margin-top:4px}
+ .kpi .l{font-size:12px}.kpi .v{font-size:22px;margin:6px 0 4px}.kpi .s{font-size:12px;margin-top:4px}
  .spark{height:26px;padding-top:8px}.spark svg{height:26px}
  .strip{margin-top:10px;border-radius:16px}.strip div{padding:12px 14px}.strip b{font-size:17px}
  .jtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}.jtabs button{flex:none;padding:8px 12px}
@@ -312,11 +314,11 @@ td small{display:block;font-size:12px;color:var(--mut)}
  .mt tbody tr:last-child{border-bottom:0}
  .mt td{padding:0;border:0;text-align:left!important;background:none!important;font-size:14px}
  .mt td:first-child{grid-column:1/-1}
- .mt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:1px}
+ .mt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);margin-bottom:1px}
  .mt tfoot td{padding:10px 0 0!important}
  .hb{grid-template-columns:84px minmax(0,1fr) 92px;gap:10px;font-size:13px}
- #ret .hb{grid-template-columns:118px minmax(0,1fr) 28px!important}
- .trio{gap:6px}.trio div{padding:10px}.trio b{font-size:20px}.trio small{font-size:11px}
+ #ret .hb{grid-template-columns:118px minmax(0,1fr) 52px!important}
+ .trio{gap:6px}.trio div{padding:10px}.trio b{font-size:20px}.trio small{font-size:12px}
  .cov b{font-size:24px}
  .fig{height:210px}
  .ideas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
@@ -409,19 +411,19 @@ td small{display:block;font-size:12px;color:var(--mut)}
  </section>
 
  <section class="sec grid">
-  <div class="card c8"><h3>Leads recebidos por origem</h3><div class="sub" id="evoSub"></div><div class="fig" id="evo"><svg></svg><div class="tip"></div></div>
+  <div class="card c8"><h3>Leads recebidos por origem <span class="per" data-p="cur"></span></h3><div class="sub" id="evoSub"></div><div class="fig" id="evo"><svg></svg><div class="tip"></div></div>
    <div class="legend" id="evoLeg"></div></div>
-  <div class="card c4"><h3>Tempo de resposta e venda</h3><div class="sub">Conversão em venda pelo tempo até o primeiro contato</div><div id="resp"></div><div class="insight" id="respIns"></div></div>
+  <div class="card c4"><h3>Tempo de resposta e venda <span class="per">leads de 45 a 180 dias atrás</span></h3><div class="sub">Quanto dos leads virou venda, pelo tempo até o primeiro contato. Usa leads antigos porque a venda leva semanas</div><div id="resp"></div><div class="insight" id="respIns"></div></div>
  </section>
 
  <section class="sec grid">
-  <div class="card c6"><h3>Origem dos leads</h3><div class="sub">No período, com a conversão medida em leads de 45 a 180 dias atrás</div><div class="tw"><table class="mt" id="orig"></table></div></div>
-  <div class="card c6"><h3>Vendedores</h3><div class="sub">No período, com os filtros aplicados</div><div class="tw"><table class="mt" id="vend"></table></div></div>
+  <div class="card c6"><h3>Origem dos leads <span class="per" data-p="cur"></span></h3><div class="sub">Leads, vendas e mensalidade no período. A conversão usa leads de 45 a 180 dias atrás</div><div class="tw"><table class="mt" id="orig"></table></div></div>
+  <div class="card c6"><h3>Vendedores <span class="per" data-p="cur"></span></h3><div class="sub">No período, com os filtros aplicados. Fecha* conta propostas decididas nos últimos 90 dias</div><div class="tw"><table class="mt" id="vend"></table></div></div>
  </section>
 
  <section class="sec grid">
-  <div class="card c7"><h3>Pipeline no CRM</h3><div class="sub">Negócios abertos na data de referência, pelas etapas do RD Station</div><div class="stg" id="stg"></div><div class="cov" id="cov"></div></div>
-  <div class="card c5"><h3>Retenção</h3><div class="sub">Pedidos de cancelamento resolvidos no período</div><div id="ret"></div></div>
+  <div class="card c7"><h3>Pipeline no CRM <span class="per" data-p="day"></span></h3><div class="sub">Negócios abertos na data de referência, pelas etapas do RD Station</div><div class="stg" id="stg"></div><div class="cov" id="cov"></div></div>
+  <div class="card c5"><h3>Retenção <span class="per" data-p="cur"></span></h3><div class="sub">Pedidos de cancelamento resolvidos no período</div><div id="ret"></div></div>
  </section>
 
  <section class="sec">
@@ -657,6 +659,7 @@ function render(){
  $('#kpis').innerHTML=K.map(k=>`<div class="kpi${k.hi?' hi':''}"><span class="l">${k.l}</span><span class="v">${k.v}</span><div>${k.c}</div><span class="s">${k.s}</span>${k.hi?`<div class="meta"><i style="width:${Math.min(100,c.newM/c.META*100)}%"></i></div>`:''}<div class="spark">${spark(k.sp,ACC)}</div></div>`).join('');
  const net=S.mrr-c.lostMRR-c.disc;
  $('#strip').innerHTML=`<div><span>Implantação vendida</span><b>${R$(S.imp)}</b><small>${S.wn} ${pl(S.wn,'contrato','contratos')}</small></div><div><span>Mensalidade líquida</span><b style="color:${net<0?'var(--bad)':'inherit'}">${net<0?'−':''}${R$(Math.abs(net))}</b><small>nova menos cancelada e descontos</small></div><div><span>Carteira ativa</span><b>${R$(c.cart.mrr)}</b><small>${N(c.cart.cli)} clientes</small></div><div><span>Cobertura da meta</span><b>${c.gap?D1(c.weighted/c.gap)+'x':'meta batida'}</b><small>${c.gap?`em negociação para ${R$(c.gap)} que faltam`:R$(c.newM)+' no mês'}</small></div>`;
+ document.querySelectorAll('[data-p=cur]').forEach(e=>e.textContent=st.per==='d'?'Hoje':st.per==='m'?'Mês até '+brs(c.E):(PERS.find(p=>p[0]===st.per)||[,''])[1]);document.querySelectorAll('[data-p=day]').forEach(e=>e.textContent='Em '+brs(c.E));
  renderIsa(c);
  renderFlow(c);
  renderJourney(c);
@@ -670,16 +673,16 @@ function render(){
  const omx=Math.max(1,...c.og.map(o=>o.n));
  $('#orig').innerHTML=`<thead><tr><th>Origem</th><th>Leads</th><th class="n">Conversão</th><th class="n">Vendas</th><th class="n">Mensalidade</th></tr></thead><tbody>${c.og.map(o=>`<tr><td><span class="who"><i class="av" style="background:${OC[o.o]};color:#fff;width:12px;height:12px;border-radius:4px;margin-right:10px"></i><b>${o.o}</b></span></td><td><span style="display:inline-block;height:8px;border-radius:9px;background:${OC[o.o]};width:${o.n/omx*80}px;margin-right:8px;vertical-align:middle"></span>${o.n}</td><td class="n">${o.hn>=10?pct(o.c):'–'}<small>${o.hw} de ${o.hn}</small></td><td class="n">${o.w}</td><td class="n"><b>${R$(o.mrr)}</b></td></tr>`).join('')}</tbody>`;
  // vendedores
- $('#vend').innerHTML=`<thead><tr><th>Vendedor</th><th class="n">Leads</th><th class="n">Em 1 h</th><th class="n">Propostas</th><th class="n">Vendas</th><th class="n">Fecha*</th><th class="n">Mensalidade</th></tr></thead><tbody>${c.vs.map(x=>`<tr><td><span class="who"><i class="av" style="font-style:normal">${x.v[0]}</i><b>${x.v}</b></span></td><td class="n">${x.n}</td><td class="n">${pct(x.r1)}</td><td class="n">${x.props}</td><td class="n">${x.won}</td><td class="n">${pct(x.close)}</td><td class="n"><b>${R$(x.mrr)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="7" class="mut" style="font-size:12px;border:0;padding-top:10px">* das propostas decididas nos últimos 90 dias</td></tr></tfoot>`;
+ $('#vend').innerHTML=`<thead><tr><th>Vendedor</th><th class="n">Leads</th><th class="n">Em 1 h</th><th class="n">Propostas</th><th class="n">Vendas</th><th class="n">Fecha*</th><th class="n">Mensalidade</th></tr></thead><tbody>${c.vs.map(x=>`<tr><td><span class="who"><i class="av" style="font-style:normal">${x.v[0]}</i><b>${x.v}</b></span></td><td class="n">${x.n}</td><td class="n">${pct(x.r1)}</td><td class="n">${x.props}</td><td class="n">${x.won}</td><td class="n">${pct(x.close)}</td><td class="n"><b>${R$(x.mrr)}</b></td></tr>`).join('')}</tbody>`;
  // pipeline
  const SG=['Prospecção','Levantamento de necessidades','Pausado','Fechado','Instalação'];
  const sv=SG.map(s=>{const g=c.open.filter(L=>c.crm(L)===s);return {s,n:g.length,v:g.reduce((a,L)=>a+(L.mrr||0),0)}});const smx=Math.max(1,...sv.map(x=>x.n));
  const SC={'Prospecção':'#E2A87A','Levantamento de necessidades':'#C06018','Pausado':'#B8A27A','Fechado':'#974A12','Instalação':'#1A7A4A'};
- $('#stg').innerHTML=sv.map(x=>`<div class="r"><span>${x.s==='Levantamento de necessidades'?'Levantamento':x.s}</span><div class="t"><i style="width:${Math.max(x.n/smx*100,x.n?10:0)}%;background:${SC[x.s]}">${x.n||''}</i></div><span class="v">${x.v?R$(x.v)+'/mês':'–'}</span></div>`).join('');
+ $('#stg').innerHTML=sv.map(x=>`<div class="r"><span>${x.s==='Levantamento de necessidades'?'Levantamento':x.s}</span><div class="t"><i style="width:${x.n/smx*85}%;background:${SC[x.s]}"></i><em>${x.n}</em></div><span class="v">${x.v?R$(x.v)+'/mês':'–'}</span></div>`).join('');
  $('#cov').innerHTML=c.gap?`<b>${D1(c.weighted/c.gap)}x</b><p>O pipeline ponderado pela etapa soma ${R$(c.weighted)}/mês. Faltam ${R$(c.gap)} para a meta do mês.${c.weighted/c.gap<1?' O pipeline não cobre a meta.':''}</p>`:`<b>✓</b><p>Meta do mês batida: ${R$(c.newM)} de ${R$(c.META)}.</p>`;
  // retenção
  const cs=c.cs,sav=cs.filter(x=>x.retained);const why={};cs.forEach(x=>why[x.why]=(why[x.why]||0)+1);const wl=Object.entries(why).sort((a,b)=>b[1]-a[1]);
- $('#ret').innerHTML=cs.length?`<div class="trio"><div><span>Pedidos</span><b>${cs.length}</b><small>${R$(cs.reduce((a,x)=>a+x.mrr,0))}/mês em jogo</small></div><div><span>Retidos</span><b style="color:var(--ok)">${sav.length}</b><small>${R$(c.disc)} em descontos</small></div><div><span>Perdidos</span><b style="color:var(--bad)">${cs.length-sav.length}</b><small>−${R$(c.lostMRR)}/mês</small></div></div>${wl.map(([w,n])=>`<div class="hb" style="grid-template-columns:150px minmax(0,1fr) 40px"><span style="font-size:13px">${w}</span><div class="t"><i style="width:${n/wl[0][1]*100}%;background:var(--bad)"></i></div><span class="v">${n}</span></div>`).join('')}`:'<div class="empty">Nenhum pedido de cancelamento resolvido no período.</div>';
+ $('#ret').innerHTML=cs.length?`<div class="trio"><div><span>Pedidos</span><b>${cs.length}</b><small>${R$(cs.reduce((a,x)=>a+x.mrr,0))}/mês em jogo</small></div><div><span>Retidos</span><b style="color:var(--ok)">${sav.length}</b><small>${R$(c.disc)} em descontos</small></div><div><span>Perdidos</span><b style="color:var(--bad)">${cs.length-sav.length}</b><small>−${R$(c.lostMRR)}/mês</small></div></div>${wl.map(([w,n])=>`<div class="hb" style="grid-template-columns:150px minmax(0,1fr) 56px"><span style="font-size:13px">${w}</span><div class="t"><i style="width:${n/cs.length*100}%;background:var(--bad)"></i></div><span class="v">${n} de ${cs.length}</span></div>`).join('')}`:'<div class="empty">Nenhum pedido de cancelamento resolvido no período.</div>';
  renderIdeas(c);
  const key=[st.date,st.per,st.vend,st.orig,st.segm,st.prod].join('|');
  if(key!==lastKey){if(lastKey)mood('thinking',700);lastKey=key;animBrief()}else document.querySelectorAll('#brief li').forEach(x=>x.classList.add('in'));
@@ -689,7 +692,7 @@ new MutationObserver(()=>{document.querySelectorAll('.mt').forEach(tb=>{const h=
 /* ---------- Isa ---------- */
 function queueItems(c){
  const q=[];
- c.late.slice(0,5).forEach(L=>q.push({k:'l'+L.id,t:`Responder ${L.c}`,s:`${L.co} · ${L.prod} · ${L.orig}`,tg:`${Math.round((+c.E-+L.created)/36e5)} h sem resposta`,bad:1}));
+ c.late.slice(0,5).forEach(L=>q.push({k:'l'+L.id,t:`Responder ${L.c}`,s:`${L.co} · ${L.prod} · ${L.orig}`,tg:`${(h=>h<48?Math.round(h)+' h':Math.round(h/24)+' dias')((+c.E-+L.created)/36e5)} sem resposta`,bad:1}));
  c.cRisk.slice(0,3).forEach(x=>q.push({k:'c'+x.id,t:`Ligar para ${x.c}`,s:`${x.co} · ${x.why.toLowerCase()} · ${R$(x.mrr)}/mês`,tg:'quer cancelar',bad:1}));
  c.unsigned.slice(0,3).forEach(L=>q.push({k:'s'+L.id,t:`Cobrar assinatura: ${L.co}`,s:`Fechado em ${brs(L.won)} · ${R$(L.mrr)}/mês`,tg:'D4Sign'}));
  [...c.stale].sort((a,b)=>b.mrr-a.mrr).slice(0,5).forEach(L=>q.push({k:'p'+L.id,t:`Retomar proposta: ${L.co}`,s:`${L.c} · ${R$(L.mrr)}/mês`,tg:`${c.days(c.lastTouch(L))} dias parada`}));
@@ -701,7 +704,7 @@ function renderIsa(c){
  $('#hello').innerHTML=`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}${st.vend?', <span>'+esc(st.vend)+'</span>':''}.`;
  const it=[];const ym=c.yLeads.filter(L=>L.orig==='Marketing').length;
  it.push(['#E2A87A',`Ontem ${c.yLeads.length===1?'entrou <b>1 lead</b>':'entraram <b>'+c.yLeads.length+' leads</b>'}${ym?`, ${ym} do marketing`:''}.`]);
- it.push(c.late.length?['#F27A72',`<b>${c.late.length} ${pl(c.late.length,'lead está','leads estão')} sem resposta</b> há mais de 4 horas. ${esc(c.late[0].c)} espera há ${Math.round((+c.E-+c.late[0].created)/36e5)} h.`]:['#52C48E','Nenhum lead esperando resposta.']);
+ it.push(c.late.length?['#F27A72',`<b>${c.late.length} ${pl(c.late.length,'lead está','leads estão')} sem resposta</b> há mais de 4 horas. ${esc(c.late[0].c)} espera há ${(h=>h<48?Math.round(h)+' h':Math.round(h/24)+' dias')((+c.E-+c.late[0].created)/36e5)}.`]:['#52C48E','Nenhum lead esperando resposta.']);
  if(c.stale.length)it.push(['#E8C25A',`<b>${c.stale.length} propostas</b> sem contato há 5 dias ou mais, somando <b>${R$(c.stale.reduce((a,L)=>a+L.mrr,0))}/mês</b>.`]);
  if(c.unsigned.length)it.push(['#E8C25A',`<b>${c.unsigned.length} ${pl(c.unsigned.length,'venda espera','vendas esperam')}</b> assinatura no D4Sign.`]);
  if(c.cRisk.length)it.push(['#F27A72',`<b>${c.cRisk.length} ${pl(c.cRisk.length,'cliente pediu','clientes pediram')} cancelamento</b> e ${pl(c.cRisk.length,'espera','esperam')} retorno.`]);
@@ -737,7 +740,7 @@ function renderFlow(c){
   fx(1,noCold?'bad':'',noC.length,` sem contato${noCold?`, ${noCold} há mais de 1 dia`:''}`,'semcontato')+
   fx(2,semVis>n[1]*.4?'warn':'',semVis,' sem visita marcada','semvisita')+
   fx(3,semProp>2?'warn':'',semProp,' orçamento em montagem','semproposta')+
-  fx(4,lost?'bad':'',`${neg} · ${lost}`,` em negociação · perdidas`,'negociando')+
+  fx(4,lost?'bad':'',neg,` em negociação${lost?`, ${lost} ${pl(lost,'perdida','perdidas')}`:''}`,'negociando')+
   fx(5,aAss?'warn':'',aAss,' aguardando assinatura','assinatura')+
   fx(6,'',aInst,' aguardando instalação','instalacao');
  $('#flowSub').textContent=`${n[0]} leads recebidos ${st.per==='d'?'hoje':'no período'}, contados na etapa em que estão em ${br(c.D)}. O tempo é a mediana até chegar na etapa.`;
@@ -767,7 +770,7 @@ function renderJourney(c){
  const ord={parados:0,andamento:1,ganhos:2,perdidos:3};
  list.sort((a,b)=>ord[a.j.k]-ord[b.j.k]||b.L.created-a.L.created);
  const dots=(r)=>{const s=r.j.s;let h='';for(let i=0;i<7;i++){const cls=i<s?'d':i===s?(r.j.lost?'x':r.j.k==='parados'?'w':s===6?'d':'c'):'';h+=(i?`<s class="${i<=s&&!(r.j.lost&&i===s)?'d':''}"></s>`:'')+`<i class="${cls}" title="${STEPS[i]}"></i>`}return `<div class="jr">${h}</div>`};
- $('#jtable').innerHTML=list.length?`<thead><tr><th>Lead</th><th>Origem</th><th>Entrou</th><th>Jornada <span class="mut" style="font-weight:400">· recebido → instalado</span></th><th>Situação</th><th>Próximo passo</th><th class="n">Mensalidade</th></tr></thead><tbody>${list.slice(0,jLimit).map(r=>{const L=r.L;return `<tr><td><b>${esc(L.co)}</b><small>${esc(L.c)} · ${L.vend}</small></td><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${OC[L.orig]};margin-right:6px"></span>${L.orig}</td><td>${brs(L.created)}</td><td>${dots(r)}<div class="jl"><span>${STEPS[0]}</span><span>${STEPS[r.j.s]}</span><span>${STEPS[6]}</span></div></td><td><span class="pill ${r.j.cls}">${esc(r.j.lab)}</span></td><td>${r.j.next}</td><td class="n">${L.mrr?R$(L.mrr):'–'}</td></tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Nenhum lead nesta lista.</td></tr></tbody>';
+ $('#jtable').innerHTML=list.length?`<thead><tr><th>Lead</th><th>Origem</th><th>Entrou</th><th>Jornada <span class="mut" style="font-weight:400">· recebido → instalado</span></th><th>Situação</th><th>Próximo passo</th><th class="n">Mensalidade</th></tr></thead><tbody>${list.slice(0,jLimit).map(r=>{const L=r.L;return `<tr><td><b>${esc(L.co)}</b><small>${esc(L.c)} · ${L.vend}</small></td><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${OC[L.orig]};margin-right:6px"></span>${L.orig}</td><td>${brs(L.created)}</td><td>${dots(r)}<div class="jl"><span>${STEPS[0]}</span><span>${r.j.s>0&&r.j.s<6?STEPS[r.j.s]:''}</span><span>${STEPS[6]}</span></div></td><td><span class="pill ${r.j.cls}">${esc(r.j.lab)}</span></td><td>${r.j.next}</td><td class="n">${L.mrr?R$(L.mrr):'–'}</td></tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Nenhum lead nesta lista.</td></tr></tbody>';
  $('#jmore').hidden=list.length<=jLimit;$('#jmore').textContent=`Mostrar mais (${list.length-jLimit})`;
 }
 
@@ -805,14 +808,15 @@ function drawEvo(c){
 function paintEvo(){
  const box=$('#evo'),s=box.querySelector('svg'),tip=box.querySelector('.tip');if(!evo||!s.clientWidth)return;
  const W=s.clientWidth,H=s.clientHeight,pl_=28,pr=8,pt=10,pb=24,pts=evo.pts;const max=Math.max(4,...pts.map(p=>p.o.reduce((a,b)=>a+b,0)));const bw=(W-pl_-pr)/pts.length;const y=v=>pt+(H-pt-pb)*(1-v/max);
- let g='';[0,Math.round(max/2),max].forEach(t=>g+=`<line x1="${pl_}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl_-7}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${t}</text>`);
+ let g='';[0,Math.round(max/2),max].forEach(t=>g+=`<line x1="${pl_}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl_-7}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${t}</text>`);
  const every=Math.ceil(pts.length/(W<520?5:9));
- pts.forEach((p,i)=>{const x=pl_+i*bw,w=Math.max(3,bw*.62),x0=x+(bw-w)/2;let acc=0;p.o.forEach((v,j)=>{if(!v)return;const top=acc+v;g+=`<rect x="${x0}" y="${y(top)}" width="${w}" height="${y(acc)-y(top)-1}" rx="${Math.min(3,w/4)}" fill="${OC[ORIG[j]]}"/>`;acc=top});if(p.w)g+=`<circle cx="${x+bw/2}" cy="${y(acc)-8}" r="${Math.min(5,Math.max(3,bw/5))}" fill="var(--ink)"/>${p.w>1?`<text x="${x+bw/2}" y="${y(acc)-5}" text-anchor="middle" font-size="8" fill="var(--bg)" font-weight="700">${p.w}</text>`:''}`;if(i%every===0)g+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${brs(p.a)}</text>`;g+=`<rect x="${x}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`});
+ pts.forEach((p,i)=>{const x=pl_+i*bw,w=Math.max(3,bw*.62),x0=x+(bw-w)/2;let acc=0;p.o.forEach((v,j)=>{if(!v)return;const top=acc+v;g+=`<rect x="${x0}" y="${y(top)}" width="${w}" height="${y(acc)-y(top)-1}" rx="${Math.min(3,w/4)}" fill="${OC[ORIG[j]]}"/>`;acc=top});if(p.w)g+=`<circle cx="${x+bw/2}" cy="${y(acc)-8}" r="${Math.min(5,Math.max(3,bw/5))}" fill="var(--ink)"/>${p.w>1?`<text x="${x+bw/2}" y="${y(acc)-5}" text-anchor="middle" font-size="8" fill="var(--bg)" font-weight="700">${p.w}</text>`:''}`;if(i%every===0)g+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mut)">${brs(p.a)}</text>`;g+=`<rect x="${x}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`});
  s.innerHTML=g;
  s.onmousemove=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.opacity=0;return}const p=pts[+i],tot=p.o.reduce((a,b)=>a+b,0);tip.innerHTML=`<b>${evo.wk?'Semana de '+brs(p.a):brs(p.a)}</b><br>${tot} leads · ${p.w} ${pl(p.w,'venda','vendas')}<br>${ORIG.map((o,j)=>p.o[j]?o+' '+p.o[j]:'').filter(Boolean).join(' · ')}`;tip.style.left=(pl_+(+i+.5)*bw)+'px';tip.style.top=y(tot)+'px';tip.style.opacity=1};
  s.onmouseleave=()=>tip.style.opacity=0;
 }
 new ResizeObserver(()=>paintEvo()).observe($('#evo'));
+new IntersectionObserver(es=>es.forEach(e=>$('#launch').classList.toggle('away',e.isIntersecting))).observe($('.hero'));
 
 /* ---------- tema ---------- */
 function applyTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b.dataset.th===t));store.set('theme',t);if(CTX.R)render()}
