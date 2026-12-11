@@ -245,6 +245,43 @@ nav{padding-block:6px}nav a{padding:6px 12px;font-size:13px}
  .areas{grid-template-columns:1fr 1fr;gap:8px}.area{padding:12px}.area p{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){.node,.dia{transition:transform .2s}.node:hover{transform:translateY(-2px)}}
+/* fase 2 */
+.ph-l{font-size:13px;color:var(--mut);align-self:center;margin-right:2px}
+a.ph{color:var(--ink);text-decoration:none}a.ph:hover{border-color:var(--acc)}
+.totop{text-align:center;margin:14px auto 0;max-width:none}.totop a{color:var(--acc-t);font-size:14px;font-weight:600;text-decoration:none}
+.chart{padding-left:clamp(12px,2vw,28px)}
+.lane{grid-template-columns:150px minmax(0,1fr);gap:20px;border-left:4px solid var(--lc);padding-left:14px;scroll-margin-top:70px}
+.lane+.lane{margin-top:14px}
+.l1{--lc:var(--p1)}.l2{--lc:var(--p2)}.l3{--lc:var(--p3)}.l4{--lc:var(--p4)}
+.tagc{align-items:flex-start}.tagc span{position:sticky;top:64px;font-size:13px}
+.col{max-width:860px}
+.dec{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.side .ln{max-width:70px}
+.facts{list-style:none;padding:0;margin:0 0 clamp(14px,2.6vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.facts li{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--mut)}
+.facts b{color:var(--ink);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--surf2);border:1px solid var(--line)}
+.tags .tg-p{background:var(--acc-soft);border-color:transparent;color:var(--acc-t)}.tags .tg-p.none{background:var(--surf2);color:var(--mut);border-color:var(--line)}
+.step .tool{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13px}.step .tool span{color:var(--mut)}
+#modelo tr.grp{grid-column:1/-1;display:block;background:none;border:0;padding:10px 2px 0}
+#modelo tr.grp td{font-size:15px}#modelo tr.grp td b{font-family:Outfit,Inter,sans-serif;font-size:17px;margin-right:8px}#modelo tr.grp td span{color:var(--mut);font-size:13px}
+.gaps-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.gap.top{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.gap .gn b{display:block;font:700 28px/1 Outfit,sans-serif;color:var(--acc-t)}.gap .gn span{font-size:13px;color:var(--mut)}
+.gap.top h3{font-size:17px}
+#gaps .gaps{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lnk{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--acc-t);text-decoration:none}
+.opp .res{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.opp .res a{color:var(--acc-t);font-weight:600;text-decoration:none}
+.gap:target,.opp:target{outline:2px solid var(--acc);outline-offset:2px}
+.gap,.opp{scroll-margin-top:80px}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav.more-r{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+nav.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 85%,transparent)}
+nav.more-l:not(.more-r){-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
+@media(max-width:1100px){.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.lane{grid-template-columns:1fr;gap:6px;padding-left:10px;border-left-width:3px}.tagc{justify-content:flex-start}.tagc span{position:static}.gaps-top,#gaps .gaps{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 /* identidade Hurtz e tema */
 .lg-l{display:none!important}:root[data-theme=dark] .lg-l{display:block!important}:root[data-theme=dark] .lg-d{display:none!important}
 .brand .grow{flex:1}.brand{gap:12px}
@@ -283,9 +320,10 @@ nav{padding-block:6px}nav a{padding:6px 12px;font-size:13px}
   <h2>Fluxograma de atendimento</h2>
   <p class="intro">Quatro fases e quatro pontos de decisão. Em cada decisão, o lado do "não" mostra o que acontece com o lead.</p>
   <div class="phases">
-   <span class="ph"><i style="background:var(--p1)"></i>Atração</span><span class="ph"><i style="background:var(--p2)"></i>Venda</span><span class="ph"><i style="background:var(--p3)"></i>Implantação</span><span class="ph"><i style="background:var(--p4)"></i>Relacionamento</span>
+   <span class="ph-l">Ir para a fase:</span><a class="ph" href="#fase-1"><i style="background:var(--p1)"></i>Atração</a><a class="ph" href="#fase-2"><i style="background:var(--p2)"></i>Venda</a><a class="ph" href="#fase-3"><i style="background:var(--p3)"></i>Implantação</a><a class="ph" href="#fase-4"><i style="background:var(--p4)"></i>Relacionamento</a>
   </div>
   <div class="chart" id="chart"></div>
+  <p class="totop"><a href="#fluxo">↑ Voltar ao início do fluxograma</a></p>
  </div>
 </section>
 
@@ -316,7 +354,8 @@ nav{padding-block:6px}nav a{padding:6px 12px;font-size:13px}
 <section class="band" id="modelo" style="padding-top:0">
  <div class="wrap">
   <h2>Contrato: implantação à parte e mensalidade por 36 meses</h2>
-  <p class="intro">Toda proposta tem implantação (no boleto, em até 10x) e mensalidade de comodato ou locação, com monitoramento e manutenção inclusos. Ampliação de cliente ativo entra como aditivo; em obra grande, o equipamento sai no CNPJ do cliente e a Inviolável cobra a mão de obra.</p>
+  <p class="intro">Toda proposta tem dois valores: implantação e mensalidade.</p>
+  <ul class="facts"><li><b>Implantação</b> no boleto, em até 10x</li><li><b>Mensalidade</b> de comodato ou locação, com monitoramento e manutenção</li><li><b>Ampliação</b> de cliente ativo entra como aditivo</li><li><b>Obra grande:</b> equipamento no CNPJ do cliente, a Inviolável cobra a mão de obra</li></ul>
   <div class="tbl"><table class="stack">
    <thead><tr><th>Cliente</th><th>O que foi proposto</th><th class="n">Implantação</th><th class="n">Mensalidade</th></tr></thead>
    <tbody id="price"></tbody>
@@ -340,7 +379,7 @@ nav{padding-block:6px}nav a{padding:6px 12px;font-size:13px}
  <div class="wrap">
   <h2>Onde o processo trava</h2>
   <p class="quote">"O contato precisa ser feito de imediato, ou pelo menos no mesmo dia. Se não, o lead esfria."<small>Pré-vendas para o comercial de Parauapebas, 15/09/2026</small></p>
-  <div class="gaps" id="gaps"></div>
+  <div id="gaps"></div>
  </div>
 </section>
 
@@ -420,7 +459,7 @@ const LOOP=`<div class="loop">
  <div><b>Relato de invasão ou furto</b>Cliente formaliza por e-mail; o comercial encaminha ao administrativo e à diretoria e responde que o caso foi direcionado.</div>
 </div>`;
 lanes.forEach((L,li)=>{
- h+=`<div class="lane ${L.c}"><div class="tagc"><span>${esc(L.name)}</span></div><div class="col">`;
+ h+=`<div class="lane ${L.c}" id="fase-${li+1}"><div class="tagc"><span>${li+1}. ${esc(L.name)}</span></div><div class="col">`;
  L.items.forEach((it,i)=>{
   if(it.k==='n') h+=`<div class="node"><b>${esc(it.t)}</b><small>${esc(it.s)}</small>${it.tag?`<em>${esc(it.tag)}</em>`:''}</div>`;
   else h+=`<div class="dec"><div></div><div class="dia">${esc(it.q)}</div><div class="side"><div class="ln"><b>${esc(it.noLabel)}</b></div><div class="box${it.bad?' bad':''}"><b>${esc(it.noTitle)}</b>${esc(it.noText)}</div></div></div><div class="yes">${esc(it.yes)}${i===L.items.length-1&&lanes[li+1]?' → '+esc(lanes[li+1].name):''}</div>`;
@@ -444,7 +483,7 @@ const steps=[
  [3,'Instalação','Contrato assinado vira OS: compra de material, agenda da equipe, instalação e configuração do app.','Operacional e técnicos','Service, grupo operacional','Até 15 dias'],
  [3,'Faturamento','Primeira cobrança 30 dias após a instalação. A comissão sai com contrato assinado e cliente pagando.','Faturamento (Belém)','Boleto, NF','30 dias'],
  [4,'Pós-venda e retenção','Suporte, manutenção, mudança de cadastro e ampliação por aditivo. Pedido de cancelamento vira negociação.','Pós-venda e financeiro','E-mail do pós-venda, D4Sign','Contínuo']];
-document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="top"><span class="num" style="background:${P[s[0]]}">${i+1}</span><h3>${esc(s[1])}</h3></div><p>${esc(s[2])}</p><div class="meta"><div><span>Dono</span>${esc(s[3])}</div><div><span>Ferramenta</span>${esc(s[4])}</div><div><span>Prazo</span>${esc(s[5])}</div></div></div>`).join('');
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="top"><span class="num" style="background:${P[s[0]]}">${i+1}</span><h3>${esc(s[1])}</h3></div><div class="tags"><span class="tg-o">${esc(s[3])}</span><span class="tg-p${/^Sem/.test(s[5])?' none':''}">⏱ ${esc(s[5])}</span></div><p>${esc(s[2])}</p><div class="tool"><span>Ferramenta:</span> ${esc(s[4])}</div></div>`).join('');
 
 /* ---------- áreas ---------- */
 const areas=[
@@ -464,10 +503,13 @@ document.getElementById('crmRow').innerHTML=crm.map(c=>`<div class="${c[0]==='Pa
 
 /* ---------- preços ---------- */
 const price=[
+ ['#','Residência','Mensalidade de R$ 60'],
+ ['Residência','Câmeras com monitoramento','R$ 750 em 2x','R$ 60'],
+ ['#','Comércio','Mensalidade de R$ 349 a R$ 549'],
  ['Atlas Barbearia','Alarme e câmeras','R$ 1.830','R$ 400'],
  ['Rede de lojas','Inviokan, monitoramento compartilhado','R$ 990','R$ 549'],
  ['Loja na Cidade Jardim','Mini torre Inviokan','R$ 490','R$ 349'],
- ['Residência','Câmeras com monitoramento','R$ 750 em 2x','R$ 60'],
+ ['#','Empresa e instituição','Contrato novo de R$ 1.100 a R$ 1.983,66 por mês; ampliação por aditivo'],
  ['Faculdade (renovação)','Aditivo: 4 sensores e repetidora','R$ 500','+ R$ 150'],
  ['Paróquia','Câmeras com IA e gravação, 48 meses','R$ 715','+ R$ 332'],
  ['Colégio Dom Bosco','Rack, 5 câmeras e alarme em escola e quadra','R$ 7.207,75','R$ 1.983,66'],
@@ -475,7 +517,7 @@ const price=[
  ['Leal','Locação de CFTV (R$ 41.370 no contrato)','R$ 1.770','R$ 1.100'],
  ['BS Transportadora','13 câmeras e 3 sensores, 3 com IA','R$ 14.776,36',''],
  ['Usimaq','Câmeras IP, equipamento no CNPJ do cliente','R$ 2.960 (mão de obra)','']];
-document.getElementById('price').innerHTML=price.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td class="n">${esc(p[2])}</td><td class="n">${esc(p[3]).split(' → ').map(v=>`<span class="price-v">${v}</span>`).join(' → ')}</td></tr>`).join('');
+document.getElementById('price').innerHTML=price.map(p=>p[0]==='#'?`<tr class="grp"><td colspan="4"><b>${esc(p[1])}</b> <span>${esc(p[2])}</span></td></tr>`:`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td class="n">${esc(p[2])}</td><td class="n">${esc(p[3]).split(' → ').map(v=>`<span class="price-v">${v}</span>`).join(' → ')}</td></tr>`).join('');
 
 /* ---------- carteira ---------- */
 const bars=(id,rows,max,col)=>document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="t"><i style="width:${r[1]/max*100}%;background:${col}"></i></div><span class="n">${r[1]}</span></div>`).join('');
@@ -484,25 +526,33 @@ bars('seg',[['Comércio',45],['Empresa e indústria',27],['Residência',4],['Nã
 
 /* ---------- gargalos ---------- */
 const gaps=[
- ['Lead sem retorno','A pré-vendas registrou leads sem contato ou sem orçamento em 08/06, 14/07, 22/07 e 03/08. Uma cliente relatou mais de três meses tentando contratar.'],
- ['Orçamento depende de uma pessoa','Projeto, cotação e lançamento no sistema passam pelo gestor comercial. Em dia de visita ou pós-venda, a proposta para.'],
- ['Follow-up sem cadência','O retorno é manual. Há proposta de julho cobrada até novembro, e propostas paradas aguardando a diretoria do cliente.'],
- ['Erro no contrato','Aditivo com vigência errada, valor não assinado no boleto e serviço instalado antes da assinatura geram retrabalho em Belém e dão motivo para o cliente sair.'],
- ['Cancelamento por custo','Os pedidos de saída repetem "corte de gastos" ou "agora temos vigia". Hoje a retenção é feita com desconto.'],
- ['Escopo e concorrência','A Guardian levou cliente com contraproposta, e houve perda porque o cliente queria vigilância junto.'],
- ['Comercial acumula pós-venda','Das 80 conversas com clientes, 19 são suporte: senha, app, troca de CNPJ. Esse atendimento ocupa o tempo do comercial.'],
- ['Time comercial reduzido','Contratações comerciais suspensas até 2027. Poucas pessoas para atender todos os leads.']];
-document.getElementById('gaps').innerHTML=gaps.map(g=>`<div class="gap"><i></i><div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div></div>`).join('');
+ ['Lead sem retorno','4 registros','de lead sem contato entre junho e agosto','o1','A pré-vendas registrou leads sem contato ou sem orçamento em 08/06, 14/07, 22/07 e 03/08. Uma cliente relatou mais de três meses tentando contratar.'],
+ ['Orçamento depende de uma pessoa','','','o3','Projeto, cotação e lançamento no sistema passam pelo gestor comercial. Em dia de visita ou pós-venda, a proposta para.'],
+ ['Follow-up sem cadência','4 meses','de cobrança numa proposta de julho','o2','O retorno é manual. Há proposta de julho cobrada até novembro, e propostas paradas aguardando a diretoria do cliente.'],
+ ['Erro no contrato','','','o4','Aditivo com vigência errada, valor não assinado no boleto e serviço instalado antes da assinatura geram retrabalho em Belém e dão motivo para o cliente sair.'],
+ ['Cancelamento por custo','','','o6','Os pedidos de saída repetem "corte de gastos" ou "agora temos vigia". Hoje a retenção é feita com desconto.'],
+ ['Escopo e concorrência','','','','A Guardian levou cliente com contraproposta, e houve perda porque o cliente queria vigilância junto.'],
+ ['Comercial acumula pós-venda','19 de 80','conversas com clientes são suporte','o5','Das 80 conversas com clientes, 19 são suporte: senha, app, troca de CNPJ. Esse atendimento ocupa o tempo do comercial.'],
+ ['Time comercial reduzido','','','o1','Contratações comerciais suspensas até 2027. Poucas pessoas para atender todos os leads.']];
+const ORD=[0,6,2,1,3,4,5,7];
+const gapHtml=g=>{const o=g[3]?opps.find(x=>x[3]===g[3]):null;return `<div class="gap${g[1]?' top':''}" id="g-${gaps.indexOf(g)}">${g[1]?`<div class="gn"><b>${esc(g[1])}</b><span>${esc(g[2])}</span></div>`:'<i></i>'}<div><h3>${esc(g[0])}</h3><p>${esc(g[4])}</p>${o?`<a class="lnk" href="#${o[3]}">Melhoria: ${esc(o[1])} →</a>`:''}</div></div>`};
+const gapsTop=ORD.map(i=>gaps[i]).filter(g=>g[1]),gapsRest=ORD.map(i=>gaps[i]).filter(g=>!g[1]);
 
 /* ---------- melhorias ---------- */
 const opps=[
- ['Etapa 1 e 2','Resposta em minutos','Atendente com IA responde o lead do anúncio na hora, qualifica e marca a visita na agenda. O comercial já recebe a visita marcada.'],
- ['Etapa 5','Cadência automática','Follow-up no 2º, 5º e 10º dia de cada proposta e um dia fixo de repescagem para o que está em Pausado.'],
- ['Etapa 4','Orçamento padronizado','Kits fechados por tipo de cliente (residência, loja, galpão) com preço de tabela. O projeto sob medida fica só para obra grande.'],
- ['Etapa 6','Checklist de contrato','Conferência de vigência, valores e itens do aditivo antes do envio ao D4Sign, e nenhuma OS sem assinatura.'],
- ['Etapa 9','Pós-venda fora do comercial','Senha, app, segunda via e mudança de cadastro resolvidos por atendimento treinado nos procedimentos da rede, com escalonamento para o técnico.'],
- ['Etapa 9','Valor visível para reter','Relatório mensal de eventos e alertas para o cliente, e oferta de câmera com IA como ampliação da carteira antes do pedido de cancelamento.']];
-document.getElementById('opps').innerHTML=opps.map(o=>`<div class="opp"><div class="k">${esc(o[0])}</div><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p></div>`).join('');
+ ['Etapa 1 e 2','Resposta em minutos','Atendente com IA responde o lead do anúncio na hora, qualifica e marca a visita na agenda. O comercial já recebe a visita marcada.','o1'],
+ ['Etapa 5','Cadência automática','Follow-up no 2º, 5º e 10º dia de cada proposta e um dia fixo de repescagem para o que está em Pausado.','o2'],
+ ['Etapa 4','Orçamento padronizado','Kits fechados por tipo de cliente (residência, loja, galpão) com preço de tabela. O projeto sob medida fica só para obra grande.','o3'],
+ ['Etapa 6','Checklist de contrato','Conferência de vigência, valores e itens do aditivo antes do envio ao D4Sign, e nenhuma OS sem assinatura.','o4'],
+ ['Etapa 9','Pós-venda fora do comercial','Senha, app, segunda via e mudança de cadastro resolvidos por atendimento treinado nos procedimentos da rede, com escalonamento para o técnico.','o5'],
+ ['Etapa 9','Valor visível para reter','Relatório mensal de eventos e alertas para o cliente, e oferta de câmera com IA como ampliação da carteira antes do pedido de cancelamento.','o6']];
+document.getElementById('gaps').innerHTML=`<div class="gaps-top">${gapsTop.map(gapHtml).join('')}</div><div class="gaps">${gapsRest.map(gapHtml).join('')}</div>`;
+document.getElementById('opps').innerHTML=opps.map(o=>{const gs=gaps.filter(g=>g[3]===o[3]);return `<div class="opp" id="${o[3]}"><div class="k">${esc(o[0])}</div><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p>${gs.length?`<div class="res">Resolve: ${gs.map(g=>`<a href="#g-${gaps.indexOf(g)}">${esc(g[0])}</a>`).join(', ')}</div>`:''}</div>`}).join('');
+/* ---------- menu: seção atual ---------- */
+const nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+const edge=()=>{nav.classList.toggle('more-r',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);nav.classList.toggle('more-l',nav.scrollLeft>4)};nav.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
 }
 </script>
 </body>
