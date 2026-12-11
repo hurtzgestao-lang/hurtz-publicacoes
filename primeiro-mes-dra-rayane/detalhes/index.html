@@ -186,7 +186,7 @@ const busca=(c,q)=>{const qd=q.replace(/\D/g,'');return (c.nc||'').toLowerCase()
 const INI=Date.UTC(2026,10,10,3)/1000;
 // conversas da IA
 const mins=m=>m<1?'menos de 1 min':m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';
-const DES=[['Marcou sozinha','A IA fechou dia e horário com a paciente na agenda da Dra.'],['Encaminhou para a Dra e a Dra concluiu','A IA atendeu e a Dra. terminou a marcação.'],['Respondeu dúvidas','A IA respondeu valor, endereço ou como funciona.'],['Passou para a Dra','A IA passou para a Dra. um caso que pede a profissional.'],['Paciente parou de responder','A IA respondeu e a paciente não voltou.']];
+const DES=[['Marcou sozinha','A IA fechou dia e horário e a paciente pagou o sinal ou foi atendida.'],['Encaminhou para a Dra e a Dra concluiu','A IA atendeu e a Dra. terminou a marcação (sinal pago, atendimento feito ou confirmação da Dra.).'],['Respondeu dúvidas','A IA respondeu valor, endereço ou como funciona.'],['Passou para a Dra','A IA passou para a Dra. um caso que pede a profissional.'],['Paciente parou de responder','A IA respondeu e a paciente não voltou.']];
 const ROT={'Passou para a Dra':'Passou para a Dra.','Encaminhou para a Dra e a Dra concluiu':'Dra. concluiu o que a IA encaminhou'};
 const desf=c=>c.iar&&DES.some(d=>d[0]===c.iar)?c.iar:'Respondeu dúvidas';
 const IAC=D.conv.filter(c=>c.iaAr>0).map(c=>Object.assign(c,{de:desf(c)})).sort((a,b)=>b.ia1-a.ia1);
