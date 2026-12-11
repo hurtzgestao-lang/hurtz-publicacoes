@@ -334,6 +334,28 @@ td small{display:block;font-size:12px;color:var(--mut)}
  #orig tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}#orig td:nth-child(2) span{display:none}
  .foot{padding-bottom:90px}
 }
+/* fase 3 */
+.kh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kh p{font-size:14px;color:var(--mut)}a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.note{margin-top:20px;padding:12px 16px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warn-s);color:var(--ink)}
+.note.bad{background:var(--bad-s)}.note button{border:0;background:none;color:var(--acc-d);font-weight:600;cursor:pointer;text-decoration:underline;padding:0}
+#jtable tbody tr[data-id]{cursor:pointer}
+.drawer{z-index:61}.ldb{flex:1;overflow:auto;padding:16px 18px;display:grid;gap:16px;align-content:start}
+.ldb .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ldb .kv div{background:var(--soft);border-radius:12px;padding:10px 12px}.ldb .kv span{display:block;font-size:12px;color:var(--mut)}.ldb .kv b{font-size:15px}
+.ldb h4{margin:0 0 8px;font:600 14px var(--fd)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;font-size:14px;padding-bottom:14px;position:relative}
+.tl li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:5px}
+.tl li::after{content:"";position:absolute;left:4px;top:18px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::after{display:none}
+.tl li.off::before{background:var(--line)}.tl li.off{color:var(--mut)}.tl li.bad::before{background:var(--bad)}
+.tl small{color:var(--mut);font-size:13px;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(15,14,13,.4);z-index:55}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(15,14,13,.45)}.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:20px;width:min(560px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}.mh b{font:600 17px var(--fd)}
+.mh .x{border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--ink)}
+.mbox pre{margin:0;padding:16px 18px;overflow:auto;white-space:pre-wrap;font:14px/1.55 var(--fb);color:var(--ink)}
+.macts{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+@media print{.hero .isa-btns,.queue,.bar,.launch,.chat,.modal,.scrim,#sumBtn,.more,.nx,.idea .acts,.note button{display:none!important}body{background:#fff}.card,.kpi,.idea{box-shadow:none;break-inside:avoid}.sec{break-inside:auto}}
 /* Isa animada (painel de QR code) */
 .isa .breath{animation:breath 4.6s ease-in-out infinite;transform-origin:120px 230px}
 @keyframes breath{50%{transform:translateY(-2px)}}
@@ -397,8 +419,9 @@ td small{display:block;font-size:12px;color:var(--mut)}
 </div></div>
 
 <main class="wrap">
+ <div class="note" id="note" hidden></div>
  <section class="sec">
-  <div class="sec-h"><div><h2 id="kpiTitle"></h2></div><p id="kpiSub"></p></div>
+  <div class="sec-h"><div><h2 id="kpiTitle"></h2></div><div class="kh"><p id="kpiSub"></p><button class="btn" id="sumBtn">Resumo do período</button></div></div>
   <div class="kpis" id="kpis"></div>
   <div class="strip" id="strip"></div>
  </section>
@@ -409,9 +432,9 @@ td small{display:block;font-size:12px;color:var(--mut)}
  </section>
 
  <section class="sec" id="jornada">
-  <div class="sec-h"><div><h2>Jornada dos leads</h2></div><p>Em que etapa está cada lead recebido no período. Clicar numa etapa do fluxo filtra esta lista.</p></div>
+  <div class="sec-h"><div><h2>Jornada dos leads</h2></div><p>Em que etapa está cada lead recebido no período. Toque num lead para ver o histórico; toque numa etapa do fluxo para filtrar.</p></div>
   <div class="card">
-   <div class="jtabs" id="jtabs"></div>
+   <div class="jtabs" id="jtabs" role="tablist" aria-label="Situação dos leads"></div>
    <div class="jfilter" id="jfilter" hidden></div>
    <div class="tw"><table id="jtable"></table></div>
    <button class="more" id="jmore" hidden>Mostrar mais</button>
@@ -444,6 +467,16 @@ td small{display:block;font-size:12px;color:var(--mut)}
 </main>
 
 <button class="launch" id="launch"><span class="f" id="launchFace"></span><span class="l">Falar com a Isa</span></button>
+<aside class="chat drawer" id="lead" aria-label="Detalhe do lead" aria-hidden="true">
+ <div class="chat-h"><div><b id="ldT"></b><small id="ldS"></small></div><button class="x" id="ldX" aria-label="Fechar">×</button></div>
+ <div class="ldb" id="ldB"></div>
+</aside>
+<div class="modal" id="sum" role="dialog" aria-modal="true" aria-labelledby="sumT" hidden><div class="mbox">
+ <div class="mh"><b id="sumT">Resumo do período</b><button class="x" id="sumX" aria-label="Fechar">×</button></div>
+ <pre id="sumTxt"></pre>
+ <div class="macts"><button class="btn pri" id="sumCopy">Copiar texto</button><a class="btn" id="sumWa" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn" id="sumPdf">Salvar em PDF</button></div>
+</div></div>
+<div class="scrim" id="scrim" hidden></div>
 <aside class="chat" id="chat" aria-label="Conversa com a Isa" aria-hidden="true">
  <div class="chat-h"><div class="a" id="chatAv"></div><div><b>Isa</b><small>Gerente comercial</small></div><button class="x" id="chatX" aria-label="Fechar">×</button></div>
  <div class="msgs" id="msgs"></div>
@@ -653,6 +686,11 @@ function render(){
  {const nf=[st.vend,st.orig,st.segm,st.prod].filter(Boolean).length;$('#clr').hidden=!nf;$('#clr').textContent=`Limpar ${nf} ${pl(nf,'filtro','filtros')}`;$('#fbtn').textContent=nf?`Filtros (${nf})`:'Filtros';$('#fbtn').classList.toggle('act',!!nf)}
  const c=CTX=calc(),S=c.S,P=c.P,R=c.R;
  const isToday=+c.D===+TODAY;
+ {const nf=[st.vend,st.orig,st.segm,st.prod].filter(Boolean).length,stale=(Date.now()-LAST_SYNC)/36e5>26,nt=$('#note');
+  if(nf&&!c.co.length){nt.className='note';nt.innerHTML=`Nenhum lead recebido no período com ${pl(nf,'esse filtro','esses filtros')}. <button data-n="clr">Limpar filtros</button>`}
+  else if(stale){nt.className='note bad';nt.innerHTML=`Os dados não são atualizados desde ${br(new Date(LAST_SYNC))} às 07:00. Os números abaixo podem estar atrasados.`}
+  else if(!isToday){nt.className='note';nt.innerHTML=`Você está vendo o painel como estava em ${br(c.D)}. <button data-n="hoje">Voltar para hoje</button>`}
+  else nt.className='note x';nt.hidden=nt.className==='note x'}
  $('#upd').textContent=isToday?'Atualizado hoje às 07:00':'Vendo '+br(c.D);
  const prevLbl=st.per==='d'?'dia anterior':st.per==='m'?'mês anterior':'período anterior';
  $('#kpiTitle').textContent=st.per==='d'?'Hoje':st.per==='m'?'Mês até '+brs(c.D):PERS.find(p=>p[0]===st.per)[1]+' até '+brs(c.D);
@@ -777,15 +815,15 @@ function renderJourney(c){
  const rows=c.co.map(L=>({L,j:jStatus(L,c)}));
  const cnt={todos:rows.length,andamento:0,parados:0,ganhos:0,perdidos:0};rows.forEach(r=>cnt[r.j.k]++);
  const T=[['todos','Todos'],['andamento','Em andamento'],['parados','Parados'],['ganhos','Ganhos'],['perdidos','Perdidos']];
- $('#jtabs').innerHTML=T.map(t=>`<button data-j="${t[0]}" class="${jTab===t[0]?'on':''}">${t[1]}<b>${cnt[t[0]]}</b></button>`).join('');
+ $('#jtabs').innerHTML=T.map(t=>`<button role="tab" aria-selected="${jTab===t[0]}" tabindex="${jTab===t[0]?0:-1}" data-j="${t[0]}" class="${jTab===t[0]?'on':''}">${t[1]}<b>${cnt[t[0]]}</b></button>`).join('');
  let list=rows.filter(r=>jTab==='todos'||r.j.k===jTab);
  const XF={semcontato:r=>r.j.s===0,semvisita:r=>r.j.s===1,semproposta:r=>r.j.s===2,negociando:r=>r.j.s===3,assinatura:r=>r.j.s===4,instalacao:r=>r.j.s===5};
  if(jStage!=null){list=list.filter(typeof jStage==='number'?(r=>r.j.s>=jStage&&!(r.j.lost&&jStage>3)):XF[jStage]);$('#jfilter').hidden=false;$('#jfilter').innerHTML=`Mostrando: ${typeof jStage==='number'?'leads que chegaram em '+STEPS[jStage].toLowerCase():{semcontato:'sem contato',semvisita:'sem visita',semproposta:'orçamento em montagem',negociando:'em negociação ou perdidos',assinatura:'aguardando assinatura',instalacao:'aguardando instalação'}[jStage]}<button id="jclr">limpar</button>`}else $('#jfilter').hidden=true;
  const ord={parados:0,andamento:1,ganhos:2,perdidos:3};
  list.sort((a,b)=>ord[a.j.k]-ord[b.j.k]||b.L.created-a.L.created);
- const dots=(r)=>{const s=r.j.s;let h='';for(let i=0;i<7;i++){const cls=i<s?'d':i===s?(r.j.lost?'x':r.j.k==='parados'?'w':s===6?'d':'c'):'';h+=(i?`<s class="${i<=s&&!(r.j.lost&&i===s)?'d':''}"></s>`:'')+`<i class="${cls}" title="${STEPS[i]}"></i>`}return `<div class="jr">${h}</div>`};
+ const dots=(r)=>{const s=r.j.s;let h='';for(let i=0;i<7;i++){const cls=i<s?'d':i===s?(r.j.lost?'x':r.j.k==='parados'?'w':s===6?'d':'c'):'';h+=(i?`<s class="${i<=s&&!(r.j.lost&&i===s)?'d':''}"></s>`:'')+`<i class="${cls}" title="${STEPS[i]}"></i>`}return `<div class="jr" aria-hidden="true">${h}</div>`};
  const nxd=store.get('nx-'+st.date,{});
- $('#jtable').innerHTML=list.length?`<thead><tr><th>Lead</th><th>Origem</th><th>Entrou</th><th>Jornada <span class="mut" style="font-weight:400">· recebido → instalado</span></th><th>Situação</th><th>Próximo passo</th>${jTab==='ganhos'?'<th class="n">Mensalidade</th>':''}</tr></thead><tbody>${list.slice(0,jLimit).map(r=>{const L=r.L;return `<tr><td><b>${esc(L.co)}</b><small>${esc(L.c)} · ${L.vend}</small></td><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${OC[L.orig]};margin-right:6px"></span>${L.orig}</td><td>${brs(L.created)}</td><td>${dots(r)}<div class="jl"><span>${STEPS[0]}</span><span>${r.j.s>0&&r.j.s<6?STEPS[r.j.s]:''}</span><span>${STEPS[6]}</span></div></td><td><span class="pill ${r.j.cls}">${esc(r.j.lab)}</span></td><td>${nxd[L.id]?`<button class="nx ok" data-n="${L.id}">✓ Feito</button>`:`<button class="nx" data-n="${L.id}">${r.j.next}</button>`}</td>${jTab==='ganhos'?`<td class="n">${L.mrr?R$(L.mrr):'–'}</td>`:''}</tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Nenhum lead nesta lista.</td></tr></tbody>';
+ $('#jtable').innerHTML=list.length?`<thead><tr><th>Lead</th><th>Origem</th><th>Entrou</th><th>Jornada <span class="mut" style="font-weight:400">· recebido → instalado</span></th><th>Situação</th><th>Próximo passo</th>${jTab==='ganhos'?'<th class="n">Mensalidade</th>':''}</tr></thead><tbody>${list.slice(0,jLimit).map(r=>{const L=r.L;return `<tr data-id="${L.id}" tabindex="0"><td><b>${esc(L.co)}</b><small>${esc(L.c)} · ${L.vend}</small></td><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${OC[L.orig]};margin-right:6px"></span>${L.orig}</td><td>${brs(L.created)}</td><td>${dots(r)}<div class="jl"><span>${STEPS[0]}</span><span>${r.j.s>0&&r.j.s<6?STEPS[r.j.s]:''}</span><span>${STEPS[6]}</span></div></td><td><span class="pill ${r.j.cls}">${esc(r.j.lab)}</span></td><td>${nxd[L.id]?`<button class="nx ok" data-n="${L.id}">✓ Feito</button>`:`<button class="nx" data-n="${L.id}">${r.j.next}</button>`}</td>${jTab==='ganhos'?`<td class="n">${L.mrr?R$(L.mrr):'–'}</td>`:''}</tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Nenhum lead nesta lista.</td></tr></tbody>';
  $('#jmore').hidden=list.length<=jLimit;$('#jmore').textContent=`Mostrar mais (${list.length-jLimit})`;
 }
 
@@ -813,6 +851,7 @@ function renderIdeas(c){
 
 /* ---------- gráfico de leads por origem ---------- */
 let evo=null,qAll=false,ideasAll=false;
+const LAST_SYNC=+TODAY+7*36e5;
 function drawEvo(c){
  const R=c.R,n=Math.max(R.len,14),wk=n>21;const pts=[];
  if(wk){for(let i=Math.ceil(n/7)-1;i>=0;i--){const b=new Date(+c.E-i*7*DAY),a=new Date(+b-7*DAY+1);pts.push({a,o:ORIG.map(o=>c.ls.filter(L=>L.orig===o&&inR(L.created,a,b)).length),w:c.ls.filter(L=>inR(L.won,a,b)).length})}}
@@ -827,7 +866,7 @@ function paintEvo(){
  let g='';[0,Math.round(max/2.36),Math.round(max/1.18)].forEach(t=>g+=`<line x1="${pl_}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl_-7}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${t}</text>`);
  const every=Math.ceil(pts.length/(W<520?5:9));
  pts.forEach((p,i)=>{const x=pl_+i*bw,w=Math.max(3,bw*.62),x0=x+(bw-w)/2;let acc=0;p.o.forEach((v,j)=>{if(!v)return;const top=acc+v;g+=`<rect x="${x0}" y="${y(top)}" width="${w}" height="${y(acc)-y(top)-1}" rx="${Math.min(3,w/4)}" fill="${OC[ORIG[j]]}"/>`;acc=top});if(p.w)g+=`<circle cx="${x+bw/2}" cy="${y(acc)-13}" r="10" fill="var(--ink)"/><text x="${x+bw/2}" y="${y(acc)-9}" text-anchor="middle" font-size="12" fill="var(--bg)" font-weight="700">${p.w}</text>`;if(i%every===0)g+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mut)">${brs(p.a)}</text>`;g+=`<rect x="${x}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`});
- s.innerHTML=g;
+ s.innerHTML=g;s.setAttribute('role','img');{const tl=pts.reduce((a,p)=>a+p.o.reduce((x,y)=>x+y,0),0),tw=pts.reduce((a,p)=>a+p.w,0),pk=pts.reduce((m,p)=>p.o.reduce((x,y)=>x+y,0)>m.o.reduce((x,y)=>x+y,0)?p:m,pts[0]);s.setAttribute('aria-label',`${tl} leads e ${tw} vendas em ${pts.length} ${evo.wk?'semanas':'dias'}. Pico ${evo.wk?'na semana de':'em'} ${brs(pk.a)}, com ${pk.o.reduce((x,y)=>x+y,0)} leads. Por origem: ${ORIG.map((o,j)=>o+' '+pts.reduce((a,p)=>a+p.o[j],0)).join(', ')}.`)}
  s.onclick=s.onmousemove=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.opacity=0;return}const p=pts[+i],tot=p.o.reduce((a,b)=>a+b,0);tip.innerHTML=`<b>${evo.wk?'Semana de '+brs(p.a):brs(p.a)}</b><br>${tot} leads · ${p.w} ${pl(p.w,'venda','vendas')}<br>${ORIG.map((o,j)=>p.o[j]?o+' '+p.o[j]:'').filter(Boolean).join(' · ')}`;tip.style.left=(pl_+(+i+.5)*bw)+'px';tip.style.top=y(tot)+'px';tip.style.opacity=1};
  s.onmouseleave=()=>tip.style.opacity=0;
 }
@@ -891,6 +930,43 @@ $('#brief').addEventListener('click',e=>{const l=e.target.closest('li[data-go]')
 $('#brief').addEventListener('keydown',e=>{const l=e.target.closest('li[data-go]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();briefGo(l.dataset.go)}});
 $('#queue').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const d=store.get('q-'+st.date,{});if(e.target.checked){d[k]=1;mood('happy',1400)}else delete d[k];store.set('q-'+st.date,d);render()});
 $('#ideas').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const s=store.get('ideas',{});if(b.dataset.s){s[b.dataset.i]=b.dataset.s;if(b.dataset.s==='plan')mood('happy',1400)}else delete s[b.dataset.i];store.set('ideas',s);render()};
+$('#note').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n==='clr'){st.vend=st.orig=st.segm=st.prod=''}else{st.date=ymd(TODAY)}render()};
+$('#jtabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...$('#jtabs').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];jTab=n.dataset.j;jLimit=J0();render();$('#jtabs').querySelector('[data-j="'+jTab+'"]').focus()});
+/* detalhe do lead */
+let ldLast=null;
+function openLead(id){const c=CTX,L=c.ls.find(x=>x.id===+id);if(!L)return;const E=c.E,j=jStatus(L,c);ldLast=document.activeElement;
+ $('#ldT').textContent=L.co;$('#ldS').textContent=`${L.c} · ${L.seg} · ${L.prod}`;
+ const ev=[['Lead recebido',L.created,`origem: ${L.orig.toLowerCase()}`],['Primeiro contato',L.contact,L.respH!=null?'depois de '+(L.respH>=48?Math.round(L.respH/24)+' dias':fmtH(L.respH)):''],['Visita feita',L.visit,''],['Proposta enviada',L.proposal,L.mrr?R$(L.mrr)+'/mês':''],...(L.touches||[]).filter(x=>x<=E).map((x,i)=>['Follow-up '+(i+1),x,'']),['Venda fechada',L.won,''],['Contrato assinado',L.signed,'D4Sign'],['Instalado',L.installed,'']];
+ let tl=ev.filter(e=>e[1]&&e[1]<=E).sort((a,b)=>a[1]-b[1]).map(e=>`<li><span>${e[0]}${e[2]?` <span class="mut">· ${e[2]}</span>`:''}</span><small>${brs(e[1])}</small></li>`).join('');
+ if(by(L.lost,E))tl+=`<li class="bad"><span>Perdido <span class="mut">· ${esc(L.lostWhy.toLowerCase())}</span></span><small>${brs(L.lost)}</small></li>`;
+ else if(j.s<6)tl+=`<li class="off"><span>Próximo: ${j.next}</span><small>pendente</small></li>`;
+ const nxd=store.get('nx-'+st.date,{});
+ $('#ldB').innerHTML=`<div><span class="pill ${j.cls}">${esc(j.lab)}</span></div>
+ <div class="kv"><div><span>Vendedor</span><b>${L.vend}</b></div><div><span>Origem</span><b>${L.orig}</b></div><div><span>Mensalidade</span><b>${L.mrr?R$(L.mrr)+'/mês':'sem proposta'}</b></div><div><span>Implantação</span><b>${L.imp?R$(L.imp):'–'}</b></div></div>
+ <div><h4>Histórico</h4><ul class="tl">${tl}</ul></div>
+ ${j.s<6&&!j.lost?`<button class="btn ${nxd[L.id]?'':'pri'}" id="ldNx" data-n="${L.id}">${nxd[L.id]?'✓ Feito hoje · desfazer':'Marcar como feito: '+j.next}</button>`:''}
+ <p class="mut" style="font-size:13px">Na versão conectada, aqui aparecem as mensagens do WhatsApp e as anotações do RD Station.</p>`;
+ $('#lead').classList.add('open');$('#lead').setAttribute('aria-hidden','false');$('#scrim').hidden=false;$('#launch').classList.add('hide');setTimeout(()=>$('#ldX').focus(),50)}
+function closeLead(){$('#lead').classList.remove('open');$('#lead').setAttribute('aria-hidden','true');$('#scrim').hidden=true;$('#launch').classList.remove('hide');if(ldLast)ldLast.focus()}
+$('#jtable').addEventListener('click',e=>{if(e.target.closest('.nx'))return;const tr=e.target.closest('tr[data-id]');if(tr)openLead(tr.dataset.id)});
+$('#jtable').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLead(tr.dataset.id)}});
+$('#ldX').onclick=closeLead;$('#scrim').onclick=closeLead;
+$('#ldB').addEventListener('click',e=>{if(e.target.id!=='ldNx')return;const id=e.target.dataset.n,d=store.get('nx-'+st.date,{});if(d[id])delete d[id];else{d[id]=1;mood('happy',1200)}store.set('nx-'+st.date,d);render();openLead(id)});
+/* resumo do período */
+function summary(){const c=CTX,S=c.S,P=c.P,n=c.cnt;const per=$('#kpiTitle').textContent;const fl=[st.vend,st.orig,st.segm,st.prod].filter(Boolean);
+ const top=(CTX.ideas||[]).slice(0,2).map(i=>'• '+i.t).join('\n');
+ return `*Inviolável Parauapebas · comercial*\n${per}${fl.length?' · '+fl.join(', '):''}\n\n`+
+ `Mensalidade nova: ${R$(S.mrr)} (antes ${R$(P.mrr)})\nMeta do mês: ${pct(c.newM/c.META)} de ${R$(c.META)}, com ${pct(c.dayFrac)} do mês corrido\n`+
+ `Leads: ${S.n} · respondidos em até 1 h: ${S.nc?pct(S.r1):'–'}\nVisitas: ${S.vis} · propostas: ${S.props} · vendas: ${S.wn}\n`+
+ `Conversão de lead em venda: ${pct(n[0]?n[4]/n[0]:NaN)}\n\n*Atenção*\n`+
+ `• ${c.late.length} ${pl(c.late.length,'lead sem resposta','leads sem resposta')} há mais de 4 h\n• ${c.stale.length} propostas paradas, ${R$(c.stale.reduce((a,L)=>a+L.mrr,0))}/mês\n• ${c.unsigned.length} ${pl(c.unsigned.length,'venda esperando','vendas esperando')} assinatura\n`+
+ (top?`\n*Prioridades sugeridas pela Isa*\n${top}\n`:'')+`\nDados de demonstração.`}
+$('#sumBtn').onclick=()=>{const tx=summary();$('#sumTxt').textContent=tx.replace(/\*/g,'');$('#sumWa').href='https://wa.me/?text='+encodeURIComponent(tx);$('#sum').hidden=false;$('#sumX').focus()};
+const closeSum=()=>{$('#sum').hidden=true;$('#sumBtn').focus()};
+$('#sumX').onclick=closeSum;$('#sum').addEventListener('click',e=>{if(e.target.id==='sum')closeSum()});
+$('#sumCopy').onclick=async()=>{const tx=summary();try{await navigator.clipboard.writeText(tx);$('#sumCopy').textContent='✓ Copiado'}catch(_){const r=document.createRange();r.selectNodeContents($('#sumTxt'));getSelection().removeAllRanges();getSelection().addRange(r);$('#sumCopy').textContent='Texto selecionado'}setTimeout(()=>$('#sumCopy').textContent='Copiar texto',1800)};
+$('#sumPdf').onclick=()=>{closeSum();setTimeout(()=>print(),100)};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sum').hidden)closeSum();else if($('#lead').classList.contains('open'))closeLead()});
 applyTheme(store.get('theme','light'));
 render();
 }
