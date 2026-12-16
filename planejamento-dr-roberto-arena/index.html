@@ -139,15 +139,18 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
  <main id="detalhe"></main>
  <section class="bloco"><h2>Cronograma completo</h2><p>Clique em uma linha para abrir o roteiro. Não há publicação em 24, 25 e 31 de dezembro, em 1º de janeiro e nos fins de semana.</p><div id="lista"></div></section>
  <section class="bloco"><h2>Gravação e aprovação</h2><p>Cada vídeo tem três opções de roteiro, e basta gravar uma. Os textos usam expressões dos vídeos e das conversas com o Dr. Roberto. Ele pode trocar palavras na hora de gravar, desde que mantenha as informações médicas revisadas. As datas são uma sugestão e mudam conforme a agenda dele.</p>
-  <p><b>Como gravar.</b> Celular na vertical, na altura dos olhos, com a luz da janela de frente. Grave uma cena por vez e troque a distância ou o ângulo entre elas. Deixe 1 segundo de silêncio antes e depois de cada fala.</p>
+  <p><b>Como gravar.</b> Celular na vertical, na altura dos olhos, com a luz da janela de frente. Grave uma cena por vez e troque a distância ou o ângulo entre elas. Deixe 1 segundo de silêncio antes e depois de cada fala. Onde a cena pede desenho, quem coloca é a equipe, na edição.</p>
+  <p><b>Comentários e direct.</b> Responder só dúvidas gerais. O caso de cada pessoa é visto na consulta.</p>
   <div class="duas">
    <div><p class="lab">Datas de gravação</p><ul id="grav"></ul></div>
    <div><p class="lab">O que precisamos do Dr. Roberto</p><ul>
-    <li><b>Número do CRM-RS, até 17/12.</b> Ele entra em todos os vídeos e artes e na página principal do perfil, com nome, a palavra MÉDICO e RQE.</li>
+    <li><b>Número do CRM-RS, até 17/12.</b> É obrigatório em todos os vídeos, artes e legendas, na descrição do perfil do Instagram e no perfil do WhatsApp. Sem ele, nada é publicado.</li>
+    <li><b>Revisão do vídeo de 18/12, até 17/12.</b> É a primeira publicação do calendário.</li>
+    <li><b>Anos de carreira.</b> Confirmar os 35 anos de cirurgia plástica e os 25 anos no mesmo endereço, citados nos vídeos.</li>
     <li><b>Dias de atendimento, de 28/12 a 31/01.</b> Se a clínica fechar no fim do ano, os convites para consulta de 28 a 30/12 mudam.</li>
     <li><b>Procedimentos sem cirurgia que ele indica no verão, até 15/01.</b> Para os stories de 21/01.</li>
     <li><b>Casos de blefaroplastia, até 11/01.</b> Pelo menos 4 pacientes com autorização por escrito, para o post de 13/01.</li>
-    <li><b>Um depoimento autorizado, até 22/01.</b> Para os stories de 28/01.</li>
+    <li><b>Um relato de paciente autorizado por escrito, até 22/01.</b> Para os stories de 28/01.</li>
     <li><b>Telefone para urgências, até 15/01.</b> Para o guia de 20/01 e o vídeo de 22/01.</li>
     <li><b>Revisão das informações médicas.</b> O que conferir está escrito em cada conteúdo, em “Antes de publicar”.</li>
    </ul></div>
@@ -173,7 +176,7 @@ const PLANO = [
      [
       "Quando o paciente me procura para operar a pálpebra, eu não olho só a pálpebra.",
       "Dr. sentado no consultório, do peito para cima. Aponta a própria pálpebra.",
-      "O que eu olho na pálpebra"
+      "O que eu examino no olhar"
      ],
      [
       "Geralmente ele vem porque está vendo uma flacidez ali, ou porque não consegue mais se maquiar direito.",
@@ -181,12 +184,12 @@ const PLANO = [
       "Flacidez ou dificuldade para maquiar"
      ],
      [
-      "Então a gente olha a pele que está sobrando, mas olha também o supercílio, o canto do olho, que é o famoso pé de galinha, e as rugas da parte de dentro.",
+      "Então a gente olha a pele que está sobrando, mas olha também o supercílio, que é a sobrancelha, o canto do olho, que é o famoso pé de galinha, e as rugas em volta.",
       "Close no rosto. Aponta cada região enquanto fala.",
-      "Pele, sobrancelha, canto do olho e rugas"
+      "Pele, sobrancelha e rugas em volta"
      ],
      [
-      "Se o supercílio também caiu, tirar só a pele não resolve tudo. Em cima desse diagnóstico é que se monta o planejamento.",
+      "Se a sobrancelha também caiu, tirar só a pele não resolve tudo. Em cima desse diagnóstico é que se monta o planejamento.",
       "Volta para o peito para cima.",
       "Cada caso tem um planejamento"
      ],
@@ -201,12 +204,12 @@ const PLANO = [
     "nome": "Teste no espelho",
     "b": [
      [
-      "Você consegue ver em casa se tem pele sobrando na pálpebra.",
+      "Dá para ter uma ideia em casa se tem pele sobrando na pálpebra.",
       "Dr. em pé, ao lado de um espelho.",
       "Teste da pálpebra no espelho"
      ],
      [
-      "Fique na frente do espelho, com a testa relaxada, e olhe reto. Se a pele está cobrindo a dobra, ou chegando perto dos cílios, tem uma sobra ali.",
+      "Fique na frente do espelho, com a testa relaxada, e olhe reto. Se a pele está cobrindo a dobra, ou chegando perto dos cílios, pode ter uma sobra ali.",
       "Dr. mostra no espelho. Depois, close na dobra da pálpebra.",
       "A pele cobre a dobra do olho?"
      ],
@@ -216,7 +219,7 @@ const PLANO = [
       "Repare se a sobrancelha sobe"
      ],
      [
-      "Claro que isso não substitui o exame. No consultório a gente vê se é só pele, se a sobrancelha caiu junto ou se é o músculo que abre o olho.",
+      "Claro que isso não substitui o exame. No consultório a gente vê se é só pele, se a sobrancelha caiu junto ou se o músculo que abre o olho está fraco.",
       "De frente para a câmera, no consultório.",
       "O teste não substitui o exame"
      ],
@@ -232,8 +235,8 @@ const PLANO = [
     "b": [
      [
       "Tem paciente que me procura porque não consegue mais se maquiar direito.",
-      "Dr. do peito para cima, com um pincel de maquiagem na mesa.",
-      "Maquiagem que some na pálpebra"
+      "Dr. do peito para cima, no consultório.",
+      "A maquiagem some na pálpebra"
      ],
      [
       "A sombra some quando ela abre o olho, o delineado borra na pele de cima. É a pele da pálpebra que vai perdendo colágeno e cai por cima da dobra.",
@@ -242,7 +245,7 @@ const PLANO = [
      ],
      [
       "A cirurgia para isso é a blefaroplastia superior. A gente tira o excesso de pele, e a cicatriz fica na dobra.",
-      "Desenho simples do olho, com a dobra marcada.",
+      "Dr. fala e passa o dedo na dobra da pálpebra. Se quiser, a equipe coloca um desenho do olho na edição.",
       "Blefaroplastia superior"
      ],
      [
@@ -258,7 +261,7 @@ const PLANO = [
     ]
    }
   ],
-  "legenda": "Pálpebra caída ou maquiagem que some na dobra do olho costumam ser excesso de pele. No exame, o Dr. Roberto olha também a sobrancelha, o canto do olho e as rugas em volta.\n\nToda cirurgia tem riscos, e eles são conversados na consulta.",
+  "legenda": "Maquiagem que some na dobra do olho pode ser sinal de excesso de pele na pálpebra. No exame, o Dr. Roberto olha também a sobrancelha, o canto do olho e as rugas em volta.\n\nToda cirurgia tem riscos, e eles são conversados na consulta.",
   "confirmar": "O Dr. Roberto confere a descrição da técnica e o texto sobre a cicatriz.",
   "tags": "#blefaroplastia #palpebracaida #cirurgiadepalpebra #cirurgiaplasticaportoalegre"
  },
@@ -272,31 +275,32 @@ const PLANO = [
    [
     "Enquete",
     "O que mais incomoda você no rosto?",
-    "Opções: pálpebra / bolsa embaixo do olho / contorno do rosto / pescoço."
+    "Opções: pálpebra / bolsa embaixo do olho / contorno do rosto / pescoço. Escrever embaixo, em letra menor: “Quem responder pode receber uma mensagem da clínica.”"
    ],
    [
     "Vídeo do Dr., 15 s",
-    "“Responda aí na enquete o que mais incomoda você no rosto. Se tiver dúvida sobre pálpebra, mande na caixinha que eu respondo em janeiro.”",
-    "Gravar no celular, no consultório."
+    "“Responda aí na enquete o que mais incomoda você no rosto. E se tiver dúvida sobre cirurgia de pálpebra, mande na caixinha.”",
+    "Gravar no celular, no consultório, junto com o vídeo de 18/12."
    ],
    [
     "Texto",
-    "Pálpebra pesada costuma ser pele sobrando. A bolsa embaixo do olho costuma ser gordura.",
+    "Pálpebra pesada pode ser pele sobrando, sobrancelha baixa ou fraqueza no músculo que abre o olho. A bolsa embaixo do olho costuma ser gordura.",
     "Letra grande, sem foto."
    ],
    [
     "Caixa de perguntas",
     "Mande a sua dúvida sobre cirurgia de pálpebra.",
-    "Guardar as perguntas para os stories de 18/01."
+    "As dúvidas sobre recuperação entram nos stories de 18/01. As outras podem ser respondidas antes, uma por dia."
    ],
    [
     "Chamada",
-    "Para marcar consulta, fale com a Sirlei no WhatsApp.",
+    "Para marcar consulta, fale com a Sirlei, da clínica, pelo WhatsApp.",
     "Link do WhatsApp da clínica: (51) 99545-8306."
    ]
   ],
-  "orientacao": "No mesmo dia, a Sirlei chama no direct quem votou: “Oi, vi que você respondeu a enquete do Dr. Roberto. Faz tempo que isso incomoda você?”",
-  "msg": "Olá! Vim pela enquete do Dr. Roberto e quero marcar uma consulta."
+  "orientacao": "No mesmo dia, a Sirlei chama no direct quem votou: “Oi, (nome), tudo bem? Aqui é a Sirlei, da clínica do Dr. Roberto Arena. Vi que você respondeu à enquete. Quer que eu explique como funciona a consulta?” Não citar na primeira mensagem o que a pessoa marcou, porque é informação de saúde.",
+  "msg": "Olá! Vim pela enquete do Dr. Roberto e quero marcar uma consulta.",
+  "gravar": "17/12"
  },
  {
   "d": "2026-12-22",
@@ -304,37 +308,37 @@ const PLANO = [
   "meta": "Captação",
   "tema": "Blefaroplastia",
   "gravar": "21/12",
-  "titulo": "Pálpebra pesada no fim do dia",
+  "titulo": "Pálpebra pesada: pele ou músculo",
   "foco": "Trazer para o WhatsApp quem tem pele sobrando na pálpebra de cima. Serve de post e de anúncio.",
-  "base": "O vídeo de pálpebras que está no ar tem 92 segundos, e o Dr. não fala de Porto Alegre nele. Este tem cerca de 40 segundos e começa pela queixa e pela cidade.",
+  "base": "Uma versão curta do assunto, com cerca de 40 segundos, para quem mora em Porto Alegre e ainda não conhece o Dr. Roberto.",
   "opcoes": [
    {
     "nome": "Pálpebra pesada",
     "b": [
      [
-      "Se você mora em Porto Alegre e chega no fim do dia com a pálpebra pesada, isso pode ser pele sobrando.",
-      "Dr. de frente para a câmera. Toca a pálpebra de cima na primeira palavra.",
-      "Porto Alegre: pálpebra pesada"
+      "Pálpebra pesada é uma queixa comum aqui no meu consultório, em Porto Alegre. Muitas vezes é pele sobrando.",
+      "Dr. de frente para a câmera. Toca a pálpebra quando fala “pálpebra pesada”.",
+      "Pálpebra pesada: o que pode ser"
      ],
      [
-      "Com o tempo essa pele vai ficando flácida e cai por cima do olho. Aí pesa e atrapalha a maquiagem.",
+      "Com o tempo essa pele vai ficando flácida, cai por cima do olho e atrapalha a maquiagem.",
       "Close: o Dr. mostra a dobra com o dedo.",
       "Pele flácida em cima do olho"
      ],
      [
-      "Só que também pode ser o músculo que abre o olho, e aí o tratamento é outro.",
+      "Só que também pode ser fraqueza no músculo que abre o olho. Se piora muito no fim do dia, ou se a visão fica dobrada, isso precisa ser investigado.",
       "Outro ângulo, meio de lado.",
       "Também pode ser o músculo"
      ],
      [
-      "Eu sou o Dr. Roberto Arena, tenho 35 anos dentro da cirurgia plástica. Isso não é receita de bolo, eu preciso examinar para dizer qual é o caso.",
+      "Eu sou o Dr. Roberto Arena, tenho 35 anos dentro da cirurgia plástica. Eu preciso examinar para dizer qual é o caso.",
       "Dr. no consultório, plano mais aberto.",
       "Quem define é o exame"
      ],
      [
-      "Mande uma mensagem no WhatsApp que a Sirlei marca a sua consulta.",
+      "Mande uma mensagem no WhatsApp que a Sirlei, minha secretária, marca a sua consulta.",
       "Olhando para a câmera.",
-      "Marque a consulta no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ]
    },
@@ -342,17 +346,17 @@ const PLANO = [
     "nome": "Olhar cansado",
     "b": [
      [
-      "Olhar cansado, mesmo dormindo bem, pode ser pele sobrando na pálpebra. Eu trato isso aqui em Porto Alegre.",
-      "Close nos olhos do Dr., depois abre para o peito para cima.",
-      "Olhar cansado em Porto Alegre"
+      "Olhar cansado, mesmo dormindo bem, pode ser pele sobrando na pálpebra. Eu opero pálpebra aqui em Porto Alegre.",
+      "Dr. do peito para cima, de frente para a câmera.",
+      "Olhar cansado mesmo dormindo bem"
      ],
      [
       "Embaixo do olho pode aparecer aquela bolsa também. Dá para operar só a pálpebra de cima, só a de baixo ou as duas juntas.",
       "Dr. aponta a pálpebra de cima e depois a de baixo.",
-      "De cima, de baixo ou as duas"
+      "Pálpebra de cima ou de baixo"
      ],
      [
-      "Só que eu olho também o supercílio, o canto do olho, as rugas em volta, porque tudo isso faz parte do olhar.",
+      "Antes de operar, eu olho também a sobrancelha, o canto do olho e as rugas em volta, porque tudo isso faz parte do olhar.",
       "Close: aponta cada região.",
       "Sobrancelha, canto do olho e rugas"
      ],
@@ -364,43 +368,47 @@ const PLANO = [
      [
       "Chame a clínica no WhatsApp e marque a sua consulta comigo.",
       "Olhando para a câmera.",
-      "Chame no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Olhar cansado mesmo dormindo bem",
+    "legenda": "Olhar cansado pode ser sinal de pele sobrando na pálpebra de cima ou de bolsa na de baixo. O exame mostra qual é o caso.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    },
    {
-    "nome": "Quando consultar",
+    "nome": "O que a cirurgia faz",
     "b": [
      [
-      "Se você é de Porto Alegre e não sabe se é hora de tratar a pálpebra, comece pelo espelho.",
-      "Dr. em pé, ao lado de um espelho.",
-      "Quando consultar sobre a pálpebra"
+      "Se você é de Porto Alegre e pensa em operar a pálpebra de cima, veja primeiro o que essa cirurgia faz.",
+      "Dr. de frente para a câmera, do peito para cima.",
+      "O que a cirurgia faz"
      ],
      [
-      "Veja se a pele já está cobrindo a dobra do olho. Veja se a sombra some quando você abre o olho.",
-      "Close na dobra da pálpebra do Dr.",
-      "A pele cobre a dobra?"
+      "A gente tira a pele que está sobrando, e a cicatriz fica na dobra do olho.",
+      "Close: mostra a dobra da própria pálpebra com o dedo.",
+      "Tira a pele que sobra"
      ],
      [
-      "E repare se você vive levantando a sobrancelha para enxergar melhor, porque muita gente faz isso e nem percebe.",
-      "Dr. levanta e solta a própria sobrancelha.",
-      "A sobrancelha sobe sozinha?"
+      "Agora, ela não levanta a sobrancelha e não tira o pé de galinha. Se é isso que incomoda você, o tratamento é outro.",
+      "Aponta a sobrancelha e depois o canto do olho.",
+      "Não levanta a sobrancelha"
      ],
      [
-      "Se é o seu caso, vale a pena examinar. Eu sou o Dr. Roberto Arena, e na consulta eu explico o que a cirurgia melhora e o que ela não resolve.",
+      "Eu sou o Dr. Roberto Arena. Eu examino, digo se a cirurgia serve para o seu caso e explico os riscos, e você não precisa decidir nada no mesmo dia.",
       "Dr. sentado no consultório.",
-      "O que melhora e o que não"
+      "Quem define é o exame"
      ],
      [
-      "Para marcar, mande uma mensagem no WhatsApp da clínica.",
+      "Para marcar a consulta, mande uma mensagem no WhatsApp da clínica.",
       "Olhando para a câmera.",
-      "Consulta pelo WhatsApp"
+      "Marque pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "O que a cirurgia de pálpebra faz e o que não faz",
+    "legenda": "A cirurgia da pálpebra de cima tira a pele que sobra. Ela não levanta a sobrancelha nem trata o pé de galinha.\n\nToda cirurgia tem riscos, explicados na consulta. Para marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    }
   ],
-  "legenda": "Pálpebra pesada no fim do dia e maquiagem que borra podem ser excesso de pele. Também pode ser o músculo que abre o olho, e o exame mostra qual é o caso.\n\nConsulta com o Dr. Roberto Arena, cirurgião plástico em Porto Alegre, pelo WhatsApp (51) 99545-8306.",
-  "confirmar": "Se for usado como anúncio, a Hurtz edita e sobe na conta.",
+  "legenda": "Pálpebra pesada e maquiagem que borra podem ser sinal de excesso de pele. Também pode ser a sobrancelha ou fraqueza do músculo que abre o olho, e o exame mostra qual é o caso.\n\nPálpebra que cai de repente, visão dobrada ou pupilas de tamanhos diferentes são caso de pronto-socorro.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "confirmar": "Dr. Roberto confere o trecho sobre o músculo e os sinais de pronto-socorro da legenda. Se virar anúncio, a Hurtz faz a edição e a publicação.",
   "tags": "#blefaroplastiaportoalegre #palpebrapesada #cirurgiadepalpebra #cirurgiaoplasticoportoalegre"
  },
  {
@@ -409,7 +417,7 @@ const PLANO = [
   "tema": "Segurança",
   "titulo": "5 perguntas para comparar cirurgiões",
   "foco": "Dar a quem vai ouvir mais de um médico o que perguntar em cada consulta.",
-  "base": "Na reunião de 25/11, o Dr. Roberto contou que a maioria dos pacientes ouve outro orçamento antes de decidir.",
+  "base": "Na reunião de 25/11, o Dr. Roberto contou que é comum o paciente ouvir mais de um médico antes de decidir.",
   "telas": [
    [
     "Capa",
@@ -440,7 +448,7 @@ const PLANO = [
     "Leve anotado e escreva as respostas. Para consultar com o Dr. Roberto em Porto Alegre, chame no WhatsApp."
    ]
   ],
-  "legenda": "Muitos pacientes do Dr. Roberto ouvem mais de um médico antes de decidir. Com as mesmas perguntas em todas as consultas, fica mais fácil comparar.\n\nSalve para levar no dia.",
+  "legenda": "Se você vai consultar mais de um cirurgião, faça as mesmas perguntas a todos. Fica mais fácil comparar.\n\nSalve para levar no dia.",
   "producao": "Carrossel de 7 telas, uma pergunta por tela, letra grande, sem foto.",
   "tags": "#cirurgiaplastica #cirurgiaoplastico #segurancadopaciente #portoalegre"
  },
@@ -453,13 +461,13 @@ const PLANO = [
   "itens": [
    [
     "Enquete",
-    "Você já consultou com cirurgião plástico?",
-    "Opções: já / nunca."
+    "O que você quer saber antes da primeira consulta?",
+    "Opções: riscos / cicatriz / recuperação / valor."
    ],
    [
     "Vídeo do Dr., 15 s",
     "“Na primeira consulta eu quero saber o que incomoda você e como está a sua saúde, e aí eu examino. Não precisa decidir nada no mesmo dia.”",
-    "Gravar sentado à mesa de atendimento."
+    "Gravar no dia 21/12, sentado à mesa de atendimento."
    ],
    [
     "Foto",
@@ -473,12 +481,13 @@ const PLANO = [
    ],
    [
     "Chamada",
-    "Para marcar, fale com a Sirlei no WhatsApp.",
+    "Para marcar, fale com a Sirlei, da clínica, pelo WhatsApp.",
     "Link do WhatsApp da clínica."
    ]
   ],
-  "orientacao": "Publicar em horário comercial, quando a Sirlei consegue responder.",
-  "msg": "Olá! Vi nos stories como é a consulta do Dr. Roberto e quero marcar a minha."
+  "orientacao": "Confirmar antes se a clínica atende de 28 a 30/12. Publicar em horário comercial, quando a Sirlei consegue responder.",
+  "msg": "Olá! Vi nos stories como é a consulta do Dr. Roberto e quero marcar a minha.",
+  "gravar": "21/12"
  },
  {
   "d": "2026-12-29",
@@ -494,7 +503,7 @@ const PLANO = [
     "nome": "Linha da mandíbula",
     "b": [
      [
-      "Com o tempo o rosto vai desabando. Eu opero face aqui em Porto Alegre, e é a cirurgia que eu mais faço.",
+      "Com o tempo o rosto vai descendo. Eu sou o Dr. Roberto Arena, e cirurgia de face é a que eu mais faço aqui em Porto Alegre.",
       "Dr. passa o dedo na linha da própria mandíbula.",
       "Cirurgia de face em Porto Alegre"
      ],
@@ -504,19 +513,19 @@ const PLANO = [
       "Bochecha, queixo e pescoço descem"
      ],
      [
-      "Nessa fase o creme já não resolve, e aí o tratamento é a cirurgia de face, o lifting.",
+      "Nessa fase o creme já não resolve, e o tratamento pode ser a cirurgia de face, que é o lifting.",
       "Outro ângulo, meio de lado.",
       "O creme já não resolve"
      ],
      [
-      "Eu sou o Dr. Roberto Arena, tenho 35 anos dentro da cirurgia plástica. Eu examino e digo se é caso de operar.",
-      "Dr. no consultório, plano mais aberto.",
-      "35 anos de cirurgia plástica"
+      "Agora, eu só digo se é caso de operar depois de examinar.",
+      "Dr. sentado no consultório.",
+      "Primeiro o exame"
      ],
      [
       "Mande uma mensagem no WhatsApp da clínica e marque a sua consulta.",
       "Olhando para a câmera.",
-      "Marque a consulta no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ]
    },
@@ -524,19 +533,19 @@ const PLANO = [
     "nome": "Papada",
     "b": [
      [
-      "Papada pode ser gordura, pode ser pele e pode ser o músculo do pescoço. Aqui em Porto Alegre eu começo pelo exame.",
+      "Papada pode ser gordura, pode ser pele e pode ser o músculo do pescoço. Eu opero face aqui em Porto Alegre, e o tratamento depende de qual é o seu caso.",
       "Dr. de lado, aponta o próprio pescoço.",
       "Papada: gordura, pele ou músculo"
      ],
      [
       "Se eu tiro só a gordura de um paciente que tem pele sobrando, essa pele pode ficar mais solta ainda.",
       "De frente, câmera mais perto.",
-      "Tirar só a gordura nem sempre resolve"
+      "Só tirar gordura pode não bastar"
      ],
      [
       "Muitas vezes o contorno do rosto também já desceu, e a gente tem que olhar as duas coisas juntas.",
       "Dr. passa o dedo da mandíbula até o pescoço.",
-      "Olhar rosto e pescoço juntos"
+      "Rosto e pescoço juntos"
      ],
      [
       "Então eu examino, vejo o que tem ali, e em cima desse diagnóstico monto um planejamento.",
@@ -544,45 +553,48 @@ const PLANO = [
       "Primeiro o diagnóstico"
      ],
      [
-      "Se isso incomoda você, chame a clínica no WhatsApp e marque a consulta.",
+      "Chame a clínica no WhatsApp e marque a consulta para eu examinar.",
       "Olhando para a câmera.",
-      "Chame no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Papada: gordura, pele ou músculo"
    },
    {
     "nome": "Gesto no espelho",
     "b": [
      [
-      "Puxar a pele do rosto no espelho mostra o que incomoda você. Faça isso na minha frente, aqui em Porto Alegre.",
-      "Dr. puxa a pele do próprio rosto para trás, sem falar, e depois começa.",
-      "Você puxa o rosto no espelho?"
+      "Muita gente puxa o rosto no espelho para ver como ficaria a cirurgia. Eu opero face aqui em Porto Alegre, e na cirurgia é diferente.",
+      "Dr. puxa de leve a pele do próprio rosto enquanto fala.",
+      "Puxar o rosto no espelho"
      ],
      [
-      "Eu sou o Dr. Roberto Arena, e a cirurgia de face mexe também no que está embaixo da pele. Tem gordura, tem músculo, tem as membranas que seguram tudo isso.",
-      "Desenho ou modelo do rosto com as camadas.",
+      "Com o dedo você puxa só a pele. Na cirurgia a gente trabalha também na gordura, no músculo e na membrana que segura tudo isso.",
+      "Câmera mais perto. A equipe coloca o desenho na edição.",
       "Pele, gordura, músculo e membrana"
      ],
      [
-      "Se a gente puxa só a pele, o que está embaixo continua caído.",
-      "Close no Dr., repetindo o gesto.",
-      "Puxar só a pele não basta"
+      "Mas esse gesto me ajuda, porque mostra se o que incomoda é a bochecha, a papada ou o pescoço.",
+      "Aponta cada região no próprio rosto.",
+      "Bochecha, papada ou pescoço"
      ],
      [
-      "O quanto dá para melhorar depende da sua pele e do quanto já desabou, e isso eu só consigo dizer examinando.",
+      "Então faça isso na consulta, na minha frente. Aí eu examino e digo o que dá para melhorar no seu caso.",
       "Dr. sentado no consultório.",
-      "Depende do exame"
+      "O que melhora depende do exame"
      ],
      [
       "Mande uma mensagem no WhatsApp e agende a sua consulta.",
       "Olhando para a câmera.",
-      "Agende no WhatsApp"
+      "Agende pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Puxar o rosto no espelho",
+    "legenda": "Puxar o rosto com o dedo move só a pele. A cirurgia de face trabalha também na gordura, no músculo e nas estruturas que seguram a pele.\n\nToda cirurgia tem limites e riscos, explicados na consulta. Para marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    }
   ],
-  "legenda": "Com a idade, a bochecha desce, o contorno da mandíbula muda e o pescoço fica mais flácido. A causa pode ser pele, músculo, gordura ou um pouco de cada.\n\nConsulta sobre cirurgia de face em Porto Alegre, com o Dr. Roberto Arena, pelo WhatsApp (51) 99545-8306.",
-  "confirmar": "Se for usado como anúncio, a Hurtz edita e sobe na conta.",
+  "legenda": "Com a idade, a bochecha desce, o contorno da mandíbula muda e o pescoço fica mais flácido. A causa pode ser pele, músculo, gordura ou um pouco de cada.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "confirmar": "Se virar anúncio, a Hurtz faz a edição e a publicação.",
   "tags": "#liftingfacial #cirurgiadeface #papada #cirurgiaplasticaportoalegre"
  },
  {
@@ -591,7 +603,7 @@ const PLANO = [
   "tema": "Dr. Roberto",
   "titulo": "Formação e atuação do Dr. Roberto Arena",
   "foco": "Mostrar a formação do Dr. para quem chegou pelo anúncio e ainda não o conhece.",
-  "base": "As informações abaixo estão no site da clínica.",
+  "base": "Quem chega pelo anúncio ainda não conhece o Dr. Roberto. Este post reúne formação, registro e endereço, com informações do site da clínica.",
   "telas": [
    [
     "Capa",
@@ -603,7 +615,7 @@ const PLANO = [
    ],
    [
     "Especialidade",
-    "Especialista em Cirurgia Plástica pela SBCP. RQE 7532."
+    "Cirurgião plástico, especialista pela Sociedade Brasileira de Cirurgia Plástica. MÉDICO: CRM-RS (número a confirmar). RQE 7532, que é o registro da especialidade."
    ],
    [
     "Atuação",
@@ -624,7 +636,7 @@ const PLANO = [
   ],
   "legenda": "Formação, registro e endereço do Dr. Roberto Arena. Antes de consultar com qualquer médico, confira o registro dele no site do Conselho Federal de Medicina.\n\nConsultório na Rua Carlos Huber, 121, Três Figueiras, Porto Alegre.",
   "producao": "Carrossel de 7 telas com foto atual do Dr. no consultório. Fixar este post no topo do perfil.",
-  "confirmar": "Dr. Roberto confirma o currículo, o ano em que começou em Porto Alegre (o site diz 1990) e o número do CRM-RS dele.",
+  "confirmar": "Dr. Roberto confirma o currículo, o título da Sociedade Brasileira de Cirurgia Plástica, o número do CRM-RS e o ano em que começou em Porto Alegre (o site diz 1990). Nos vídeos ele fala em 35 anos de cirurgia plástica e 25 anos no mesmo endereço.",
   "tags": "#cirurgiaoplasticoportoalegre #cirurgiadeface #blefaroplastia #tresfigueiras"
  },
  {
@@ -636,8 +648,8 @@ const PLANO = [
   "itens": [
    [
     "Vídeo do Dr., 15 s",
-    "“Aqui no Sul, em janeiro e fevereiro, quase ninguém opera. Então dá para consultar agora, fazer os exames e operar depois do verão.”",
-    "Gravar no consultório."
+    "“A agenda de consultas de janeiro está aberta. Dá para consultar agora, fazer os exames e operar depois do verão.”",
+    "Gravar no dia 21/12, no consultório."
    ],
    [
     "Enquete",
@@ -656,12 +668,13 @@ const PLANO = [
    ],
    [
     "Chamada",
-    "Mande “consulta” no WhatsApp que a Sirlei passa os horários.",
+    "Mande “consulta” no WhatsApp que a Sirlei, da clínica, passa os horários.",
     "Link do WhatsApp da clínica."
    ]
   ],
-  "orientacao": "Repetir o último story na terça e na quarta, se ainda houver horário livre.",
-  "msg": "Olá! Vi nos stories a agenda de janeiro do Dr. Roberto e quero saber os horários."
+  "orientacao": "Repetir o story com os dias e horários na terça e na quarta, se ainda houver horário livre.",
+  "msg": "Olá! Vi nos stories a agenda de janeiro do Dr. Roberto e quero saber os horários.",
+  "gravar": "21/12"
  },
  {
   "d": "2027-01-05",
@@ -670,8 +683,8 @@ const PLANO = [
   "tema": "Consulta",
   "gravar": "21/12",
   "titulo": "Consulta em janeiro para operar depois do verão",
-  "foco": "Marcar consultas em janeiro com quem prefere operar depois do verão.",
-  "base": "Na reunião de 26/11, o Dr. Roberto contou que no Sul quase não há cirurgia em janeiro e fevereiro. Por isso a chamada do mês é para a consulta.",
+  "foco": "Marcar consultas em janeiro com quem pensa em operar este ano.",
+  "base": "Na reunião de 26/11, o Dr. Roberto contou que no Sul quase não há cirurgia em janeiro e fevereiro. Por isso o convite do mês é para a consulta.",
   "opcoes": [
    {
     "nome": "Depois do verão",
@@ -679,15 +692,15 @@ const PLANO = [
      [
       "Quem é de Porto Alegre e quer operar o rosto depois do verão já pode consultar em janeiro.",
       "Dr. à mesa, com um calendário de 2027 na mão.",
-      "Porto Alegre: consultas em janeiro"
+      "Consultas em janeiro, Porto Alegre"
      ],
      [
-      "Aqui no Sul, em janeiro e fevereiro, quase ninguém opera. O pessoal está na praia, e ninguém quer passar o verão inchado dentro de casa.",
+      "Em janeiro e fevereiro o pessoal está na praia, e ninguém quer passar o verão inchado dentro de casa.",
       "Câmera mais perto.",
-      "No verão, pouca gente opera"
+      "No verão, muita gente não opera"
      ],
      [
-      "Só que antes da cirurgia tem a consulta, tem os exames, tem o preparo, e isso leva um tempo.",
+      "Só que antes da cirurgia tem a consulta, tem os exames, tem o preparo, e isso leva um tempo. Então dá para ir fazendo essa parte agora.",
       "Dr. aponta os meses no calendário.",
       "Consulta, exames e preparo"
      ],
@@ -708,16 +721,16 @@ const PLANO = [
     "b": [
      [
       "Se você é de Porto Alegre e tem festa marcada este ano, me diga a data antes de operar o rosto.",
-      "Dr. segura um convite ou um calendário.",
+      "Dr. à mesa, com um calendário.",
       "Tem festa marcada em 2027?"
      ],
      [
-      "O rosto incha depois da cirurgia, e ninguém quer chegar inchada no casamento da filha.",
+      "O rosto incha depois da cirurgia, e você não vai querer chegar inchada no casamento da filha.",
       "Câmera mais perto, tom leve.",
       "O rosto incha depois da cirurgia"
      ],
      [
-      "Então a data depende do que você tem marcado. A pálpebra costuma ser mais rápida que a face, e com a data na mão eu vejo se dá tempo.",
+      "Então a data depende do que você tem marcado. A recuperação da pálpebra costuma ser mais rápida que a da face, e com a data na mão eu vejo se dá tempo.",
       "Dr. conta os meses no calendário.",
       "A pálpebra recupera mais rápido"
      ],
@@ -731,15 +744,17 @@ const PLANO = [
       "Olhando para a câmera.",
       "Mande a data no WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Tem festa marcada? Veja a data antes de operar",
+    "legenda": "O rosto incha depois da cirurgia, e o tempo de recuperação muda de pessoa para pessoa. Na consulta, conte as festas e viagens que você já tem marcadas.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    },
    {
     "nome": "Praia",
     "b": [
      [
       "Dá para operar a pálpebra no verão em Porto Alegre, mas depende de como vai ser o seu verão.",
-      "Dr. segura um par de óculos escuros.",
-      "Operar a pálpebra no verão"
+      "Dr. do peito para cima, no consultório.",
+      "Dá para operar no verão?"
      ],
      [
       "Se você vai para a praia, é melhor deixar para depois, porque cicatriz recente não pode pegar sol.",
@@ -749,7 +764,7 @@ const PLANO = [
      [
       "Agora, se você está de férias e vai ficar em casa, pode até ser um período bom para se recuperar.",
       "Outro ângulo, meio de lado.",
-      "Em casa, pode ser boa época"
+      "Ficar em casa ajuda na recuperação"
      ],
      [
       "Eu sou o Dr. Roberto Arena. Na consulta a gente vê a sua agenda, vê se tem alguém para ajudar nos primeiros dias, e aí escolhe a data.",
@@ -759,12 +774,14 @@ const PLANO = [
      [
       "Chame a clínica no WhatsApp e marque a sua consulta.",
       "Olhando para a câmera.",
-      "Chame no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Operar a pálpebra no verão",
+    "legenda": "Cicatriz recente não pode pegar sol. Para quem vai à praia, é melhor operar depois. Quem vai ficar em casa pode conversar sobre a data na consulta.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    }
   ],
-  "legenda": "No Sul, muita gente prefere operar depois do verão. A consulta, os exames e o preparo podem ser feitos em janeiro.\n\nConsultas com o Dr. Roberto Arena, em Porto Alegre, pelo WhatsApp (51) 99545-8306.",
+  "legenda": "Muita gente prefere operar depois do verão. A consulta, os exames e o preparo podem ser feitos em janeiro.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
   "confirmar": "Confirmar os dias de atendimento em janeiro antes de publicar.",
   "tags": "#cirurgiaplasticaportoalegre #liftingfacial #blefaroplastia #portoalegre"
  },
@@ -823,8 +840,8 @@ const PLANO = [
    ],
    [
     "Vídeo do Dr., 15 s",
-    "“Muita gente tem medo de operar e ficar com o rosto esticado. Amanhã sai um vídeo aqui sobre isso.”",
-    "Gravar no mesmo dia do vídeo de 08/01."
+    "“Se você tem medo de operar o rosto, amanhã sai um vídeo aqui sobre isso.”",
+    "Gravar no mesmo dia do vídeo de 08/01. Se o vídeo escolhido for o do lençol, dizer: “Amanhã eu falo aqui sobre cirurgia de face e peeling.”"
    ],
    [
     "Teste",
@@ -842,8 +859,9 @@ const PLANO = [
     "Usar as perguntas nos stories de 11/01."
    ]
   ],
-  "orientacao": "Responder no direct quem errou alguma pergunta, com uma explicação curta.",
-  "msg": "Olá! Vi os stories sobre lifting e quero marcar uma consulta com o Dr. Roberto."
+  "orientacao": "Responder no direct quem escreveu na caixa de perguntas. Não dar diagnóstico por mensagem.",
+  "msg": "Olá! Vi os stories sobre lifting e quero marcar uma consulta com o Dr. Roberto.",
+  "gravar": "04/01"
  },
  {
   "d": "2027-01-08",
@@ -852,30 +870,30 @@ const PLANO = [
   "tema": "Lifting facial",
   "gravar": "04/01",
   "titulo": "Por que alguns rostos ficam esticados",
-  "foco": "Explicar de onde vem o rosto esticado, que é o medo de muitos pacientes.",
-  "base": "O medo do rosto esticado já é tema de um vídeo do perfil, com 143 segundos. Este tem até 45 segundos e é falado pelo próprio Dr. Roberto.",
+  "foco": "Responder ao medo de operar a face e ficar com o rosto esticado ou diferente.",
+  "base": "O medo do rosto esticado é comum em quem pensa em operar a face. O vídeo tem até 40 segundos.",
   "opcoes": [
    {
     "nome": "O que tem embaixo da pele",
     "b": [
      [
-      "Tem gente que não opera a face por medo de ficar com o rosto esticado.",
+      "Muita gente não opera a face por medo de ficar com o rosto esticado.",
       "Dr. de frente para a câmera, do peito para cima.",
       "Medo do rosto esticado"
      ],
      [
       "Isso costuma acontecer quando se puxa demais a pele. A pele é só a parte de cima.",
       "Dr. puxa de leve a pele do próprio rosto.",
-      "Acontece quando puxa demais"
+      "Acontece ao puxar demais a pele"
      ],
      [
-      "Embaixo dela tem gordura, tem músculo e tem uma membrana que segura isso tudo, e com o tempo vai desabando junto.",
-      "Desenho ou modelo do rosto com as camadas.",
+      "Embaixo dela tem gordura, tem músculo e tem uma membrana que segura isso tudo, e com o tempo tudo vai desabando junto.",
+      "Dr. fala para a câmera. A equipe coloca o desenho na edição.",
       "Pele, gordura, músculo e membrana"
      ],
      [
       "Se a gente puxa só a pele, ela fica tensa e o que está embaixo continua caído. Então a gente trabalha ali embaixo, e acomoda a pele por cima, sem tanta tensão.",
-      "Dr. mostra no desenho onde a cirurgia trabalha.",
+      "Câmera mais perto.",
       "A cirurgia trabalha embaixo da pele"
      ],
      [
@@ -895,7 +913,7 @@ const PLANO = [
      ],
      [
       "Traga fotos suas de uns anos atrás. A gente olha junto e vê o que mudou. Pode ser que o que incomoda mesmo seja só o pescoço, ou a pálpebra.",
-      "Dr. segura um porta-retrato. Não mostrar foto de paciente.",
+      "Outro ângulo, meio de lado.",
       "Traga fotos de anos atrás"
      ],
      [
@@ -906,45 +924,48 @@ const PLANO = [
      [
       "É melhor saber disso antes de operar.",
       "Mesmo plano.",
-      "Saiba antes de operar"
+      "Saiba antes o que ela trata"
      ],
      [
-      "Se você tem algum medo, me pergunte aqui.",
+      "Se você tem alguma dúvida sobre isso, escreva aqui que eu respondo.",
       "Olhando para a câmera.",
-      "Pergunte nos comentários"
+      "Deixe a sua dúvida"
      ]
     ],
-    "nota": "Se gravar esta opção, trocar o título da publicação para “Medo de não se reconhecer”."
+    "titulo": "Medo de não se reconhecer",
+    "legenda": "Medo de operar e não se reconhecer é assunto para a consulta. Fotos de alguns anos atrás ajudam a ver o que mudou no rosto.\n\nOs limites, os riscos e a recuperação são explicados na consulta."
    },
    {
     "nome": "O lençol",
     "b": [
      [
       "Eu costumo comparar a pele com um lençol.",
-      "Dr. segura um tecido amassado nas mãos.",
+      "Dr. do peito para cima, no consultório.",
       "A pele é como um lençol"
      ],
      [
       "A cirurgia estica o lençol, e mexe também no que está embaixo dele. O peeling revitaliza o lençol.",
-      "Dr. estica o tecido e passa a mão por cima.",
+      "Dr. segura um tecido e estica enquanto fala.",
       "A cirurgia estica, o peeling revitaliza"
      ],
      [
-      "Se o tecido já está gasto, com mancha, sem colágeno, não adianta esticar mais, porque o rosto pode ficar com aquele aspecto puxado.",
-      "Close no tecido muito esticado.",
+      "Se o tecido já está gasto, com mancha, com menos colágeno, não adianta esticar mais, porque o rosto pode ficar com aquele aspecto puxado.",
+      "Câmera mais perto.",
       "Esticar demais deixa aspecto puxado"
      ],
      [
       "Então eu olho o que caiu e como está a qualidade dessa pele. Tem paciente que precisa da cirurgia, tem paciente que faz só o peeling, e tem paciente que vai fazer os dois.",
-      "Dr. larga o tecido e fala para a câmera.",
+      "Outro ângulo, meio de lado.",
       "Cirurgia, peeling ou os dois"
      ],
      [
-      "No fim do mês eu falo mais sobre peeling aqui no perfil.",
+      "Se ficou com dúvida, escreva aqui. O seu caso mesmo, a gente vê na consulta.",
       "Olhando para a câmera.",
-      "29/01: vídeo sobre peeling"
+      "Deixe a sua dúvida"
      ]
-    ]
+    ],
+    "titulo": "Cirurgia de face ou peeling",
+    "legenda": "A cirurgia de face trata o que desceu. O peeling trata a qualidade da pele, como mancha e ruga fina. Alguns pacientes fazem os dois.\n\nOs limites, os riscos e a recuperação são explicados na consulta."
    }
   ],
   "legenda": "O rosto esticado costuma vir do excesso de tensão na pele. Na cirurgia de face, o Dr. Roberto trabalha também nas estruturas que ficam embaixo dela.\n\nOs limites, os riscos e a recuperação são explicados na consulta.",
@@ -966,7 +987,7 @@ const PLANO = [
    [
     "Pergunta 1",
     "Vídeo de até 20 segundos com a pergunta que mais se repetiu.",
-    "Esconder o nome de quem perguntou."
+    "Gravar na própria segunda. Esconder o nome de quem perguntou."
    ],
    [
     "Pergunta 2",
@@ -980,12 +1001,13 @@ const PLANO = [
    ],
    [
     "Chamada",
-    "Para falar do seu caso, marque a sua consulta pelo WhatsApp, com a Sirlei.",
+    "Para falar do seu caso, marque a sua consulta com a Sirlei, da clínica, pelo WhatsApp.",
     "Link do WhatsApp da clínica."
    ]
   ],
   "orientacao": "Salvar em um destaque chamado “Dúvidas”. Não dar diagnóstico por direct.",
-  "msg": "Olá! Vi o Dr. Roberto respondendo sobre cirurgia de face e quero marcar uma consulta."
+  "msg": "Olá! Vi o Dr. Roberto respondendo sobre cirurgia de face e quero marcar uma consulta.",
+  "gravar": "11/01, pela manhã"
  },
  {
   "d": "2027-01-12",
@@ -1001,18 +1023,18 @@ const PLANO = [
     "nome": "De onde vem a bolsa",
     "b": [
      [
-      "Aquela bolsa embaixo do olho costuma ser gordura. Eu trato isso aqui em Porto Alegre.",
+      "Eu atendo em Porto Alegre, e tem paciente que me procura por causa da bolsa embaixo do olho. Isso costuma ser gordura.",
       "Dr. aponta a própria pálpebra de baixo.",
-      "Bolsa nos olhos, Porto Alegre"
+      "Bolsa embaixo do olho"
      ],
      [
       "Essa gordura todo mundo tem, ela fica em volta do olho. Com o tempo a estrutura que segura vai ficando frouxa, e a gordura aparece.",
-      "Desenho simples do olho, com a gordura marcada.",
+      "Câmera mais perto. A equipe coloca o desenho na edição.",
       "A gordura fica aparente"
      ],
      [
       "Por isso que a pessoa descansa, passa creme, e a bolsa continua ali.",
-      "Câmera mais perto.",
+      "Outro ângulo, meio de lado.",
       "O creme não tira a bolsa"
      ],
      [
@@ -1023,7 +1045,7 @@ const PLANO = [
      [
       "Mande uma mensagem no WhatsApp da clínica e marque a consulta.",
       "Olhando para a câmera.",
-      "Marque a consulta no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ]
    },
@@ -1031,7 +1053,7 @@ const PLANO = [
     "nome": "Olheira ou bolsa",
     "b": [
      [
-      "Muita gente chama de olheira aquilo que é bolsa. Aqui em Porto Alegre eu examino as duas.",
+      "Muita gente chama de olheira o que é bolsa. Eu opero pálpebra aqui em Porto Alegre, e essa diferença muda o tratamento.",
       "Dr. de frente para a câmera.",
       "Olheira ou bolsa?"
      ],
@@ -1042,37 +1064,38 @@ const PLANO = [
      ],
      [
       "A olheira é mais complicada. Pode ser a pele mais escura, pode ser o vaso que aparece, pode ser até a sombra da própria bolsa.",
-      "Tela dividida com dois desenhos: olheira e bolsa.",
+      "De frente, câmera mais perto. A equipe coloca o desenho na edição.",
       "Olheira: pele, vaso ou sombra"
      ],
      [
-      "Então, antes de gastar com creme ou pensar em cirurgia, vale a pena examinar. Eu sou o Dr. Roberto Arena, e digo o que dá para tratar.",
+      "Então, antes de gastar com creme ou pensar em cirurgia, vale a pena consultar. Eu examino e digo o que dá para tratar.",
       "Dr. sentado no consultório.",
-      "Examine antes de gastar"
+      "Consulte antes de gastar"
      ],
      [
-      "Chame no WhatsApp e diga qual das duas incomoda você.",
+      "Chame a clínica no WhatsApp e marque a consulta.",
       "Olhando para a câmera.",
-      "Responda no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
-    ]
+    ],
+    "titulo": "Olheira ou bolsa: qual é a diferença"
    },
    {
     "nome": "Foto antiga",
     "b": [
      [
-      "Eu sou o Dr. Roberto Arena, atendo em Porto Alegre, e queria ver uma foto sua de uns dez anos atrás.",
-      "Dr. segura um porta-retrato virado para ele.",
+      "Pegue uma foto sua de uns dez anos atrás. Eu sou o Dr. Roberto Arena, atendo em Porto Alegre, e vou dizer o que você deve comparar.",
+      "Dr. de frente para a câmera.",
       "Pegue uma foto antiga"
      ],
      [
       "Olhe embaixo dos olhos. Se hoje tem um volume ali que naquela época não tinha, e ele não some nem de manhã nem de noite, provavelmente não é só inchaço.",
       "Dr. aponta a própria pálpebra de baixo.",
-      "Tem um volume que não some?"
+      "Volume que não some"
      ],
      [
       "Pode ser a gordura que ficou aparente, porque a estrutura que segurava foi ficando frouxa.",
-      "Desenho simples do olho, com a gordura marcada.",
+      "Câmera mais perto. A equipe coloca o desenho na edição.",
       "Pode ser gordura aparente"
      ],
      [
@@ -1083,14 +1106,14 @@ const PLANO = [
      [
       "Para marcar, mande uma mensagem no WhatsApp da clínica.",
       "Olhando para a câmera.",
-      "Consulta pelo WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ],
-    "nota": "Não mostrar foto de paciente."
+    "titulo": "Compare com uma foto antiga"
    }
   ],
-  "legenda": "A bolsa embaixo dos olhos costuma ser gordura que ficou aparente com a idade. A olheira pode ser a pele mais escura, um vaso aparente ou a sombra da própria bolsa. O tratamento muda em cada caso.\n\nO Dr. Roberto Arena examina e explica qual é o seu caso. Consultas em Porto Alegre pelo WhatsApp (51) 99545-8306.",
-  "confirmar": "Dr. Roberto confere a explicação sobre gordura, inchaço e olheira.",
+  "legenda": "A bolsa embaixo dos olhos costuma ser gordura que ficou aparente com a idade. A olheira pode ser a pele mais escura, um vaso aparente ou a sombra da própria bolsa. O tratamento muda em cada caso.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "confirmar": "Dr. Roberto confere a explicação sobre gordura, inchaço e olheira. Se virar anúncio, a Hurtz faz a edição e a publicação.",
   "tags": "#bolsasnosolhos #blefaroplastiainferior #olheiras #cirurgiaplasticaportoalegre"
  },
  {
@@ -1099,7 +1122,7 @@ const PLANO = [
   "tema": "Blefaroplastia",
   "titulo": "Casos de cirurgia de pálpebra",
   "foco": "Mostrar casos da clínica dentro das regras do Conselho Federal de Medicina (CFM).",
-  "base": "O perfil ainda não tem nenhum antes e depois publicado (levantamento de 30/11/2026).",
+  "base": "Será o primeiro antes e depois do perfil, montado conforme as regras do Conselho Federal de Medicina (CFM).",
   "telas": [
    [
     "Capa",
@@ -1107,28 +1130,28 @@ const PLANO = [
    ],
    [
     "Quando consultar",
-    "Pele cobrindo a dobra, pálpebra pesada no fim do dia ou bolsa embaixo do olho."
+    "Pele cobrindo a dobra ou bolsa embaixo do olho. Quem examina, dá o diagnóstico e indica o tratamento é o médico."
    ],
    [
-    "Antes",
-    "Fotos de pelo menos 4 pacientes, de idades diferentes, só da região dos olhos."
+    "Pacientes 1 e 2",
+    "Antes e depois de cada paciente na mesma tela, só da região dos olhos, com a idade e o tempo de cirurgia."
    ],
    [
-    "Depois",
-    "Fotos dos mesmos pacientes, com o tempo de pós-operatório escrito em cada uma. Incluir um caso que precisou de retoque ou demorou mais para desinchar."
+    "Pacientes 3 e 4",
+    "Do mesmo jeito. Um dos casos deve ter evolução diferente da esperada, como inchaço mais demorado ou retoque."
    ],
    [
     "Riscos",
-    "Pode haver inchaço, roxo, olho seco, diferença entre os lados, cicatriz aparente e necessidade de retoque."
+    "Pode haver sangramento, infecção, olho seco, dificuldade para fechar o olho, pálpebra de baixo virada para fora, diferença entre os lados, cicatriz aparente e necessidade de retoque. Muito raramente, perda de visão."
    ],
    [
     "Fechamento",
-    "O resultado varia de pessoa para pessoa. Só o exame diz se a cirurgia é indicada."
+    "Idade, qualidade da pele, saúde e cuidados depois da cirurgia influenciam o resultado, que varia de pessoa para pessoa."
    ]
   ],
   "legenda": "Imagens educativas, publicadas com autorização dos pacientes. Idade, qualidade da pele, saúde e cuidados depois da cirurgia influenciam o resultado.\n\nToda cirurgia tem riscos. Converse com o médico sobre eles.",
-  "producao": "Sem 4 casos autorizados até 11/01, publicar o mesmo carrossel com desenhos no lugar das fotos e sem a frase sobre autorização na legenda. As fotos não podem ter retoque, filtro nem nada que identifique o paciente.",
-  "confirmar": "O Dr. Roberto precisa separar os casos e as autorizações por escrito até 11/01.",
+  "producao": "Carrossel de 6 telas. As fotos não podem ter retoque, filtro nem nada que identifique o paciente. Não usar este post como anúncio.\nSem 4 casos autorizados até 11/01, publicar um carrossel com desenhos: capa “Cirurgia de pálpebra: quando consultar e quais são os riscos”, uma tela explicando que na pálpebra de cima a cirurgia retira a pele que sobra e na de baixo trata a bolsa, e as telas de riscos e fechamento. Nesse caso, tirar a primeira frase da legenda.",
+  "confirmar": "O Dr. Roberto separa os casos e as autorizações por escrito até 11/01. Antes de montar a arte, confirmar o formato com a comissão de publicidade (Codame) do conselho regional.",
   "tags": "#blefaroplastia #cirurgiadepalpebra #cirurgiaplasticaportoalegre"
  },
  {
@@ -1141,22 +1164,22 @@ const PLANO = [
    [
     "Foto ou vídeo",
     "Chegando na clínica.",
-    "Mostrar a fachada na Rua Carlos Huber e escrever o horário."
+    "Mostrar a fachada na Rua Carlos Huber e escrever o horário de atendimento."
    ],
    [
     "Vídeo da Sirlei, 10 s",
     "“Oi, eu sou a Sirlei. Quando você manda mensagem no WhatsApp, sou eu que respondo.”",
-    "Gravar na recepção."
+    "Gravar no dia 04/01, na recepção."
    ],
    [
     "Vídeo do Dr., 15 s",
     "“Eu atendo aqui há 25 anos, no mesmo lugar. É nesta sala que eu recebo você para a consulta.”",
-    "Conferir se não aparece nome nem ficha de paciente."
+    "Gravar no dia 04/01. Conferir se não aparece nome nem ficha de paciente."
    ],
    [
     "Foto",
-    "Consultório arrumado para a próxima consulta.",
-    "Foto sem ninguém na sala."
+    "Você chega por aqui e fala com a Sirlei.",
+    "Foto da recepção, sem pacientes."
    ],
    [
     "Chamada",
@@ -1165,7 +1188,8 @@ const PLANO = [
    ]
   ],
   "orientacao": "Não gravar pacientes nem a sala de cirurgia durante procedimento.",
-  "msg": "Olá! Vi os stories da clínica e quero marcar uma consulta com o Dr. Roberto."
+  "msg": "Olá! Vi os stories da clínica e quero marcar uma consulta com o Dr. Roberto.",
+  "gravar": "04/01"
  },
  {
   "d": "2027-01-15",
@@ -1211,7 +1235,7 @@ const PLANO = [
     "nome": "Teste da sobrancelha",
     "b": [
      [
-      "Tem paciente que acha que é a pálpebra, e o que caiu foi a sobrancelha.",
+      "O paciente vem por causa da pálpebra, e às vezes o que caiu foi a sobrancelha.",
       "Dr. aponta a própria sobrancelha.",
       "Pálpebra ou sobrancelha?"
      ],
@@ -1221,21 +1245,23 @@ const PLANO = [
       "Levante só um pouquinho"
      ],
      [
-      "Isso muda o que a gente opera primeiro. Se eu tirar pele demais da pálpebra, uma sobrancelha que já está baixa pode descer mais ainda.",
+      "Isso muda o que a gente opera primeiro. Depois da cirurgia da pálpebra, a pessoa para de fazer força para levantar a sobrancelha, e ela pode descer mais um pouco.",
       "Dr. do peito para cima.",
       "Muda o que operar primeiro"
      ],
      [
-      "Quem confirma é o exame. Por isso que eu falo tanto em olhar, e não só em pálpebra.",
+      "Quem confirma é o exame. Por isso eu olho a sobrancelha antes de operar a pálpebra.",
       "Dr. sentado no consultório.",
-      "O exame confirma"
+      "Examinar a sobrancelha antes"
      ],
      [
-      "Se ficou na dúvida, escreva aqui que eu respondo.",
+      "Se ficou com dúvida, escreva aqui. O seu caso mesmo, a gente vê na consulta.",
       "Olhando para a câmera.",
       "Deixe a sua dúvida"
      ]
-    ]
+    ],
+    "titulo": "Pálpebra ou sobrancelha: o que caiu",
+    "legenda": "Às vezes a sobra de pele na pálpebra vem da sobrancelha que desceu. O exame mostra o que tratar primeiro.\n\nToda cirurgia tem riscos, e eles são conversados na consulta."
    },
    {
     "nome": "Lista de queixas",
@@ -1265,7 +1291,8 @@ const PLANO = [
       "Olhando para a câmera.",
       "Mande para quem quer operar"
      ]
-    ]
+    ],
+    "titulo": "Por onde começar no rosto"
    }
   ],
   "legenda": "A blefaroplastia trata a região dos olhos. O lifting trata bochecha, mandíbula e pescoço. As duas cirurgias podem ser feitas juntas em alguns casos.\n\nIsso depende do exame, da saúde e do tempo que o paciente tem para se recuperar.",
@@ -1282,11 +1309,11 @@ const PLANO = [
    [
     "Enquete",
     "O que mais preocupa você em uma cirurgia de pálpebra?",
-    "Opções: dor / roxo e inchaço / cicatriz / ficar parada."
+    "Opções: dor / roxo e inchaço / cicatriz / ficar parada. Escrever embaixo, em letra menor: “Quem responder pode receber uma mensagem da clínica.”"
    ],
    [
     "Vídeo do Dr., 15 s",
-    "“Nos primeiros dias incha e fica roxo mesmo, isso é esperado. Depois vai baixando. Tem gente que desincha mais rápido e tem gente que demora mais.”",
+    "“Nos primeiros dias incha e fica roxo mesmo, isso é esperado. Depois vai baixando. Agora, dor forte ou mudança na visão não é esperado, aí é pronto-socorro.”",
     "Gravar no dia 15/01, junto com os vídeos."
    ],
    [
@@ -1297,7 +1324,7 @@ const PLANO = [
    [
     "Pergunta da caixa",
     "Responder a uma dúvida que chegou em 21/12.",
-    "Esconder o nome de quem perguntou."
+    "Esconder o nome de quem perguntou. Se não chegou dúvida sobre recuperação, usar: “Quando tira os pontos?”"
    ],
    [
     "Chamada",
@@ -1305,8 +1332,9 @@ const PLANO = [
     "Usar o adesivo de contagem para 20/01."
    ]
   ],
-  "orientacao": "A Sirlei chama no direct quem votou e pergunta se a pessoa já consultou.",
-  "msg": "Olá! Vi os stories sobre recuperação da pálpebra e quero marcar uma consulta."
+  "orientacao": "A Sirlei chama no direct quem votou: “Oi, (nome), aqui é a Sirlei, da clínica do Dr. Roberto. Vi que você respondeu à enquete sobre a recuperação. O Dr. explica isso na consulta. Quer saber os horários?”",
+  "msg": "Olá! Vi os stories sobre recuperação da pálpebra e quero marcar uma consulta.",
+  "gravar": "15/01"
  },
  {
   "d": "2027-01-19",
@@ -1315,7 +1343,7 @@ const PLANO = [
   "tema": "Segurança",
   "gravar": "15/01",
   "titulo": "Medo de operar o rosto",
-  "foco": "Trazer para a consulta quem quer operar e adia por medo. Serve de post e de anúncio.",
+  "foco": "Trazer para a consulta quem quer operar e adia por medo ou dúvida. Serve de post e de anúncio.",
   "base": "Nenhum dos quatro anúncios no ar fala do medo de operar.",
   "opcoes": [
    {
@@ -1342,9 +1370,9 @@ const PLANO = [
       "Decida com tempo"
      ],
      [
-      "Chame a clínica no WhatsApp e marque essa conversa.",
+      "Chame a clínica no WhatsApp e marque a sua consulta.",
       "Olhando para a câmera.",
-      "Marque no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ]
    },
@@ -1362,19 +1390,19 @@ const PLANO = [
       "Anestesia, resultado ou tempo"
      ],
      [
-      "A resposta muda de uma pessoa de 45 anos, que trabalha o dia inteiro, para outra de 65 que já se aposentou.",
+      "Quem tem 45 anos e trabalha o dia inteiro se preocupa com uma coisa. Quem tem 65 e já se aposentou se preocupa com outra.",
       "Outro ângulo, meio de lado.",
-      "Aos 45 é uma, aos 65 outra"
+      "A preocupação muda com a idade"
      ],
      [
-      "Eu atendo no mesmo lugar há 25 anos. Conte o que preocupa você, e a gente vê se operar faz sentido agora.",
-      "Imagem da fachada da clínica, depois o Dr. à mesa.",
+      "Eu sou o Dr. Roberto Arena, atendo no mesmo lugar há 25 anos. Conte o que preocupa você, e a gente vê se operar faz sentido agora.",
+      "Dr. à mesa. Na edição, pode entrar uma imagem da fachada.",
       "25 anos no mesmo lugar"
      ],
      [
       "Mande uma mensagem no WhatsApp da clínica e marque um horário.",
       "Olhando para a câmera.",
-      "Marque um horário no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ]
    },
@@ -1392,26 +1420,27 @@ const PLANO = [
       "Site do CFM: busque o RQE"
      ],
      [
-      "Eu sou o Dr. Roberto Arena, o meu é 7532, em cirurgia plástica, pode conferir.",
+      "Eu sou o Dr. Roberto Arena, e o meu RQE é 7532, em cirurgia plástica. Pode conferir.",
       "Tela do celular com o registro do Dr., depois o Dr.",
       "RQE 7532, cirurgia plástica"
      ],
      [
-      "Veja também onde o médico opera e com que equipe. A maioria dos pacientes ouve mais de uma opinião. Faça isso, compare, e traga as suas dúvidas anotadas.",
+      "Pergunte também onde o médico opera e com que equipe. Se quiser ouvir mais de uma opinião, ouça, compare, e traga as suas dúvidas anotadas.",
       "Dr. sentado no consultório.",
-      "Ouça mais de uma opinião"
+      "Pergunte, compare e anote"
      ],
      [
       "Para marcar a consulta, chame a clínica no WhatsApp.",
       "Olhando para a câmera.",
-      "Consulta pelo WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ],
-    "nota": "Se gravar esta opção, trocar o título da publicação para “Como conferir o registro do médico”."
+    "titulo": "Como conferir o registro do médico",
+    "legenda": "No site do Conselho Federal de Medicina você confere o registro do médico e o RQE, que é o registro da especialidade.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    }
   ],
-  "legenda": "Antes de decidir por uma cirurgia no rosto, pergunte sobre anestesia, local, equipe, repouso e riscos.\n\nConsulta com o Dr. Roberto Arena, cirurgião plástico em Porto Alegre, pelo WhatsApp (51) 99545-8306.",
-  "confirmar": "Se for usado como anúncio, a Hurtz edita e sobe na conta.",
+  "legenda": "Antes de decidir por uma cirurgia no rosto, pergunte sobre anestesia, local, equipe, repouso e riscos.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "confirmar": "Se virar anúncio, a Hurtz faz a edição e a publicação.",
   "tags": "#cirurgiadeface #liftingfacial #cirurgiaoplasticoportoalegre #portoalegre"
  },
  {
@@ -1428,7 +1457,7 @@ const PLANO = [
    ],
    [
     "Primeiros 3 dias",
-    "É quando mais incha e fica roxo. Repouso, cabeça elevada e compressa fria, se o médico orientar."
+    "É quando mais incha e fica roxo. Repouso, cabeça elevada e compressa fria, se o médico orientar. Lente de contato, só depois da liberação do médico."
    ],
    [
     "Cerca de 7 dias",
@@ -1443,17 +1472,17 @@ const PLANO = [
     "O inchaço que restou vai sumindo e a cicatriz vai clareando. Não tomar sol na cicatriz."
    ],
    [
-    "Ligue na hora",
-    "Dor forte, sangramento, alteração na visão ou um lado que incha de repente. Se ninguém atender, vá ao pronto-socorro."
+    "Pronto-socorro na hora",
+    "Mudança na visão, olho saltado, dor forte, sangramento que não para ou um lado que incha de repente. Ligue para a clínica no caminho: (telefone de urgência). Febre, secreção ou vermelhidão que aumenta: ligue no mesmo dia."
    ],
    [
     "Fechamento",
-    "Cada pessoa se recupera em um tempo. Siga o que o seu médico orientar."
+    "Cada pessoa se recupera no seu tempo. Siga o que o seu médico orientar."
    ]
   ],
   "legenda": "Esses são os prazos mais comuns. Idade, saúde, tipo de cirurgia e cuidados em casa mudam o tempo de recuperação.\n\nSalve para consultar depois.",
   "producao": "Carrossel de 7 telas, com desenhos no lugar de fotos.",
-  "confirmar": "Dr. Roberto revisa todos os prazos e informa o telefone para urgências fora do horário.",
+  "confirmar": "Não publicar sem o telefone de urgência. Dr. Roberto revisa todos os prazos e os sinais de alerta.",
   "tags": "#blefaroplastia #posoperatorio #recuperacao #cirurgiadepalpebra"
  },
  {
@@ -1481,16 +1510,17 @@ const PLANO = [
    [
     "Caixa de perguntas",
     "Mande a sua dúvida sobre sol e cuidados com a pele.",
-    "Responder até o fim do dia."
+    "O Dr. Roberto responde as dúvidas sobre pele. A Sirlei responde as de consulta."
    ],
    [
     "Chamada",
-    "Consultas de janeiro pelo WhatsApp.",
+    "Para marcar consulta em janeiro, chame no WhatsApp.",
     "Link do WhatsApp da clínica."
    ]
   ],
   "orientacao": "Compartilhar o guia de 20/01 logo depois desta sequência.",
-  "msg": "Olá! Vi os stories sobre cuidados com o sol e quero marcar uma consulta com o Dr. Roberto."
+  "msg": "Olá! Vi os stories sobre cuidados com o sol e quero marcar uma consulta com o Dr. Roberto.",
+  "gravar": "15/01"
  },
  {
   "d": "2027-01-22",
@@ -1517,7 +1547,7 @@ const PLANO = [
      ],
      [
       "A gente pede repouso, cabeça mais alta na hora de dormir e alguém em casa para ajudar. A face costuma demorar mais que a pálpebra, e o inchaço vai baixando aos poucos, ao longo de semanas.",
-      "Imagem de dois travesseiros empilhados, depois o Dr.",
+      "Outro ângulo, meio de lado.",
       "Repouso, cabeça alta e ajuda"
      ],
      [
@@ -1537,7 +1567,7 @@ const PLANO = [
     "b": [
      [
       "Quem operou o rosto precisa esperar para voltar para a academia, mesmo sem dor.",
-      "Dr. segura um halter leve e larga na mesa.",
+      "Dr. do peito para cima, no consultório.",
       "Academia depois da cirurgia"
      ],
      [
@@ -1551,16 +1581,17 @@ const PLANO = [
       "Diferença pequena é comum"
      ],
      [
-      "Agora, se um lado inchar de repente, se tiver dor forte, sangramento ou alteração na visão, ligue para a clínica na hora. Se ninguém atender, vá direto para o pronto-socorro.",
+      "Agora, se um lado inchar de repente, se tiver dor forte, sangramento que não para, falta de ar ou mudança na visão, vá direto para o pronto-socorro e ligue para a clínica no caminho.",
       "Dr. sério. Os sinais ficam escritos até o fim da fala.",
-      "Ligue na hora: inchaço de um lado, dor forte, sangramento, alteração na visão"
+      "Pronto-socorro: inchaço de um lado, dor forte, sangramento, falta de ar, mudança na visão"
      ],
      [
       "Mande para alguém que vai operar.",
       "Olhando para a câmera.",
       "Mande para quem vai operar"
      ]
-    ]
+    ],
+    "titulo": "O que atrapalha a recuperação"
    },
    {
     "nome": "Trabalho",
@@ -1572,12 +1603,12 @@ const PLANO = [
      ],
      [
       "Se você trabalha no computador, em casa, costuma voltar antes. Se atende público, talvez prefira esperar o roxo sumir.",
-      "Imagem de um computador na mesa, depois o Dr.",
-      "Computador volta antes"
+      "Câmera mais perto.",
+      "Trabalho no computador: volta antes"
      ],
      [
       "E se carrega peso, aí precisa de mais tempo, porque esforço logo depois da cirurgia não é bom.",
-      "Câmera mais perto.",
+      "Outro ângulo, meio de lado.",
       "Trabalho pesado demora mais"
      ],
      [
@@ -1590,10 +1621,11 @@ const PLANO = [
       "Olhando para a câmera.",
       "Salve este vídeo"
      ]
-    ]
+    ],
+    "titulo": "Quantos dias sem trabalhar"
    }
   ],
-  "legenda": "A recuperação depende da saúde, do tipo de cirurgia e da rotina de cada paciente.\n\nSe tiver dor forte, sangramento, alteração na visão ou um lado que incha de repente, ligue para a clínica na hora. Se ninguém atender, vá ao pronto-socorro.",
+  "legenda": "A recuperação depende da saúde, do tipo de cirurgia e da rotina de cada paciente.\n\nSe um lado inchar de repente, se tiver dor forte, sangramento que não para, falta de ar, dor no peito ou mudança na visão, vá direto ao pronto-socorro e ligue para a clínica no caminho.",
   "confirmar": "Dr. Roberto revisa prazos e orientações antes de gravar.",
   "tags": "#posoperatorio #liftingfacial #blefaroplastia #cirurgiaplastica"
  },
@@ -1612,7 +1644,7 @@ const PLANO = [
    [
     "Vídeo da Sirlei, 15 s",
     "“Muita gente me pergunta o valor da cirurgia. Eu não consigo passar por mensagem, porque o Dr. Roberto precisa examinar primeiro. Na consulta você fica sabendo.”",
-    "Gravar na recepção."
+    "Gravar no dia 15/01, na recepção."
    ],
    [
     "Texto",
@@ -1621,8 +1653,8 @@ const PLANO = [
    ],
    [
     "Enquete",
-    "Você já deixou de consultar por não saber o valor da cirurgia?",
-    "Opções: sim / não."
+    "O que você quer saber antes de marcar a consulta?",
+    "Opções: valor / riscos / recuperação / anestesia. Escrever embaixo, em letra menor: “Quem responder pode receber uma mensagem da clínica.”"
    ],
    [
     "Chamada",
@@ -1630,8 +1662,9 @@ const PLANO = [
     "Link do WhatsApp da clínica."
    ]
   ],
-  "orientacao": "Chamar no direct quem respondeu “sim” e oferecer um horário de consulta.",
-  "msg": "Olá! Vi os stories sobre o valor da cirurgia e quero saber como funciona a consulta."
+  "orientacao": "A Sirlei responde no direct quem votou, começando pela dúvida que a pessoa marcou.",
+  "msg": "Olá! Vi os stories sobre o valor da cirurgia e quero saber como funciona a consulta.",
+  "gravar": "15/01"
  },
  {
   "d": "2027-01-26",
@@ -1647,14 +1680,14 @@ const PLANO = [
     "nome": "O que muda o valor",
     "b": [
      [
-      "A pergunta que mais chega no nosso WhatsApp, aqui em Porto Alegre, é quanto custa uma cirurgia no rosto.",
-      "Dr. segura o celular e olha para a câmera.",
+      "Eu sou o Dr. Roberto Arena, atendo em Porto Alegre, e o que mais perguntam no WhatsApp da clínica é quanto custa uma cirurgia no rosto.",
+      "Dr. de frente para a câmera, do peito para cima.",
       "Quanto custa operar o rosto?"
      ],
      [
       "Eu não tenho como dar um valor sem examinar. Depende se é pálpebra ou face, da anestesia e do que mais a gente vai fazer junto.",
       "Dr. aponta a pálpebra e a mandíbula.",
-      "Região, anestesia e o que junta"
+      "Região, anestesia e cirurgias juntas"
      ],
      [
       "Pode ser até que você nem precise operar, e isso eu também digo.",
@@ -1662,14 +1695,14 @@ const PLANO = [
       "Pode nem precisar operar"
      ],
      [
-      "Eu sou o Dr. Roberto Arena. Você vem, eu examino, explico o que dá para fazer, e você sai da consulta sabendo o valor.",
-      "Dr. no consultório, plano mais aberto.",
+      "Você vem, eu examino, explico o que dá para fazer, e você sai da consulta sabendo o valor.",
+      "Dr. sentado no consultório.",
       "O valor sai na consulta"
      ],
      [
-      "Mande uma mensagem no WhatsApp que a Sirlei marca para você.",
+      "Mande uma mensagem no WhatsApp que a Sirlei, minha secretária, marca para você.",
       "Olhando para a câmera.",
-      "Marque a consulta no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ],
     "nota": "Não mostrar nenhum valor na tela nem conversa de paciente."
@@ -1678,19 +1711,19 @@ const PLANO = [
     "nome": "Por que não por mensagem",
     "b": [
      [
-      "A minha clínica em Porto Alegre não passa valor de cirurgia por mensagem, porque o valor depende do exame.",
+      "Muita gente pergunta o valor da cirurgia no WhatsApp da minha clínica, aqui em Porto Alegre. Só que o valor depende do exame.",
       "Dr. de frente para a câmera.",
-      "Valor de cirurgia por mensagem"
+      "Por que não passo por mensagem"
      ],
      [
-      "Você pode achar que é a pálpebra, e o que caiu foi a sobrancelha. Pode querer uma cirurgia de face, e eu achar que um peeling já ajuda.",
-      "Dr. aponta a pálpebra, a sobrancelha e a mandíbula.",
+      "Você pode querer operar a pálpebra de cima, e eu ver que a de baixo também incomoda. Pode querer uma cirurgia de face, e eu achar que um peeling já ajuda.",
+      "Dr. aponta cada região no próprio rosto.",
       "O exame pode mudar o tratamento"
      ],
      [
-      "Se a Sirlei passar um número antes disso, vai ser um número errado.",
+      "Se a gente passa um número antes disso, ele pode estar errado.",
       "Câmera mais perto.",
-      "Antes do exame, número errado"
+      "Sem exame, o valor pode mudar"
      ],
      [
       "Depois do exame eu digo o que eu faria no seu caso, os riscos, a recuperação e quanto custa.",
@@ -1700,7 +1733,7 @@ const PLANO = [
      [
       "Para marcar a consulta, chame a clínica no WhatsApp.",
       "Olhando para a câmera.",
-      "Chame no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ],
     "nota": "Não mostrar nenhum valor na tela."
@@ -1710,35 +1743,36 @@ const PLANO = [
     "b": [
      [
       "Eu sou o Dr. Roberto Arena, atendo em Porto Alegre, e a minha consulta começa com você contando o que incomoda.",
-      "Dr. abre a porta do consultório e senta à mesa.",
+      "Dr. sentado à mesa de atendimento.",
       "Como é a minha consulta"
      ],
      [
-      "Depois eu vejo a sua saúde, os remédios que toma, as cirurgias que já fez.",
-      "Close na ficha em branco e na caneta.",
+      "Depois eu pergunto da sua saúde, dos remédios que você toma e das cirurgias que já fez.",
+      "Câmera mais perto.",
       "Saúde, remédios e cirurgias"
      ],
      [
-      "Aí eu examino o rosto todo, mesmo que a queixa seja só na pálpebra, porque o que caiu pode ter sido a sobrancelha.",
+      "Aí eu examino o rosto todo, mesmo que a queixa seja só na pálpebra, porque uma coisa pode interferir na outra.",
       "Dr. aponta as regiões no próprio rosto.",
       "Exame do rosto todo"
      ],
      [
       "E explico o que dá para fazer, os riscos, a recuperação e o valor. Você pode ir para casa pensar.",
-      "Dr. sentado à mesa de atendimento.",
+      "Outro ângulo, meio de lado.",
       "Você pode pensar em casa"
      ],
      [
       "Mande uma mensagem no WhatsApp da clínica e marque a sua.",
       "Olhando para a câmera.",
-      "Marque a sua no WhatsApp"
+      "Marque pelo WhatsApp"
      ]
     ],
-    "nota": "Gravar o consultório sem paciente e sem ficha preenchida."
+    "titulo": "Como é a consulta com o Dr. Roberto",
+    "legenda": "Na consulta, o Dr. Roberto ouve a queixa, pergunta da saúde, examina o rosto e explica riscos, recuperação e valor. A decisão pode ficar para depois.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306."
    }
   ],
-  "legenda": "O valor da cirurgia depende da região operada, da anestesia e do que for feito junto. Por isso ele é informado depois do exame.\n\nConsultas com o Dr. Roberto Arena, em Porto Alegre, pelo WhatsApp (51) 99545-8306.",
-  "confirmar": "Não dizer o valor da consulta nem da cirurgia no vídeo.",
+  "legenda": "O valor da cirurgia depende da região operada, da anestesia e do que for feito junto. Por isso ele é informado depois do exame.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "confirmar": "Não dizer o valor da consulta nem da cirurgia no vídeo. Dr. Roberto confirma se o valor completo, com hospital e anestesia, é informado na própria consulta. Se virar anúncio, a Hurtz faz a edição e a publicação.",
   "tags": "#cirurgiaplasticaportoalegre #liftingfacial #blefaroplastia #consultamedica"
  },
  {
@@ -1763,11 +1797,11 @@ const PLANO = [
    ],
    [
     "3. Manutenção",
-    "De 4 a 6 meses de retornos. Quando há indicação, entram peeling, fio, preenchimento ou radiofrequência."
+    "De 4 a 6 meses de retornos. Quando há indicação, entram peeling, fio de sustentação, preenchimento ou radiofrequência."
    ],
    [
-    "Só a cirurgia",
-    "Alguns pacientes fazem só a fase 2."
+    "Sem a manutenção",
+    "Alguns pacientes fazem a consulta, os exames e a cirurgia, e não fazem a manutenção."
    ],
    [
     "Fechamento",
@@ -1783,18 +1817,18 @@ const PLANO = [
   "d": "2027-01-28",
   "tipo": "Stories",
   "tema": "Dr. Roberto",
-  "titulo": "Depoimento de paciente",
-  "foco": "Mostrar como é o atendimento, contado por um paciente.",
+  "titulo": "Relato de paciente sobre o atendimento",
+  "foco": "Mostrar como é o atendimento, com as palavras de um paciente.",
   "itens": [
    [
     "Texto",
-    "Um paciente conta como foi o atendimento com o Dr. Roberto.",
+    "O que um paciente contou sobre o atendimento do Dr. Roberto.",
     "Letra grande, sem foto."
    ],
    [
-    "Depoimento, até 30 s",
-    "O paciente conta como foi a consulta, o atendimento da equipe e os retornos.",
-    "Só com autorização por escrito, sem elogio do tipo “o melhor” e sem falar do resultado."
+    "Relato, em texto",
+    "Trecho curto com as palavras do paciente sobre a consulta, a equipe e os retornos.",
+    "Só com autorização por escrito. Sem nome, foto, rosto ou voz, sem elogio do tipo “o melhor” e sem falar do resultado."
    ],
    [
     "Vídeo do Dr., 15 s",
@@ -1812,8 +1846,9 @@ const PLANO = [
     "Link do WhatsApp da clínica."
    ]
   ],
-  "orientacao": "O CFM orienta repostar elogio de paciente no máximo duas vezes por semestre. Sem depoimento autorizado, usar o vídeo da Sirlei gravado para 14/01.",
-  "msg": "Olá! Vi o depoimento nos stories e quero marcar uma consulta com o Dr. Roberto."
+  "orientacao": "Usar o texto do paciente sem mudar as palavras. Sem relato autorizado até 22/01, publicar só o vídeo do Dr. sobre os retornos, o texto e a chamada, e trocar a mensagem do link por: “Olá! Vi os stories do Dr. Roberto e quero marcar uma consulta.”",
+  "msg": "Olá! Vi o relato de um paciente nos stories e quero marcar uma consulta com o Dr. Roberto.",
+  "gravar": "15/01"
  },
  {
   "d": "2027-01-29",
@@ -1822,7 +1857,7 @@ const PLANO = [
   "tema": "Pele e peeling",
   "gravar": "15/01",
   "titulo": "Diferença entre peeling e cirurgia de face",
-  "foco": "Explicar o que o peeling trata e o que só a cirurgia trata.",
+  "foco": "Explicar o que o peeling trata, o que só a cirurgia trata e os cuidados no verão.",
   "base": "O vídeo do Dr. Roberto sobre peeling, de 25/07, foi o segundo mais visto do perfil, com 908 visualizações (Instagram, 30/11/2026).",
   "opcoes": [
    {
@@ -1834,19 +1869,19 @@ const PLANO = [
       "O que o peeling trata"
      ],
      [
-      "Quem fabrica o colágeno é uma célula chamada fibroblasto. Com a idade essa célula também envelhece, produz menos colágeno e de pior qualidade.",
-      "Desenho simples da pele, com a célula marcada.",
+      "O que segura a pele é o colágeno, e quem fabrica é uma célula chamada fibroblasto. Com a idade essa célula também envelhece, produz menos e de pior qualidade.",
+      "Câmera mais perto. A equipe coloca o desenho na edição.",
       "A pele produz menos colágeno"
      ],
      [
-      "O peeling estimula isso de novo, e trata mancha, textura, ruga fina. Tem peeling para quem não pode parar a atividade diária e tem para quem pode parar um pouquinho.",
+      "Dependendo da profundidade, o peeling faz a pele produzir colágeno de novo, e trata mancha, textura, ruga fina. Tem peeling para quem não pode parar e tem para quem pode parar um pouquinho.",
       "Dr. do peito para cima.",
       "Mancha, textura e ruga fina"
      ],
      [
       "Agora, o que já caiu ele não levanta. Para isso a gente tem a cirurgia de face.",
       "Dr. passa o dedo na linha da própria mandíbula.",
-      "Ele não levanta o que caiu"
+      "Peeling não levanta o que caiu"
      ],
      [
       "Se tem dúvida sobre peeling, escreva aqui que eu respondo.",
@@ -1856,75 +1891,77 @@ const PLANO = [
     ]
    },
    {
-    "nome": "Plano de tratamento",
+    "nome": "O que incomoda você",
     "b": [
      [
-      "Hoje eu trabalho com um plano de tratamento, e a cirurgia é uma parte dele.",
-      "Dr. à mesa, com papel e caneta.",
-      "As três fases do tratamento"
+      "Se o que incomoda é mancha e ruga fina, a gente começa a conversa pelo peeling.",
+      "Dr. sentado no consultório.",
+      "Mancha e ruga fina: peeling"
      ],
      [
-      "Antes tem o preparo, que é cuidar da pele, fazer os exames, parar de fumar se for o caso. Depois vem a cirurgia propriamente dita.",
-      "Dr. escreve 1 e 2 no papel.",
-      "1. Preparo  2. Cirurgia"
+      "O peeling trata a pele. Tem peeling para quem não pode parar a atividade diária e tem para quem pode parar um pouquinho.",
+      "Câmera mais perto.",
+      "O peeling trata a pele"
      ],
      [
-      "E aí são de quatro a seis meses de manutenção, em que eu posso fazer um peeling, um fio, um preenchimento, conforme o que o paciente precisa.",
-      "Dr. escreve 3 no papel.",
-      "3. Manutenção: 4 a 6 meses"
+      "Agora, se o que incomoda é a bochecha que desceu, a papada, a pele sobrando no pescoço, aí o peeling não resolve, e a gente conversa sobre a cirurgia.",
+      "Dr. passa o dedo na linha da própria mandíbula.",
+      "O que desceu: cirurgia"
      ],
      [
-      "Tem gente que prefere fazer só a cirurgia. Na consulta eu explico as duas possibilidades.",
-      "Dr. olha para a câmera.",
-      "Também dá para só operar"
+      "E tem paciente com as duas coisas. Aí eu examino, a gente monta um planejamento e define o que vem primeiro.",
+      "Outro ângulo, meio de lado.",
+      "Tem quem precise dos dois"
      ],
      [
-      "Se quiser saber mais sobre alguma dessas fases, me pergunte aqui.",
+      "Se ficou na dúvida, escreva aqui. O seu caso mesmo, a gente vê na consulta.",
       "Olhando para a câmera.",
-      "Pergunte nos comentários"
+      "Deixe a sua dúvida"
      ]
     ]
    },
    {
-    "nome": "Cuidado com o sol",
+    "nome": "No verão",
     "b": [
      [
-      "Se você pensa em fazer peeling depois do verão, comece a cuidar da pele agora.",
-      "Dr. ao ar livre, na sombra.",
-      "Peeling depois do verão"
+      "No verão o peeling pede mais cuidado, por causa do sol.",
+      "Dr. do peito para cima, no consultório.",
+      "Peeling no verão"
      ],
      [
-      "Pele bronzeada tem mais risco de manchar. Então é protetor todo dia, passar de novo na praia, usar chapéu, e não usar ácido por conta própria.",
-      "Close no protetor e no chapéu.",
-      "Protetor, chapéu e nada de ácido"
+      "Pele bronzeada tem mais risco de manchar. Então é protetor todo dia, chapéu na praia, e não usar ácido por conta própria.",
+      "Câmera mais perto.",
+      "Ácido, só com orientação médica"
      ],
      [
-      "E se você fuma e está pensando em operar, já converse com o seu médico sobre parar, porque o cigarro atrapalha a cicatrização.",
-      "Dr. do peito para cima.",
-      "Cigarro atrapalha a cicatrização"
-     ],
-     [
-      "São coisas que você já pode ir fazendo, e quando chegar a hora a pele está mais preparada.",
+      "Com a cirurgia de face é parecido, porque cicatriz recente também não pode pegar sol.",
       "Outro ângulo, meio de lado.",
-      "Comece agora"
+      "Cicatriz nova não pega sol"
      ],
      [
-      "Salve e mande para quem vai para a praia.",
+      "Então dá para aproveitar esses meses para consultar, cuidar da pele e fazer os exames. Depois do verão a gente faz o peeling, a cirurgia ou os dois, conforme o que o exame mostrar.",
+      "Dr. à mesa, com um calendário.",
+      "Consulte agora, trate depois"
+     ],
+     [
+      "Mande para quem está pensando em tratar o rosto este ano.",
       "Olhando para a câmera.",
-      "Mande para quem vai à praia"
+      "Mande para quem está pensando"
      ]
-    ]
+    ],
+    "titulo": "Peeling e cirurgia: cuidados no verão",
+    "legenda": "Pele bronzeada tem mais risco de manchar com o peeling, e cicatriz recente não pode pegar sol. Use protetor todos os dias e não use ácido sem orientação médica.\n\nPeeling também tem riscos, como mancha, infecção e cicatriz, explicados na consulta."
    }
   ],
-  "legenda": "O peeling trata mancha, textura e ruga fina. A flacidez maior é tratada com cirurgia. Alguns pacientes fazem os dois, em momentos diferentes.\n\nNo verão, converse com o médico antes de fazer peeling, por causa do sol.",
-  "confirmar": "Dr. Roberto confere a explicação sobre colágeno, o que entra no preparo e o uso de peeling no verão.",
+  "legenda": "O peeling trata mancha, textura e ruga fina. A flacidez maior é tratada com cirurgia. Alguns pacientes fazem os dois, em momentos diferentes.\n\nNo verão, converse com o médico antes de fazer peeling, por causa do sol.\n\nPeeling também tem riscos, como mancha, infecção e cicatriz, explicados na consulta.",
+  "confirmar": "Dr. Roberto confere a explicação sobre colágeno, o uso de peeling no verão e qual tipo de peeling ele usa.",
   "tags": "#peelingfacial #colageno #cirurgiadeface #portoalegre"
  }
 ];
 
 const $=s=>document.querySelector(s);
-const REG='Identificação obrigatória: Dr. Roberto Arena, MÉDICO, CRM-RS (número), RQE 7532.';
-const ASS='Dr. Roberto Arena, MÉDICO, cirurgião plástico\nCRM-RS (confirmar número) | RQE 7532';
+const REG='Identificação obrigatória, legível e com letras do mesmo tamanho: Roberto Arena, MÉDICO: CRM-RS (número). Cirurgião plástico: RQE 7532.';
+const ASS='Dr. Roberto Arena\nMÉDICO: CRM-RS (confirmar número)\nCirurgião plástico: RQE 7532';
 const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const FOLGA=['2026-12-24','2026-12-25','2026-12-31','2027-01-01'];
 const MESES=['2026-12','2027-01'];
@@ -1961,23 +1998,23 @@ function detalhe(){
  const v=PLANO[sel],o=v.opcoes?.[op];let corpo,lat,meta=[['Formato',rotulo(v)]],cop={};
  if(v.tipo==='Vídeo'){
   meta.push(['Duração',`cerca de ${dur(o)} segundos`],['Gravar até',v.gravar],['Grava','Dr. Roberto'],['Publica','equipe da clínica']);
-  const tp=seg(o);cop.r=o.b.map(x=>x[0]).join('\n\n');cop.l=v.legenda+'\n\n'+ASS+'\n\n'+v.tags;
+  const tp=seg(o);cop.r=o.b.map(x=>x[0]).join('\n\n');cop.l=(o.legenda||v.legenda)+'\n\n'+ASS+'\n\n'+v.tags;
   corpo=`<div class="filters" role="group" aria-label="Opções de roteiro">${v.opcoes.map((x,i)=>`<button class="chip" data-o="${i}" aria-pressed="${i===op}">Opção ${i+1}: ${esc(x.nome)}</button>`).join('')}</div>`
    +sec('1. Roteiro','',{copia:'r',html:`<ol class="cenas">${o.b.map(([f,c,t],i)=>`<li><time>${tp[i][0]} a ${tp[i][1]} s</time><p class="fala">${esc(f)}</p><dl><dt>Texto na tela</dt><dd>${esc(t)}</dd><dt>Cena</dt><dd>${esc(c)}</dd></dl></li>`).join('')}</ol>`})
-   +sec('2. Na tela durante o vídeo',REG+(o.nota?'\n'+o.nota:''))+sec('3. Legenda',cop.l,{copia:'l'});
+   +sec('2. Capa e identificação',`Capa do vídeo: “${o.titulo||v.titulo}”.\n`+REG+' Fica na tela do começo ao fim do vídeo.'+(o.nota?'\n'+o.nota:''))+sec('3. Legenda',cop.l,{copia:'l'});
   lat=[['Por que este assunto',v.base],['Antes de publicar',v.confirmar]];
  }else if(v.tipo==='Post'){
   meta.push(['Tamanho',`carrossel de ${v.telas.length} telas`],['Monta a arte e publica','equipe da clínica']);cop.l=v.legenda+'\n\n'+ASS+'\n\n'+v.tags;
   corpo=sec('1. Texto de cada tela','',{html:`<ol class="lista">${v.telas.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`})+sec('2. Como produzir',v.producao+'\n'+REG)+sec('3. Legenda',cop.l,{copia:'l'});
   lat=[['Por que este assunto',v.base],['Antes de publicar',v.confirmar]];
  }else{
-  meta.push(['Tamanho',`${v.itens.length} stories`],['Grava e publica','Dr. Roberto e equipe da clínica']);
+  meta.push(['Tamanho',`${v.itens.length} stories`],['Gravar até',v.gravar],['Grava e publica','Dr. Roberto e equipe da clínica']);
   corpo=sec('Sequência','',{html:`<ol class="lista">${v.itens.map(([a,b,c],i)=>`<li><b>${i+1}. ${esc(a)}</b><span>${esc(b)}</span><small>${esc(c)}</small></li>`).join('')}</ol>`})
    +sec('Link para o último story',v.msg,{copia:'z',html:`<p>A pessoa abre o WhatsApp com esta mensagem pronta: “${esc(v.msg)}” Assim a Sirlei sabe de onde ela veio.</p>`});cop.z=ZAP(v.msg);
   lat=[['Orientação para a equipe',v.orientacao]];
  }
  const a=PLANO[sel-1],p=PLANO[sel+1];
- $('#detalhe').innerHTML=`<div class="kick">${br(v.d)} · ${SEM[dt(v.d).getDay()]} · ${esc(v.tema)}</div><h2>${esc(v.titulo)}</h2><p class="intro">Objetivo: ${esc(v.foco[0].toLowerCase()+v.foco.slice(1))}</p><div class="meta">${meta.map(([k,x])=>`<span>${k}:<b>${esc(x)}</b></span>`).join('')}</div><div class="cols"><div>${corpo}</div>${lado(lat)}</div><nav class="passo" aria-label="Conteúdo anterior e próximo">${a?`<button data-p="${sel-1}">‹ ${br(a.d)}: ${esc(a.titulo)}</button>`:''}${p?`<button data-p="${sel+1}">${br(p.d)}: ${esc(p.titulo)} ›</button>`:''}</nav>`;
+ $('#detalhe').innerHTML=`<div class="kick">${br(v.d)} · ${SEM[dt(v.d).getDay()]} · ${esc(v.tema)}</div><h2>${esc(o?.titulo||v.titulo)}</h2><p class="intro">Objetivo: ${esc(v.foco[0].toLowerCase()+v.foco.slice(1))}</p><div class="meta">${meta.map(([k,x])=>`<span>${k}:<b>${esc(x)}</b></span>`).join('')}</div><div class="cols"><div>${corpo}</div>${lado(lat)}</div><nav class="passo" aria-label="Conteúdo anterior e próximo">${a?`<button data-p="${sel-1}">‹ ${br(a.d)}: ${esc(a.titulo)}</button>`:''}${p?`<button data-p="${sel+1}">${br(p.d)}: ${esc(p.titulo)} ›</button>`:''}</nav>`;
  $('#detalhe').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{op=+b.dataset.o;detalhe()});
  $('#detalhe').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>abrir(+b.dataset.p));
  $('#detalhe').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copiar(cop[b.dataset.c],b));
@@ -1989,7 +2026,7 @@ function lista(){
  $('#lista').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>abrir(+b.dataset.i));
 }
 function gravacoes(){const g={};PLANO.filter(v=>v.gravar).forEach(v=>(g[v.gravar]??=[]).push(v));
- $('#grav').innerHTML=Object.entries(g).map(([d,l])=>`<li><b>Até ${d}: ${l.length} ${l.length===1?'vídeo':'vídeos'}.</b> ${l.map(v=>`${esc(v.titulo)} (${br(v.d)})`).join('; ')}.</li>`).join('')}
+ $('#grav').innerHTML=Object.entries(g).map(([d,l])=>`<li><b>Até ${d}.</b> ${[['Vídeo','Vídeos'],['Stories','Falas para os stories']].map(([k,n])=>{const x=l.filter(v=>v.tipo===k);return x.length?`${n}: ${x.map(v=>`${esc(v.titulo)} (${br(v.d)})`).join('; ')}.`:''}).join(' ')}</li>`).join('')}
 function abrir(i){sel=i;op=0;mes=PLANO[i].d.slice(0,7);if(!passa(PLANO[i])){fTipo='Todos';fTema='Todos'}history.replaceState(null,'','#'+PLANO[i].d);tudo();$('#detalhe').scrollIntoView()}
 function tudo(){filtros();calendario();detalhe();lista()}
 $('#ant').onclick=()=>{mes=MESES[0];calendario()};$('#prox').onclick=()=>{mes=MESES[1];calendario()};
