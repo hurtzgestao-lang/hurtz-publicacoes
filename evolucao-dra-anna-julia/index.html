@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Dra. Anna Júlia | Resultado dos anúncios, 10/10 a 16/12/2026</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="prefetch" href="evolucao/"><link rel="prefetch" href="dezembro/">
-<script type="speculationrules">{"prerender":[{"source":"list","urls":["evolucao/","dezembro/"],"eagerness":"immediate"}]}</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--carvao:#181614;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;--brasa:#C06018;--brasa-clara:#E2A87A}
@@ -43,7 +42,7 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .saindo .ui{opacity:0;transition:opacity .5s}
 @media (max-width:900px){.top{position:absolute}html{overflow:auto;height:auto}body{overflow:visible;height:auto;min-height:100%}.ui{position:relative;min-height:100%;justify-content:flex-start;padding:84px 18px 30px}.top{padding:18px 18px}#alvo{height:150px;margin:8px 0}.lead{font-size:15px}.picks{grid-template-columns:1fr;gap:12px;margin-top:22px;width:100%}.pick{padding:18px 18px 16px}.pick b{font-size:24px}.pick .d{min-height:0}canvas{position:fixed}}
 @media (prefers-reduced-motion:reduce){.fade{transition:none}}
-.ui{padding-top:64px;padding-bottom:24px}#alvo{height:min(24vh,220px)}.picks{grid-template-columns:repeat(3,minmax(0,300px));gap:14px;margin-top:24px}.pick{padding:18px 20px 16px;border-radius:20px}.pick b{font-size:25px}.pick .d{min-height:0}.pick .n{margin-top:auto;color:var(--areia)}.pick .k{color:var(--areia);letter-spacing:.08em}.pick.larga{grid-column:1/-1}@media (max-width:900px){.pick:last-child{grid-column:1/-1}.picks{grid-template-columns:1fr 1fr;gap:10px}.pick{padding:14px}.pick b{font-size:19px}.pick .n{font-size:12px}.pick .seta{top:12px;right:12px}#alvo{height:130px}}</style>
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.75s;animation-timing-function:ease-in-out}.amostra{position:fixed;left:0;top:0;border:0;visibility:hidden;pointer-events:none;z-index:-1}.ui{padding-top:64px;padding-bottom:24px}#alvo{height:min(24vh,220px)}.picks{grid-template-columns:repeat(3,minmax(0,300px));gap:14px;margin-top:24px}.pick{padding:18px 20px 16px;border-radius:20px}.pick b{font-size:25px}.pick .d{min-height:0}.pick .n{margin-top:auto;color:var(--areia)}.pick .k{color:var(--areia);letter-spacing:.08em}.pick.larga{grid-column:1/-1}@media (max-width:900px){.pick:last-child{grid-column:1/-1}.picks{grid-template-columns:1fr 1fr;gap:10px}.pick{padding:14px}.pick b{font-size:19px}.pick .n{font-size:12px}.pick .seta{top:12px;right:12px}#alvo{height:130px}}</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -56,118 +55,93 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   <nav class="picks"><a class="pick ia larga fade p1" href="evolucao/"><span class="seta">→</span><span class="k">10/10 a 16/12</span><b>Evolução</b><span class="d">Os 3 meses lado a lado.</span><span class="n"><em>367</em> conversas · <em>44</em> avaliações marcadas</span></a><a class="pick fade p1" href="outubro/"><span class="seta">→</span><span class="k">10 a 31/10</span><b>Outubro</b><span class="n"><em>104</em> conversas · <em>R$ 6,39</em> cada</span></a><a class="pick fade p1" href="novembro/"><span class="seta">→</span><span class="k">01 a 30/11</span><b>Novembro</b><span class="n"><em>136</em> conversas · <em>R$ 6,10</em> cada</span></a><a class="pick fade p1" href="dezembro/"><span class="seta">→</span><span class="k">01 a 16/12</span><b>Dezembro</b><span class="n"><em>127</em> conversas · <em>R$ 5,34</em> cada</span></a></nav>
   
 </div>
-<script>
-(() => {
-  const cv = document.getElementById('c'), ctx = cv.getContext('2d'), alvo = document.getElementById('alvo');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const OFF = [245, 242, 236], BR = [192, 96, 24], BRC = [226, 168, 122];
-  let GAP = 4, W, H, dpr, P = [], S = [], B = [], t0 = performance.now(), formado = false, saindo = null, mouse = { x: -9e3, y: -9e3 };
+<script>(() => {
+  // A página só mede e responde ao clique. O enxame roda no worker e não para quando a página está ocupada.
+  const MOTOR = "// Motor do enxame. Roda num worker (OffscreenCanvas) e desenha em WebGL; sem suporte, roda na página em canvas 2D.\r\n// A física anda em passos fixos de 1/60 s com interpolação: a velocidade não depende da tela nem de quadro perdido.\r\nfunction motorEnxame(cv, avisa) {\r\n  const OFF = [.961, .949, .925], BR = [.753, .376, .094], BRC = [.886, .659, .478], PASSO = 1 / 60, FL = 8;\r\n  let W = 1, H = 1, dpr = 1, sy = 0, CY = 0, t = 0, acc = 0, ult = 0, P = [], S = [], B = [], formado = false, parado = false;\r\n  let modo = 'titulo', ts = 0, alvos = null, conv = -1, feito = false, ALVO = 0, buf = new Float32Array(FL * 16000), n = 0;\r\n  const mouse = { x: -9e3, y: -9e3 }, rnd = Math.random;\r\n  let gl = null, c2 = null, uni;\r\n  try { gl = cv.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance' }); } catch (_) {}\r\n  if (gl && !prepararGL()) gl = null;\r\n  if (!gl) c2 = cv.getContext('2d');\r\n  function prepararGL() {\r\n    const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };\r\n    const pr = gl.createProgram();\r\n    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec4 a;attribute vec4 c;uniform vec3 r;varying vec4 k;varying vec3 m;void main(){vec2 p=a.xy*r.z;float s=a.z*r.z;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);gl_PointSize=ceil(s)+2.;k=c;m=vec3(p.x,r.y-p.y,s*.5);}'));\r\n    // borda suave: cobertura de cada pixel pelo quadrado, para o ponto andar sem tremer\r\n    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float;varying vec4 k;varying vec3 m;void main(){vec2 d=clamp(min(gl_FragCoord.xy+.5,m.xy+m.z)-max(gl_FragCoord.xy-.5,m.xy-m.z),0.,1.);float v=k.a*d.x*d.y;gl_FragColor=vec4(k.rgb*v,v);}'));\r\n    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;\r\n    gl.useProgram(pr); uni = gl.getUniformLocation(pr, 'r'); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);\r\n    const a = gl.getAttribLocation(pr, 'a'), c = gl.getAttribLocation(pr, 'c');\r\n    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, FL * 4, 0); gl.enableVertexAttribArray(c); gl.vertexAttribPointer(c, 4, gl.FLOAT, false, FL * 4, 16);\r\n    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0); return true;\r\n  }\r\n  const ponto = (x, y, s, c, al) => { if (n >= 15990) return; const k = n++ * FL; buf[k] = x; buf[k + 1] = y; buf[k + 2] = s; buf[k + 4] = c[0]; buf[k + 5] = c[1]; buf[k + 6] = c[2]; buf[k + 7] = al; };\r\n  function pintar() {\r\n    if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(uni, cv.width, cv.height, dpr); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * FL)); gl.drawArrays(gl.POINTS, 0, n); return; }\r\n    c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, W, H); let ant = '';\r\n    for (let i = 0; i \u003c n; i++) { const k = i * FL, s = buf[k + 2], cor = 'rgba(' + (buf[k + 4] * 15 | 0) * 17 + ',' + (buf[k + 5] * 15 | 0) * 17 + ',' + (buf[k + 6] * 15 | 0) * 17 + ',' + (Math.round(buf[k + 7] * 6) / 6).toFixed(2) + ')'; if (cor !== ant) c2.fillStyle = ant = cor; c2.fillRect(buf[k] - s / 2, buf[k + 1] - s / 2, s, s); }\r\n  }\r\n  // borda arredondada dos botões (superelipse)\r\n  function borda(t, r) { const a = r.w / 2 + 3, b = r.h / 2 + 3, c = Math.cos(t), s = Math.sin(t); return [r.x + r.w / 2 + a * Math.sign(c) * Math.pow(Math.abs(c), .2), r.y + r.h / 2 + b * Math.sign(s) * Math.pow(Math.abs(s), .2)]; }\r\n  const faisca = (x, y, vx, vy, c) => S.push({ x, y, px: x, py: y, vx, vy, l: 1, c });\r\n\r\n  function passo() {\r\n    t += PASSO; if (modo === 'saindo') ts += PASSO;\r\n    const junta = parado ? 1 : Math.min(1, Math.max(0, (t - .9) / 1.6)), cx = W / 2;\r\n    if (modo === 'saindo' && alvos && ts > .85 && conv \u003c 0) distribuir();\r\n    const e0 = conv >= 0 ? Math.min(1, (ts - conv) / 1.15) : 0, cy = modo === 'saindo' ? sy + H / 2 : CY; let perto = 0;\r\n    for (const p of P) {\r\n      p.px = p.x; p.py = p.y;\r\n      const dx = p.x - cx, dy = p.y - cy, dist = Math.sqrt(dx * dx + dy * dy) + 1;\r\n      if (modo === 'saindo') { // o nome se separa, gira e forma a primeira tela do mês escolhido\r\n        const ox = -dy / dist * 2 - dx / dist * .25 + Math.sin(t * 1.6 + p.a) * .6, oy = dx / dist * 2 - dy / dist * .25 + Math.cos(t * 1.4 + p.a) * .6;\r\n        const e = p.alvo ? Math.max(0, Math.min(1, (e0 - p.d * .3) / .7)) : 0, ee = e * e * (3 - 2 * e);\r\n        const pr = (dist - Math.min(W, H) * (.14 + .3 * p.o)) / dist * .0055 * Math.min(1, ts * 4); // puxa cada ponto para o seu anel: o giro não sai da tela\r\n        let ax = (1 - ee) * (ox * .3 - dx * pr), ay = (1 - ee) * (oy * .3 - dy * pr);\r\n        if (ee) { ax += ee * (p.tx - p.x) * .12; ay += ee * (p.ty - p.y) * .12; }\r\n        const am = ee > .98 ? .6 : .9 - .12 * ee; p.vx = p.vx * am + ax; p.vy = p.vy * am + ay;\r\n        if (p.alvo) { if (Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) \u003c 1.5) perto++; const k = .02 + .1 * ee; p.s += (p.ts - p.s) * k; p.r += (p.tc[0] - p.r) * k; p.g += (p.tc[1] - p.g) * k; p.b += (p.tc[2] - p.b) * k; }\r\n        p.al += ((conv >= 0 && !p.alvo ? 0 : .95) - p.al) * .06;\r\n      } else {\r\n        const e = Math.max(0, Math.min(1, (junta - p.d * .35) / .65)), ee = e * e * (3 - 2 * e);\r\n        const ox = -dy / dist * 2.2 - dx / dist * .35 + Math.sin(t * 1.7 + p.a) * .5, oy = dx / dist * 2.2 - dy / dist * .35 + Math.cos(t * 1.3 + p.a) * .5;\r\n        const jx = Math.sin(t * 2 + p.a * 3) * .5, jy = Math.cos(t * 2.3 + p.a * 2) * .5;\r\n        let ax = (1 - ee) * ox * .35 + ee * ((p.tx + jx - p.x) * .09), ay = (1 - ee) * oy * .35 + ee * ((p.ty + jy - p.y) * .09);\r\n        const mx = p.x - mouse.x, my = p.y - (mouse.y + sy), md = mx * mx + my * my;\r\n        if (ee > .9 && md \u003c 4900) { const f = (4900 - md) / 4900 * 3.2; ax += mx / Math.sqrt(md + 1) * f; ay += my / Math.sqrt(md + 1) * f; }\r\n        const am = .78 + .1 * (1 - ee); p.vx = p.vx * am + ax; p.vy = p.vy * am + ay;\r\n        const v = Math.sqrt(p.vx * p.vx + p.vy * p.vy); p.al += (Math.max(.6, 1 - v / 12) - p.al) * .2;\r\n      }\r\n      p.x += p.vx; p.y += p.vy;\r\n    }\r\n    if (!formado && junta >= 1 && t > 2.9) { formado = true; avisa({ tipo: 'formado' }); }\r\n    if (conv >= 0 && !feito && (perto > ALVO * .93 || ts - conv > 2.4)) { feito = true; avisa({ tipo: 'pronto' }); }\r\n    for (const b of B) { b.h += (b.on - b.h) * .12; for (const q of b.q) { q.p = q.t; q.t += q.v * (1 + b.h * 3.5); if (b.h > .5 && modo === 'titulo' && rnd() \u003c .015) { const [x, y] = borda(q.t, b.r), nx = x - b.r.x - b.r.w / 2, ny = y - b.r.y - b.r.h / 2, nd = Math.sqrt(nx * nx + ny * ny) + 1; faisca(x, y, nx / nd * (1 + rnd() * 1.5), ny / nd * (1 + rnd() * 1.5), b.ia ? BRC : OFF); } } }\r\n    for (let i = S.length - 1; i >= 0; i--) { const f = S[i]; f.px = f.x; f.py = f.y; f.x += f.vx; f.y += f.vy; f.vx *= .96; f.vy *= .96; f.l -= .022; if (f.l \u003c= 0) { S[i] = S[S.length - 1]; S.pop(); } }\r\n  }\r\n  function desenhar(k) { // k: fração entre o passo anterior e o atual\r\n    n = 0;\r\n    for (const p of P) { if (p.al \u003c .04) continue; const y = p.py + (p.y - p.py) * k - sy; if (y > -6 && y \u003c H + 6) { buf[n * FL + 4] = p.r; buf[n * FL + 5] = p.g; buf[n * FL + 6] = p.b; buf[n * FL + 7] = p.al; buf[n * FL] = p.px + (p.x - p.px) * k; buf[n * FL + 1] = y; buf[n * FL + 2] = p.s; if (++n > 15000) break; } }\r\n    if (formado) for (const b of B) {\r\n      const vis = Math.min(1, Math.max(0, (t - 3.3 - b.k * .15) / .8)) * (modo === 'saindo' ? Math.max(0, 1 - ts / .45) : 1); if (!vis) continue;\r\n      const al = vis * (.35 + b.h * .55), r = b.r, mx = r.x + r.w / 2, my = r.y + r.h / 2;\r\n      for (const q of b.q) { const [x, y] = borda(q.p + (q.t - q.p) * k, r), o = q.o * (1 + b.h * 2.5), nx = x - mx, ny = y - my, nd = Math.sqrt(nx * nx + ny * ny) + 1; ponto(x + nx / nd * o, y + ny / nd * o - sy, q.s, b.ia ? BRC : OFF, al); }\r\n    }\r\n    for (const f of S) ponto(f.px + (f.x - f.px) * k, f.py + (f.y - f.py) * k - sy, 2, f.c, f.l);\r\n    pintar();\r\n  }\r\n  // dá a cada partícula um ponto da próxima tela; as que faltam nascem junto das existentes\r\n  function distribuir() {\r\n    const q = alvos, N = q.length / 7; conv = ts; ALVO = N; const orig = P.length;\r\n    while (P.length \u003c N) { const o = P[(rnd() * orig) | 0], x = o.x + (rnd() - .5) * 30, y = o.y + (rnd() - .5) * 30; P.push({ ...o, x, y, px: x, py: y, a: rnd() * 6.28, d: rnd(), o: rnd(), al: 0 }); }\r\n    for (let i = P.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0, x = P[i]; P[i] = P[j]; P[j] = x; }\r\n    P.forEach((p, i) => { if (i >= N) { p.alvo = 0; return; } const k = i * 7; p.alvo = 1; p.d = rnd(); p.tx = q[k]; p.ty = q[k + 1] + sy; p.tc = [q[k + 2], q[k + 3], q[k + 4]]; p.ts = q[k + 5]; });\r\n  }\r\n  let raf = null;\r\n  function quadro(now) {\r\n    const d = ult ? Math.min(.1, (now - ult) / 1000) : PASSO; ult = now; acc += d;\r\n    while (acc >= PASSO) { acc -= PASSO; if (P.length) passo(); }\r\n    desenhar(acc / PASSO); raf(quadro);\r\n  }\r\n  function iniciarLaco() { if (raf) return; raf = f => requestAnimationFrame(f); raf(quadro); }\r\n\r\n  return function receber(m) {\r\n    if (m.tipo === 'montar') {\r\n      W = m.W; H = m.H; dpr = m.dpr; CY = m.CY; sy = m.sy; parado = m.parado; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);\r\n      const pts = m.pts, N = pts.length / 2, gap = m.gap;\r\n      const nova = () => { const a = rnd() * 6.28, rr = Math.max(W, H) * (.55 + rnd() * .5), c = rnd() \u003c .12 ? BR : rnd() \u003c .1 ? BRC : OFF, x = W / 2 + Math.cos(a) * rr, y = H / 2 + Math.sin(a) * rr; return { x, y, px: x, py: y, vx: 0, vy: 0, a: rnd() * 6.28, d: rnd() * .9, o: rnd(), r: c[0], g: c[1], b: c[2], s: gap * (rnd() \u003c .14 ? .75 : .5 + rnd() * .2), al: .7, alvo: 0 }; };\r\n      if (modo === 'saindo' || m.zerar) P = [];\r\n      modo = 'titulo'; conv = -1; ts = 0; feito = false; alvos = null;\r\n      while (P.length \u003c N) P.push(nova()); P.length = N;\r\n      P.forEach((p, i) => { p.tx = pts[i * 2]; p.ty = pts[i * 2 + 1]; if (parado) { p.x = p.px = p.tx; p.y = p.py = p.ty; } });\r\n      const ant = B; B = m.botoes.map((b, k) => ({ k, r: b.r, ia: b.ia, on: 0, h: 0, q: (ant[k] && ant[k].q) || Array.from({ length: 70 }, () => { const t = rnd() * 6.28; return { t, p: t, v: .0025 + rnd() * .004, o: rnd() * 4 - 2, s: .8 + rnd() * 1.4 }; }) }));\r\n      iniciarLaco();\r\n    } else if (m.tipo === 'medir') { CY = m.CY; m.botoes.forEach((b, i) => { if (B[i]) B[i].r = b.r; }); }\r\n    else if (m.tipo === 'rolar') sy = m.sy;\r\n    else if (m.tipo === 'mouse') { mouse.x = m.x; mouse.y = m.y; }\r\n    else if (m.tipo === 'botao') { if (B[m.k]) B[m.k].on = m.on; }\r\n    else if (m.tipo === 'alvos') { if (modo === 'saindo') alvos = m.pts; }\r\n    else if (m.tipo === 'sair') {\r\n      modo = 'saindo'; ts = 0; conv = -1; feito = false; alvos = null;\r\n      for (const p of P) { const dx = p.x - W / 2, dy = p.y - sy - H / 2, dist = Math.sqrt(dx * dx + dy * dy) + 1, f = 2 + rnd() * 5; p.vx += dx / dist * f + (rnd() - .5) * 3; p.vy += dy / dist * f + (rnd() - .5) * 3; }\r\n      for (let i = 0; i \u003c 40; i++) { const a = rnd() * 6.28, v = 5 * (.4 + rnd()); faisca(m.x, m.y + sy, Math.cos(a) * v, Math.sin(a) * v, rnd() \u003c .5 ? BRC : OFF); }\r\n    }\r\n  };\r\n}\r\n", $ = s => document.querySelector(s), cv = $('#c'), alvo = $('#alvo');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, picks = [...document.querySelectorAll('.pick')];
+  let enviar, saindo = null, navegou = false, prontoUI = false;
+  if (cv.transferControlToOffscreen && window.Worker) {
+    const w = new Worker(URL.createObjectURL(new Blob([MOTOR + ';let r;onmessage=e=>{if(e.data.tela){r=motorEnxame(e.data.tela,m=>postMessage(m));return}r(e.data)};'], { type: 'text/javascript' })));
+    const o = cv.transferControlToOffscreen(); w.postMessage({ tela: o }, [o]); w.onmessage = e => ouvir(e.data); enviar = (m, t) => w.postMessage(m, t || []);
+  } else { const r = (0, eval)('(' + MOTOR + ')')(cv, m => ouvir(m)); enviar = m => r(m); }
 
   // pontos do título, amostrados de um canvas fora da tela
-  function alvos() {
-    const r = alvo.getBoundingClientRect(), off = document.createElement('canvas'), o = off.getContext('2d');
+  function titulo() {
+    const r = alvo.getBoundingClientRect(), off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
     off.width = Math.max(1, Math.round(r.width)); off.height = Math.max(1, Math.round(r.height));
     const duas = r.width < 640, linhas = duas ? ['Dra. Anna', 'Júlia'] : ['Dra. Anna Júlia'];
     let fs = duas ? r.height / 2.35 : Math.min(r.height * .78, r.width / 7.2);
-    o.font = '800 ' + fs + 'px Inter, Arial, sans-serif';
-    const larg = Math.max(...linhas.map(l => o.measureText(l).width)); if (larg > r.width * .96) { fs *= r.width * .96 / larg; o.font = '800 ' + fs + 'px Inter, Arial, sans-serif'; }
+    const f = () => o.font = '800 ' + fs + 'px Inter, Arial, sans-serif'; f();
+    const larg = Math.max(...linhas.map(l => o.measureText(l).width)); if (larg > r.width * .96) { fs *= r.width * .96 / larg; f(); }
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
     linhas.forEach((l, i) => o.fillText(l, off.width / 2, off.height / 2 + (i - (linhas.length - 1) / 2) * fs * 1.02));
-    const d = o.getImageData(0, 0, off.width, off.height).data, pts = [];
-    let cheios = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 140) cheios += 4;
-    const META = r.width < 640 ? 1500 : 3000, gap = Math.max(2, Math.round(Math.sqrt(cheios / META))); GAP = gap;
+    const d = o.getImageData(0, 0, off.width, off.height).data, pts = []; let cheios = 0;
+    for (let i = 3; i < d.length; i += 16) if (d[i] > 140) cheios += 4;
+    const META = r.width < 640 ? 1500 : 3000, gap = Math.max(2, Math.round(Math.sqrt(cheios / META)));
     for (let y = 0; y < off.height; y += gap) for (let x = 0; x < off.width; x += gap) if (d[(y * off.width + x) * 4 + 3] > 140) pts.push([r.left + x, r.top + scrollY + y]);
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    return pts.slice(0, META * 1.3);
+    return { pts: new Float32Array(pts.slice(0, META * 1.3).flat()), gap };
   }
-  // borda arredondada dos botões (superelipse)
-  function borda(b, t, r) {
-    const a = r.width / 2 + 3, bb = r.height / 2 + 3, c = Math.cos(t), s = Math.sin(t), n = 10;
-    return [r.left + r.width / 2 + a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), r.top + r.height / 2 + bb * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)];
-  }
-  function montar(inicio) {
-    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = Math.max(innerHeight, document.documentElement.scrollHeight);
-    cv.width = W * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const pts = alvos();
-    if (inicio) P = pts.map(([tx, ty], i) => { const a = Math.random() * Math.PI * 2, rr = Math.max(W, innerHeight) * (.55 + Math.random() * .5);
-      return { x: W / 2 + Math.cos(a) * rr, y: innerHeight / 2 + Math.sin(a) * rr, vx: 0, vy: 0, tx, ty, a: Math.random() * 6.28, s: GAP * (Math.random() < .14 ? .75 : .5 + Math.random() * .2), c: Math.random() < .12 ? BR : Math.random() < .1 ? BRC : OFF, d: Math.random() * .9 }; });
-    else { while (P.length < pts.length) P.push({ ...P[P.length % Math.max(1, P.length)] }); P.length = pts.length; P.forEach((p, i) => { p.tx = pts[i][0]; p.ty = pts[i][1]; }); }
-    B = [...document.querySelectorAll('.pick')].map((el, k) => ({ el, k, hover: 0, q: Array.from({ length: 70 }, () => ({ t: Math.random() * 6.28, v: .0025 + Math.random() * .004, o: Math.random() * 4 - 2, s: .8 + Math.random() * 1.4 })) }));
-    B.forEach(b => { b.on = 0; b.el.addEventListener('mouseenter', () => b.on = 1); b.el.addEventListener('mouseleave', () => b.on = 0); b.el.addEventListener('focus', () => b.on = 1); b.el.addEventListener('blur', () => b.on = 0); });
-    P.forEach(p => p.ci = p.c === BR ? 1 : p.c === BRC ? 2 : 0);
-    medir(); setTimeout(medir, 400); setTimeout(medir, 3400);
-    if (reduce) { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); revelar(); }
-  }
-  // posições lidas só quando a página muda (montar, resize, scroll, hover), nunca dentro do quadro
-  let CY = 0; const CORES = [OFF, BR, BRC], NA = 4, BK = Array.from({ length: CORES.length * NA }, () => []);
-  const ESTILO = BK.map((_, i) => { const c = CORES[i / NA | 0], a = .55 + .45 * ((i % NA) + .5) / NA; return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(2) + ')'; });
-  function medir() { const ra = alvo.getBoundingClientRect(); CY = ra.top + ra.height / 2 + scrollY; B.forEach(b => { const r = b.el.getBoundingClientRect(); b.r = { left: r.left, top: r.top + scrollY, width: r.width, height: r.height }; }); }
-  function revelar() { if (formado) return; formado = true; document.body.classList.add('on'); setTimeout(medir, 1200); setTimeout(medir, 2500); }
-  function faisca(x, y, n, f, cor) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = f * (.4 + Math.random()); S.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: cor || (Math.random() < .5 ? BRC : OFF) }); } }
+  const medidas = () => { const r = alvo.getBoundingClientRect(); return { CY: r.top + r.height / 2 + scrollY, botoes: picks.map(el => { const b = el.getBoundingClientRect(); return { ia: el.classList.contains('ia'), r: { x: b.left, y: b.top + scrollY, w: b.width, h: b.height } }; }) }; };
+  const medir = () => enviar({ tipo: 'medir', ...medidas() });
+  function montar(zerar) { saindo = null; navegou = false; enviar({ tipo: 'montar', W: innerWidth, H: innerHeight, dpr: Math.min(2, devicePixelRatio || 1), sy: scrollY, parado: reduce, zerar, ...titulo(), ...medidas() }); if (reduce) revelar(); }
+  function revelar() { if (prontoUI) return; prontoUI = true; document.body.classList.add('on'); [900, 1600, 2500].forEach(x => setTimeout(medir, x)); if (!reduce) setTimeout(preparar, 1800); }
+  function ouvir(m) { if (m.tipo === 'formado') revelar(); else if (m.tipo === 'pronto') setTimeout(ir, 120); }
 
-  function quadro(now) {
-    const t = (now - t0) / 1000, sy = scrollY;
-    ctx.clearRect(0, 0, W, innerHeight);
-    // enxame: gira em volta do centro e depois converge para o título
-    const junta = reduce ? 1 : Math.min(1, Math.max(0, (t - .9) / 1.6));
-    const cx = W / 2, cy = CY;
-    for (const k of BK) k.length = 0;
-    for (const p of P) {
-      let ax, ay;
-      if (saindo) { // o nome se separa e o enxame começa a girar em volta do centro da tela
-        const cx2 = W / 2, cy2 = sy + innerHeight / 2, dx = p.x - cx2, dy = p.y - cy2, dist = Math.sqrt(dx * dx + dy * dy) + 1;
-        if (!p.ex) { p.ex = 1; const f = 2 + Math.random() * 5; p.vx += dx / dist * f + (Math.random() - .5) * 3; p.vy += dy / dist * f + (Math.random() - .5) * 3; }
-        const ox = -dy / dist * 2 - dx / dist * .25 + Math.sin(t * 1.6 + p.a) * .6, oy = dx / dist * 2 - dy / dist * .25 + Math.cos(t * 1.4 + p.a) * .6;
-        ax = ox * .3; ay = oy * .3; p.vx = p.vx * .9 + ax; p.vy = p.vy * .9 + ay; }
-      else {
-        const e = Math.max(0, Math.min(1, (junta - p.d * .35) / .65)), ee = e * e * (3 - 2 * e);
-        const dx = p.x - cx, dy = p.y - cy, dist = Math.sqrt(dx * dx + dy * dy) + 1;
-        const ox = -dy / dist * 2.2 - dx / dist * .35 + Math.sin(t * 1.7 + p.a) * .5, oy = dx / dist * 2.2 - dy / dist * .35 + Math.cos(t * 1.3 + p.a) * .5;
-        const jx = Math.sin(t * 2 + p.a * 3) * .5, jy = Math.cos(t * 2.3 + p.a * 2) * .5;
-        ax = (1 - ee) * ox * .35 + ee * ((p.tx + jx - p.x) * .09); ay = (1 - ee) * oy * .35 + ee * ((p.ty + jy - p.y) * .09);
-        const mx = p.x - mouse.x, my = p.y - (mouse.y + sy), md = mx * mx + my * my;
-        if (ee > .9 && md < 4900) { const f = (4900 - md) / 4900 * 3.2; ax += mx / Math.sqrt(md + 1) * f; ay += my / Math.sqrt(md + 1) * f; }
-        p.vx = p.vx * (.78 + .1 * (1 - ee)) + ax; p.vy = p.vy * (.78 + .1 * (1 - ee)) + ay;
-      }
-      p.x += p.vx; p.y += p.vy;
-      const v2 = p.vx * p.vx + p.vy * p.vy, ai = saindo ? NA - 1 : v2 >= 36 ? 0 : NA - 1 - Math.min(NA - 1, Math.sqrt(v2) / 6 * NA | 0);
-      const py = p.y - sy; if (py > -4 && py < innerHeight + 4) BK[p.ci * NA + ai].push(p);
-    }
-    // desenho agrupado por cor: uma troca de cor por grupo, não por ponto
-    for (let i = 0; i < BK.length; i++) { const k = BK[i]; if (!k.length) continue; ctx.fillStyle = ESTILO[i]; for (const p of k) ctx.fillRect(p.x - p.s / 2, p.y - sy - p.s / 2, p.s, p.s); }
-    if (!formado && junta >= 1 && t > 2.9) revelar();
-    // partículas correndo na borda dos botões
-    if (formado) for (const b of B) {
-      const r0 = b.r, r = { left: r0.left, top: r0.top - sy, width: r0.width, height: r0.height }, vis = Math.min(1, Math.max(0, (t - 3.3 - b.k * .15) / .8));
-      b.hover += (b.on - b.hover) * .12;
-      ctx.fillStyle = 'rgba(' + (b.el.classList.contains('ia') ? '226,168,122' : '245,242,236') + ',' + (vis * (.35 + b.hover * .55)).toFixed(3) + ')';
-      for (const q of b.q) {
-        q.t += q.v * (1 + b.hover * 3.5);
-        const [x, y] = borda(b, q.t, r); const o = q.o * (1 + b.hover * 2.5);
-        const nx = x - (r.left + r.width / 2), ny = y - (r.top + r.height / 2), nd = Math.sqrt(nx * nx + ny * ny) + 1;
-        ctx.fillRect(x + nx / nd * o - q.s / 2, y + ny / nd * o - q.s / 2, q.s, q.s);
-        if (b.hover > .5 && Math.random() < .015) S.push({ x, y: y + sy, vx: nx / nd * (1 + Math.random() * 1.5), vy: ny / nd * (1 + Math.random() * 1.5), l: 1, c: b.el.classList.contains('ia') ? BRC : OFF });
-      }
-    }
-    // faíscas
-    for (let i = S.length - 1; i >= 0; i--) { const f = S[i]; f.x += f.vx; f.y += f.vy; f.vx *= .96; f.vy *= .96; f.l -= .022; if (f.l <= 0) { S.splice(i, 1); continue; }
-      ctx.fillStyle = 'rgba(' + f.c[0] + ',' + f.c[1] + ',' + f.c[2] + ',' + f.l + ')'; ctx.fillRect(f.x - 1, f.y - sy - 1, 2, 2); }
-    requestAnimationFrame(quadro);
+  // Pontos da primeira tela de cada página: a página real abre num quadro invisível do mesmo tamanho e é amostrada.
+  let CACHE = {}, EM = {}, vez = 0;
+  const folga = () => new Promise(r => setTimeout(r, 0));
+  function pontos(url) {
+    if (CACHE[url]) return Promise.resolve(CACHE[url]); if (EM[url]) return EM[url];
+    const V = vez, f = document.createElement('iframe'); f.className = 'amostra'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.style.width = innerWidth + 'px'; f.style.height = innerHeight + 'px';
+    return EM[url] = new Promise((ok, erro) => { f.onload = ok; f.onerror = erro; f.src = url; document.body.appendChild(f); })
+      .then(() => Promise.all([f.contentDocument.fonts.ready, ...[400, 600, 700, 800].map(p => document.fonts.load(p + ' 20px Inter'))])).then(() => amostrar(f)).then(p => { if (V === vez) CACHE[url] = p; return p; })
+      .finally(() => { f.remove(); delete EM[url]; });
   }
+  async function amostrar(f) {
+    const doc = f.contentDocument, win = f.contentWindow, cena = doc.querySelector('.scene.active'), W = innerWidth, H = innerHeight, ES = W >= 640 ? .5 : 1, SW = Math.ceil(W * ES), SH = Math.ceil(H * ES);
+    if (!cena) throw new Error('tela não abriu');
+    const tela = () => { const c = document.createElement('canvas'); c.width = SW; c.height = SH; const x = c.getContext('2d', { willReadFrequently: true }); x.scale(ES, ES); return x; }, a = tela(), b = tela();
+    const CST = new Map(), estilo = el => { let s = CST.get(el); if (!s) CST.set(el, s = win.getComputedStyle(el)); return s; };
+    const circ = (r, cheio) => { b.beginPath(); b.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 6.29); cheio ? b.fill() : b.stroke(); };
+    b.fillStyle = '#C06018'; b.strokeStyle = '#E2A87A'; b.lineWidth = 2;
+    cena.querySelectorAll('.orb .core').forEach(el => circ(el.getBoundingClientRect(), 1));
+    cena.querySelectorAll('.orb .ring').forEach(el => { const o = el.parentElement.getBoundingClientRect(); circ({ left: o.left - 18, top: o.top - 18, width: o.width + 36, height: o.height + 36 }, 0); });
+    cena.querySelectorAll('.selos > span').forEach(el => { const r = el.getBoundingClientRect(); b.fillStyle = '#4a4540'; b.beginPath(); b.roundRect ? b.roundRect(r.left, r.top, r.width, r.height, r.height / 2) : b.rect(r.left, r.top, r.width, r.height); b.fill(); });
+    const tw = doc.createTreeWalker(cena, 4), rg = doc.createRange(); let m, q0 = performance.now();
+    for (let no = tw.nextNode(); no; no = tw.nextNode()) {
+      const el = no.parentElement; if (!no.data.trim() || el.closest('svg')) continue; const st = estilo(el); if (st.visibility === 'hidden' || st.display === 'none') continue;
+      a.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; a.fillStyle = st.color; a.textBaseline = 'middle'; a.textAlign = 'left'; if ('letterSpacing' in a) a.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+      const re = /\S+/g; while ((m = re.exec(no.data))) { rg.setStart(no, m.index); rg.setEnd(no, m.index + m[0].length); const r = rg.getClientRects()[0]; if (r && r.width) a.fillText(st.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0], r.left, r.top + r.height / 2); }
+      if (performance.now() - q0 > 8) { await folga(); q0 = performance.now(); }
+    }
+    await folga(); const dt = a.getImageData(0, 0, SW, SH).data, ds = b.getImageData(0, 0, SW, SH).data; await folga();
+    const conta = d => { let c = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 110) c += 4; return c / (ES * ES); }, ORC = W < 640 ? 4200 : 8500, out = [];
+    const pega = (d, g, f) => { const st = Math.max(1, Math.round(g * ES)), gg = st / ES; for (let y = 0; y < SH; y += st) for (let x = 0; x < SW; x += st) { const k = (y * SW + x) * 4; if (d[k + 3] > 110) out.push(x / ES, y / ES, d[k] / 255, d[k + 1] / 255, d[k + 2] / 255, gg * f, 0); } };
+    pega(ds, Math.max(3, Math.ceil(Math.sqrt(conta(ds) / (ORC * .38)))), .75); pega(dt, Math.max(2, Math.ceil(Math.sqrt(conta(dt) / (ORC * .62)))), .85);
+    return new Float32Array(out);
+  }
+  async function preparar() { for (const a of picks) { if (saindo) return; try { await pontos(a.href); } catch (_) {} await new Promise(r => setTimeout(r, 250)); } }
 
-  document.querySelectorAll('.pick,.det').forEach(a => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;
-    e.preventDefault(); const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2 + scrollY;
-    saindo = { x, y, t: performance.now() }; faisca(e.clientX || x, (e.clientY || y - scrollY) + scrollY, 40, 5);
-    document.body.classList.add('saindo');
-    setTimeout(() => { try { sessionStorage.setItem('enxame', JSON.stringify(P.map(p => [Math.round(p.x), Math.round(p.y - scrollY), +p.vx.toFixed(2), +p.vy.toFixed(2), p.c === BR ? 1 : p.c === BRC ? 2 : 0]))); } catch (_) {} location.href = a.href; }, 750);
-  }));
-  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  addEventListener('mouseleave', () => { mouse.x = mouse.y = -9e3; });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => montar(false), 150); });
-  addEventListener('scroll', () => medir(), { passive: true });
-  addEventListener('pageshow', e => { if (e.persisted) { saindo = null; P.forEach(p => p.ex = 0); document.body.classList.remove('saindo'); montar(false); } });
-  (document.fonts && document.fonts.load ? document.fonts.load('800 80px Inter') : Promise.resolve()).catch(() => {}).then(() => { montar(true); requestAnimationFrame(quadro); });
+  function ir() { if (navegou || !saindo) return; navegou = true; try { sessionStorage.setItem('chegou', '1'); } catch (_) {} location.href = saindo; }
+  picks.forEach((a, k) => {
+    const on = v => () => enviar({ tipo: 'botao', k, on: v }); a.addEventListener('mouseenter', on(1)); a.addEventListener('mouseleave', on(0)); a.addEventListener('focus', on(1)); a.addEventListener('blur', on(0));
+    if (!reduce) a.addEventListener('pointerenter', () => { if (prontoUI) pontos(a.href).catch(() => {}); });
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || reduce) return; e.preventDefault(); if (saindo) return; saindo = a.href;
+      const r = a.getBoundingClientRect(); enviar({ tipo: 'sair', x: e.clientX || r.left + r.width / 2, y: e.clientY || r.top + r.height / 2 }); document.body.classList.add('saindo');
+      // a página de destino já vai abrindo em segundo plano enquanto o enxame gira
+      if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) { const s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prerender: [{ source: 'list', urls: [a.href], eagerness: 'immediate' }] }); document.head.appendChild(s); }
+      pontos(a.href).then(p => enviar({ tipo: 'alvos', pts: p })).catch(() => setTimeout(ir, 900)); setTimeout(ir, 6000);
+    });
+  });
+  addEventListener('mousemove', e => enviar({ tipo: 'mouse', x: e.clientX, y: e.clientY }));
+  document.documentElement.addEventListener('mouseleave', () => enviar({ tipo: 'mouse', x: -9e3, y: -9e3 }));
+  let rt, LW = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (saindo) return; vez++; CACHE = {}; montar(false); if (prontoUI && innerWidth !== LW) setTimeout(preparar, 800); LW = innerWidth; }, 150); });
+  addEventListener('scroll', () => enviar({ tipo: 'rolar', sy: scrollY }), { passive: true });
+  addEventListener('pageshow', e => { if (e.persisted) { document.body.classList.remove('saindo'); montar(true); } });
+  addEventListener('pagereveal', e => { if (e.viewTransition) { e.viewTransition.ready.catch(() => {}); e.viewTransition.skipTransition(); } });
+  Promise.race([document.fonts && document.fonts.load ? document.fonts.load('800 80px Inter') : 0, new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => montar(true));
 })();
 </script>
 </body>
