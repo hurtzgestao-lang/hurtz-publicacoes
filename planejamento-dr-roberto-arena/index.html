@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
 <div class="wrap">
  <main id="detalhe"></main>
  <section class="bloco"><h2>Cronograma completo</h2><p>Clique em uma linha para abrir o roteiro. Não há publicação em 24, 25 e 31 de dezembro, em 1º de janeiro e nos fins de semana.</p><div id="lista"></div></section>
- <section class="bloco"><h2>Gravação e aprovação</h2><p>São cinco vídeos, um a cada 10 ou 11 dias, gravados em dois dias. Posts e stories não precisam de gravação: usam texto, desenho, foto e trechos dos vídeos.</p>
+ <section class="bloco"><h2>Gravação e aprovação</h2><p>São cinco vídeos, com intervalo de 7 a 11 dias, gravados em dois dias. Posts e stories não precisam de gravação: usam texto, desenho, foto e trechos dos vídeos.</p>
   <p><b>Dia da gravação.</b> Vídeo na vertical, microfone de lapela e luz de frente para o rosto. Cada fala é gravada em dois ângulos: do peito para cima e mais perto. Depois das falas, gravar as imagens de apoio listadas em cada vídeo. Deixar 1 segundo de silêncio antes e depois de cada fala.</p>
   <p><b>Falas.</b> Os textos usam expressões dos vídeos e das conversas com o Dr. Roberto. Ele pode trocar palavras na hora de gravar, desde que mantenha as informações médicas revisadas.</p>
   <p><b>Edição.</b> Legenda em todas as falas e troca de imagem a cada 3 a 5 segundos. Os desenhos são animados e passam pela aprovação do Dr. Sem filtro no rosto e sem antes e depois nos vídeos.</p>
@@ -150,7 +150,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
    <div><p class="lab">Dois dias de gravação</p><ul id="grav"></ul></div>
    <div><p class="lab">O que precisamos do Dr. Roberto</p><ul>
     <li><b>Número do CRM-RS, até 17/12.</b> É obrigatório em todos os vídeos, artes e legendas, na descrição do perfil do Instagram e no perfil do WhatsApp. Sem ele, nada é publicado.</li>
-    <li><b>Primeiro dia de gravação, até 17/12.</b> São dois vídeos no mesmo dia. Se passar para 18/12, o post de 22/12 sai em 18/12 e o vídeo sai em 22/12.</li>
+    <li><b>Revisão do post de 18/12, até 17/12.</b> É a primeira publicação do calendário.</li>
+    <li><b>Primeiro dia de gravação, até 18/12.</b> São dois vídeos no mesmo dia, para 22/12 e 29/12.</li>
     <li><b>Segundo dia de gravação, até 04/01.</b> São três vídeos no mesmo dia.</li>
     <li><b>Aprovação dos desenhos animados.</b> Antes da publicação de cada vídeo.</li>
     <li><b>Anos de carreira.</b> Confirmar os 35 anos de cirurgia plástica e os 25 anos no mesmo endereço, citados no vídeo de 19/01 e nos stories de 14/01.</li>
@@ -169,13 +170,87 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);f
 const PLANO = [
  {
   "d": "2026-12-18",
+  "tipo": "Post",
+  "tema": "Blefaroplastia",
+  "titulo": "Pálpebra pesada: pele, sobrancelha ou músculo",
+  "foco": "Mostrar que a pálpebra pesada tem mais de uma causa e que o exame define o tratamento.",
+  "base": "É a primeira publicação do calendário. Blefaroplastia é o assunto principal do planejamento, e o vídeo de 22/12 continua o tema.",
+  "telas": [
+   [
+    "Capa",
+    "Pálpebra pesada: pele, sobrancelha ou músculo"
+   ],
+   [
+    "Pele",
+    "A pele da pálpebra fica flácida com o tempo e cai por cima da dobra. A maquiagem borra ou some."
+   ],
+   [
+    "Sobrancelha",
+    "A sobrancelha desce e empurra a pele para cima do olho. Muita gente levanta a testa o dia inteiro para compensar."
+   ],
+   [
+    "Músculo",
+    "O músculo que abre o olho pode estar fraco. Se piora muito no fim do dia, precisa ser investigado."
+   ],
+   [
+    "Pronto-socorro",
+    "Pálpebra que cai de repente, visão dobrada ou pupilas de tamanhos diferentes: vá na hora."
+   ],
+   [
+    "Fechamento",
+    "O exame mostra qual é a causa. Para marcar consulta em Porto Alegre, chame a clínica no WhatsApp."
+   ]
+  ],
+  "legenda": "Pálpebra pesada pode ser pele sobrando, sobrancelha baixa ou fraqueza do músculo que abre o olho. Cada causa tem um tratamento.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
+  "producao": "Carrossel de 6 telas, com um desenho simples do olho em cada causa. Sem foto de paciente.",
+  "confirmar": "Dr. Roberto confere as três causas e os sinais de pronto-socorro até 17/12.",
+  "tags": "#blefaroplastiaportoalegre #palpebrapesada #cirurgiadepalpebra #cirurgiaoplasticoportoalegre"
+ },
+ {
+  "d": "2026-12-21",
+  "tipo": "Stories",
+  "tema": "Blefaroplastia",
+  "titulo": "Enquete sobre o que incomoda no rosto",
+  "foco": "Saber o que incomoda quem segue o perfil e chamar no direct quem responder.",
+  "itens": [
+   [
+    "Enquete",
+    "O que mais incomoda você no rosto?",
+    "Opções: pálpebra / bolsa embaixo do olho / contorno do rosto / pescoço. Escrever embaixo, em letra menor: “Quem responder pode receber uma mensagem da clínica.”"
+   ],
+   [
+    "Texto",
+    "Amanhã o Dr. Roberto mostra em vídeo como fazer o teste da pálpebra no espelho.",
+    "Com foto dos bastidores da gravação de 18/12."
+   ],
+   [
+    "Texto",
+    "Pálpebra pesada pode ser pele sobrando, sobrancelha baixa ou fraqueza no músculo que abre o olho. A bolsa embaixo do olho costuma ser gordura.",
+    "Colocar o adesivo com link para o post de 18/12."
+   ],
+   [
+    "Caixa de perguntas",
+    "Mande a sua dúvida sobre cirurgia de pálpebra.",
+    "As dúvidas sobre recuperação entram nos stories de 18/01. As outras podem ser respondidas antes, uma por dia."
+   ],
+   [
+    "Chamada",
+    "Para marcar consulta, fale com a Sirlei, da clínica, pelo WhatsApp.",
+    "Link do WhatsApp da clínica: (51) 99545-8306."
+   ]
+  ],
+  "orientacao": "No mesmo dia, a Sirlei chama no direct quem votou: “Oi, (nome), tudo bem? Aqui é a Sirlei, da clínica do Dr. Roberto Arena. Vi que você respondeu à enquete. Quer que eu explique como funciona a consulta?” Não citar na primeira mensagem o que a pessoa marcou, porque é informação de saúde.",
+  "msg": "Olá! Vim pela enquete do Dr. Roberto e quero marcar uma consulta."
+ },
+ {
+  "d": "2026-12-22",
   "tipo": "Vídeo",
   "meta": "Educativo",
   "tema": "Blefaroplastia",
-  "gravar": "17/12",
+  "gravar": "18/12",
   "titulo": "Excesso de pele na pálpebra de cima",
   "foco": "Explicar como a pessoa percebe a sobra de pele, o que a cirurgia faz e por que o Dr. examina também a sobrancelha.",
-  "base": "Blefaroplastia é o assunto principal do planejamento. O anúncio de pálpebras recebeu 12 das 36 conversas da conta (Meta, 02 a 16/12/2026). Conversa é cada pessoa que chamou no WhatsApp pelo anúncio.",
+  "base": "Blefaroplastia é o assunto principal do planejamento. O anúncio de pálpebras recebeu 12 das 36 conversas da conta (Meta, 02 a 16/12/2026). Conversa é cada pessoa que chamou no WhatsApp pelo anúncio. O post de 18/12 apresenta as causas da pálpebra pesada, e o vídeo detalha uma delas: a sobra de pele.",
   "cenas": [
    [
     "Tem paciente que me procura porque não consegue mais se maquiar direito.",
@@ -235,87 +310,13 @@ const PLANO = [
    "Na cena 5, o nome de cada região aparece quando o Dr. aponta."
   ],
   "usos": [
-   "Reels no perfil em 18/12.",
-   "Cena 3 (teste no espelho) nos stories de 21/12.",
+   "Reels no perfil em 22/12.",
+   "Cena 3 (teste no espelho) nos stories, entre 23 e 30/12, com link para o vídeo.",
    "Versão de anúncio, com cerca de 45 segundos: cenas 1, 2, 4 e 5, com “Porto Alegre” escrito na tela desde o começo. No lugar da cena 6, gravar também a fala: “Para marcar consulta aqui em Porto Alegre, chame a clínica no WhatsApp.”"
   ],
   "legenda": "Maquiagem que some na dobra do olho pode ser sinal de excesso de pele na pálpebra. No exame, o Dr. Roberto olha também a sobrancelha, o canto do olho e as rugas em volta.\n\nToda cirurgia tem riscos, e eles são conversados na consulta.",
-  "confirmar": "O Dr. Roberto confere a descrição da técnica, o texto sobre a cicatriz e o desenho.\nSe a gravação passar de 17/12, o post de 22/12 sai em 18/12 e o vídeo sai em 22/12. Nesse caso, gravar até 18/12, para dar tempo de editar.",
+  "confirmar": "O Dr. Roberto confere a descrição da técnica, o texto sobre a cicatriz e o desenho.",
   "tags": "#blefaroplastia #palpebracaida #cirurgiadepalpebra #cirurgiaplasticaportoalegre"
- },
- {
-  "d": "2026-12-21",
-  "tipo": "Stories",
-  "tema": "Blefaroplastia",
-  "titulo": "Enquete sobre o que incomoda no rosto",
-  "foco": "Saber o que incomoda quem segue o perfil e chamar no direct quem responder.",
-  "itens": [
-   [
-    "Enquete",
-    "O que mais incomoda você no rosto?",
-    "Opções: pálpebra / bolsa embaixo do olho / contorno do rosto / pescoço. Escrever embaixo, em letra menor: “Quem responder pode receber uma mensagem da clínica.”"
-   ],
-   [
-    "Trecho do vídeo de 18/12",
-    "Cena 3, em que o Dr. Roberto ensina o teste da pálpebra no espelho.",
-    "Colocar o adesivo com link para o vídeo. Se o vídeo ainda não saiu, pular este story."
-   ],
-   [
-    "Texto",
-    "Pálpebra pesada pode ser pele sobrando, sobrancelha baixa ou fraqueza no músculo que abre o olho. A bolsa embaixo do olho costuma ser gordura.",
-    "Letra grande, sem foto."
-   ],
-   [
-    "Caixa de perguntas",
-    "Mande a sua dúvida sobre cirurgia de pálpebra.",
-    "As dúvidas sobre recuperação entram nos stories de 18/01. As outras podem ser respondidas antes, uma por dia."
-   ],
-   [
-    "Chamada",
-    "Para marcar consulta, fale com a Sirlei, da clínica, pelo WhatsApp.",
-    "Link do WhatsApp da clínica: (51) 99545-8306."
-   ]
-  ],
-  "orientacao": "No mesmo dia, a Sirlei chama no direct quem votou: “Oi, (nome), tudo bem? Aqui é a Sirlei, da clínica do Dr. Roberto Arena. Vi que você respondeu à enquete. Quer que eu explique como funciona a consulta?” Não citar na primeira mensagem o que a pessoa marcou, porque é informação de saúde.",
-  "msg": "Olá! Vim pela enquete do Dr. Roberto e quero marcar uma consulta."
- },
- {
-  "d": "2026-12-22",
-  "tipo": "Post",
-  "tema": "Blefaroplastia",
-  "titulo": "Pálpebra pesada: pele, sobrancelha ou músculo",
-  "foco": "Mostrar que a pálpebra pesada tem mais de uma causa e que o exame define o tratamento.",
-  "base": "Continua o assunto do vídeo de 18/12. Também pode ser a primeira publicação do calendário, se o vídeo atrasar.",
-  "telas": [
-   [
-    "Capa",
-    "Pálpebra pesada: pele, sobrancelha ou músculo"
-   ],
-   [
-    "Pele",
-    "A pele da pálpebra fica flácida com o tempo e cai por cima da dobra. A maquiagem borra ou some."
-   ],
-   [
-    "Sobrancelha",
-    "A sobrancelha desce e empurra a pele para cima do olho. Muita gente levanta a testa o dia inteiro para compensar."
-   ],
-   [
-    "Músculo",
-    "O músculo que abre o olho pode estar fraco. Se piora muito no fim do dia, precisa ser investigado."
-   ],
-   [
-    "Pronto-socorro",
-    "Pálpebra que cai de repente, visão dobrada ou pupilas de tamanhos diferentes: vá na hora."
-   ],
-   [
-    "Fechamento",
-    "O exame mostra qual é a causa. Para marcar consulta em Porto Alegre, chame a clínica no WhatsApp."
-   ]
-  ],
-  "legenda": "Pálpebra pesada pode ser pele sobrando, sobrancelha baixa ou fraqueza do músculo que abre o olho. Cada causa tem um tratamento.\n\nPara marcar consulta com o Dr. Roberto Arena, em Porto Alegre, chame no WhatsApp (51) 99545-8306.",
-  "producao": "Carrossel de 6 telas, com um desenho simples do olho em cada causa. Sem foto de paciente.",
-  "confirmar": "Dr. Roberto confere as três causas e os sinais de pronto-socorro.",
-  "tags": "#blefaroplastiaportoalegre #palpebrapesada #cirurgiadepalpebra #cirurgiaoplasticoportoalegre"
  },
  {
   "d": "2026-12-23",
@@ -373,7 +374,7 @@ const PLANO = [
    [
     "Texto",
     "Na primeira consulta, o Dr. Roberto pergunta o que incomoda você, pergunta da sua saúde e examina. Não precisa decidir nada no mesmo dia.",
-    "Com foto do Dr. à mesa, feita na gravação de 17/12."
+    "Com foto do Dr. à mesa, feita na gravação de 18/12."
    ],
    [
     "Foto",
@@ -399,10 +400,10 @@ const PLANO = [
   "tipo": "Vídeo",
   "meta": "Captação",
   "tema": "Blefaroplastia",
-  "gravar": "17/12",
+  "gravar": "18/12",
   "titulo": "Bolsas embaixo dos olhos",
   "foco": "Trazer para o WhatsApp quem tem bolsa na pálpebra de baixo. Serve de post e de anúncio.",
-  "base": "Nenhum dos quatro anúncios no ar fala de bolsas na pálpebra de baixo. O vídeo de 18/12 trata da pálpebra de cima.",
+  "base": "Nenhum dos quatro anúncios no ar fala de bolsas na pálpebra de baixo. O vídeo de 22/12 trata da pálpebra de cima.",
   "cenas": [
    [
     "Eu atendo em Porto Alegre, e tem paciente que me procura por causa da bolsa embaixo do olho. Isso costuma ser gordura.",
@@ -508,7 +509,7 @@ const PLANO = [
    ]
   ],
   "legenda": "Formação, registro e endereço do Dr. Roberto Arena. Antes de consultar com qualquer médico, confira o registro dele no site do Conselho Federal de Medicina.\n\nConsultório na Rua Carlos Huber, 121, Três Figueiras, Porto Alegre.",
-  "producao": "Carrossel de 7 telas com foto atual do Dr. no consultório, feita na gravação de 17/12. Fixar este post no topo do perfil.",
+  "producao": "Carrossel de 7 telas com foto atual do Dr. no consultório, feita na gravação de 18/12. Fixar este post no topo do perfil.",
   "confirmar": "Dr. Roberto confirma o currículo, o título da Sociedade Brasileira de Cirurgia Plástica, o número do CRM-RS e o ano em que começou em Porto Alegre (o site diz 1990). Nos vídeos ele fala em 35 anos de cirurgia plástica e 25 anos no mesmo endereço.",
   "tags": "#cirurgiaoplasticoportoalegre #cirurgiadeface #blefaroplastia #tresfigueiras"
  },
@@ -522,7 +523,7 @@ const PLANO = [
    [
     "Texto",
     "A agenda de consultas de janeiro está aberta. Dá para consultar agora, fazer os exames e operar depois do verão.",
-    "Com foto do Dr., feita na gravação de 17/12."
+    "Com foto do Dr., feita na gravação de 18/12."
    ],
    [
     "Enquete",
@@ -879,7 +880,7 @@ const PLANO = [
   "tema": "Blefaroplastia",
   "titulo": "Pálpebra de cima e de baixo: qual é a diferença",
   "foco": "Explicar o que a cirurgia trata em cada pálpebra.",
-  "base": "O vídeo de 18/12 fala da pálpebra de cima e o de 29/12, da bolsa na de baixo. Este post compara as duas.",
+  "base": "O vídeo de 22/12 fala da pálpebra de cima e o de 29/12, da bolsa na de baixo. Este post compara as duas.",
   "telas": [
    [
     "Capa",
@@ -907,7 +908,7 @@ const PLANO = [
    ]
   ],
   "legenda": "Na pálpebra de cima, a cirurgia tira a pele que sobra. Na de baixo, trata a bolsa, que costuma ser gordura.\n\nToda cirurgia tem riscos, e eles são conversados na consulta.",
-  "producao": "Carrossel de 6 telas. Usar os desenhos feitos para os vídeos de 18/12 e 29/12.",
+  "producao": "Carrossel de 6 telas. Usar os desenhos feitos para os vídeos de 22/12 e 29/12.",
   "confirmar": "Dr. Roberto confere a diferença entre as duas cirurgias.",
   "tags": "#blefaroplastia #blefaroplastiainferior #palpebracaida #bolsanosolhos"
  },
@@ -1115,7 +1116,7 @@ const PLANO = [
    ]
   ],
   "legenda": "Com o olho aberto, a própria dobra cobre boa parte da cicatriz da pálpebra de cima. Cada pele cicatriza de um jeito.\n\nSol e cigarro atrapalham. Siga a orientação do seu médico e vá aos retornos.",
-  "producao": "Uma imagem, com o desenho do olho do vídeo de 18/12 e a linha da cicatriz marcada na dobra.",
+  "producao": "Uma imagem, com o desenho do olho do vídeo de 22/12 e a linha da cicatriz marcada na dobra.",
   "confirmar": "Dr. Roberto confere o que é dito sobre a cicatriz.",
   "tags": "#blefaroplastia #cicatrizblefaroplastia #cirurgiadepalpebra #palpebracaida"
  },
@@ -1334,7 +1335,7 @@ const PLANO = [
    "Sirlei na recepção com o celular, sem mostrar conversa na tela."
   ],
   "edicao": [
-   "Desenho do olho na cena 2, o mesmo do vídeo de 18/12, com a pálpebra de baixo incluída.",
+   "Desenho do olho na cena 2, o mesmo do vídeo de 22/12, com a pálpebra de baixo incluída.",
    "Não mostrar nenhum valor na tela nem conversa de paciente."
   ],
   "usos": [
@@ -1414,7 +1415,7 @@ function lista(){
  $('#lista').innerHTML=MESES.map(m=>{const l=vis.filter(([v])=>v.d.startsWith(m));return l.length?`<h3 class="mes">${nomeMes(m)}</h3>`+l.map(([v,i])=>`<button class="linha ${i===sel?'sel':''}" data-i="${i}"><span class="q">${br(v.d)} ${SEM[dt(v.d).getDay()].slice(0,3)}</span><span class="t">${rotulo(v)}</span><span class="a">${esc(v.tema)}</span><span class="n">${esc(v.titulo)}</span></button>`).join(''):''}).join('');
  $('#lista').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>abrir(+b.dataset.i));
 }
-const FOTOS={'17/12':'Dr. no consultório e à mesa; consultório vazio. Para os stories de 28/12 e 04/01, o post de 30/12 e o de 12/01.','04/01':'Dr. na sala, Sirlei na recepção, recepção sem pacientes, fachada e bastidores da gravação. Para os stories de 07, 14, 25 e 28/01 e o post de 27/01.'};
+const FOTOS={'18/12':'Dr. no consultório e à mesa, consultório vazio e bastidores da gravação. Para os stories de 21/12, 28/12 e 04/01, o post de 30/12 e o de 12/01.','04/01':'Dr. na sala, Sirlei na recepção, recepção sem pacientes, fachada e bastidores da gravação. Para os stories de 07, 14, 25 e 28/01 e o post de 27/01.'};
 function gravacoes(){const g={};PLANO.filter(v=>v.gravar).forEach(v=>(g[v.gravar]??=[]).push(v));
  $('#grav').innerHTML=Object.entries(g).map(([d,l])=>`<li><b>Até ${d}: ${l.length} vídeos.</b> ${l.map(v=>`${esc(v.titulo)} (${br(v.d)})`).join('; ')}.</li><li><b>Fotos no mesmo dia.</b> ${FOTOS[d]}</li>`).join('')}
 function abrir(i){sel=i;mes=PLANO[i].d.slice(0,7);if(!passa(PLANO[i])){fTipo='Todos';fTema='Todos'}history.replaceState(null,'','#'+PLANO[i].d);tudo();$('#detalhe').scrollIntoView()}
