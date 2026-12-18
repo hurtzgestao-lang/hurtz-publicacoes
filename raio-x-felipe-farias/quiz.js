@@ -36,10 +36,10 @@ const logo = tam => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fil
 
 /* ---------- Textos e opções ---------- */
 const TITULOS = {
-  1: "As regras do crédito PJ mudaram em 2026. Antes de pedir crédito, descubra o que os bancos veem quando digitam o seu CNPJ.",
-  2: "Descubra quanto crédito seu CNPJ sustenta antes de pedir e levar um não.",
-  3: "Seu CNPJ pode estar sendo negado automaticamente, e ninguém te avisou.",
-  4: "CNPJ sem restrição e crédito negado. O motivo costuma estar no SCR, no rating ou nos documentos da empresa. Descubra qual é o seu antes do próximo pedido."
+  1: ["Descubra o que o banco vê", "quando digita o seu CNPJ."],
+  2: ["Descubra quanto crédito seu CNPJ sustenta", "antes de levar um não."],
+  3: ["Seu CNPJ pode estar sendo negado automaticamente,", "e ninguém te avisou."],
+  4: ["CNPJ sem restrição e crédito negado.", "O motivo costuma estar no SCR, no rating ou nos documentos."]
 };
 const CHIPS = ["Pronampe", "FGI", "FINAME/BNDES", "FNE", "Fomento estadual", "Linhas cooperativas"];
 const FATURAMENTOS = ["Até R$ 10 mil/mês", "R$ 10 mil a R$ 30 mil/mês", "R$ 30 mil a R$ 80 mil/mês", "R$ 80 mil a R$ 200 mil/mês", "R$ 200 mil a R$ 400 mil/mês", "Acima de R$ 400 mil/mês"];
@@ -88,30 +88,53 @@ const mei = () => estado.empresa?.mei === true;
 /* ---------- Abertura ---------- */
 function abertura() {
   const h = new URLSearchParams(location.search).get("h");
-  const item = t => `<li class="flex items-start gap-2 text-left">${icone("certo", 18, "color:var(--navy)", "mt-0.5 shrink-0")}<span>${t}</span></li>`;
-  const quadro = CONFIG.video
-    ? `<iframe src="${esc(CONFIG.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="absolute inset-0 w-full h-full border-0" title="Vídeo do especialista"></iframe>`
-    : `<img src="${BASE}/felipe.webp" width="720" height="1280" alt="Felipe Farias" fetchpriority="high" class="absolute inset-0 w-full h-full" style="object-fit:cover;object-position:50% 40%;background:var(--navy-deep)">`;
-  app.innerHTML = `<div class="min-h-screen bg-background">
-    <header class="border-b border-hairline bg-card"><div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-center gap-2">
-      <div class="w-8 h-8 rounded-md flex items-center justify-center text-primary-foreground" style="background:var(--navy-deep)">${logo(16)}</div>
-      <div><div class="text-[13px] font-semibold text-foreground leading-tight">Pré-Análise de Aprovação gratuita</div></div>
-    </div></header>
-    <main class="max-w-3xl mx-auto px-4 pt-8 pb-24 md:pt-14 text-center">
-      <h1 class="text-[26px] md:text-[38px] leading-[1.15] font-semibold text-foreground tracking-tight text-center">${TITULOS[h] || TITULOS[1]}</h1>
-      <div class="mt-6"><div class="relative mx-auto w-full max-w-[220px] sm:max-w-[260px] md:max-w-[300px] rounded-2xl overflow-hidden bg-transparent my-3 sm:my-4" style="aspect-ratio:9 / 16;max-height:48vh">${quadro}</div></div>
-      <div class="mt-8"><div class="space-y-2"><div class="label-caps text-center">Perfil:</div><div class="flex flex-wrap gap-1.5 justify-center">${CHIPS.map(c => `<span class="text-[12px] px-2.5 py-1 rounded-full border bg-card text-foreground" style="border-color:var(--navy);color:var(--navy-deep)">${c}</span>`).join("")}</div></div></div>
-      <div class="mt-8">
-        <button data-iniciar class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg text-primary-foreground font-semibold text-[15px] shadow-sm transition hover:opacity-95" style="background:var(--navy)">INICIAR MINHA PRÉ-ANÁLISE GRATUITA${icone("seta", 18)}</button>
-        <p class="mt-3 text-[13px] text-muted-foreground flex flex-wrap justify-center items-center gap-x-3 gap-y-1"><span class="inline-flex items-center gap-1">${icone("relogio", 12)} Leva 2 minutos</span><span class="inline-flex items-center gap-1">${icone("certo", 12, "color:var(--sem-green)")} Resultado na hora</span></p>
-      </div>
-      <div class="mt-12 rounded-xl border border-hairline bg-card p-5 md:p-6"><div class="label-caps mb-3 text-left">O que você vai descobrir</div><ul class="space-y-3 text-[14px] text-foreground">
-        ${item("O que o registro público mostra do seu CNPJ: situação, data de abertura e porte")}${item("Quais linhas de crédito combinam com o perfil que você declarou")}${item("O que pode travar sua aprovação hoje: SCR, rating, documentos ou protestos")}${item("O que resolver antes de levar o pedido ao banco")}
-      </ul></div>
-      <div class="mt-4 rounded-xl border border-hairline bg-card p-5 md:p-6 text-left"><div class="label-caps mb-2">Para quem é</div><p class="text-[14px] text-foreground leading-relaxed">Empresas com CNPJ ativo que querem crédito para giro, expansão, máquinas ou para trocar uma dívida cara. MEI e empresas que faturam até R$ 10 mil por mês recebem uma orientação separada no final.</p></div>
-      <p class="mt-6 text-[12px] text-muted-foreground">Pré-análise informativa. Não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p>
-    </main></div>`;
-  app.querySelector("[data-iniciar]").onclick = () => { guarda("pa_iniciada", "1"); navegar("/pre-analise"); };
+  const [t1, t2] = TITULOS[h] || TITULOS[1];
+  const botao = (cls = "") => `<button data-iniciar class="fx-botao ${cls}">INICIAR MINHA PRÉ-ANÁLISE GRATUITA${icone("seta", 20)}</button>`;
+  const video = CONFIG.video ? `<div class="fx-video"><iframe src="${esc(CONFIG.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo do especialista"></iframe></div>` : "";
+  const PARA = [
+    ["CNPJ ativo", "O Pronampe exige 12 meses de CNPJ. Com menos tempo, a análise mostra o que já dá para pedir."],
+    ["Faturamento acima de R$ 10 mil por mês", "Abaixo disso, você recebe uma orientação separada no final."],
+    ["Microempresa, pequena ou média empresa", "MEI recebe uma orientação separada no final."],
+    ["Precisa de crédito agora", "Para capital de giro, expansão, máquinas ou para trocar uma dívida cara."]
+  ];
+  const DESCOBRE = [
+    ["O que o registro público mostra do seu CNPJ", "Situação, data de abertura e porte, lidos na hora."],
+    ["Quais linhas combinam com o seu perfil", "Pronampe, FGI, BNDES, FNE e linhas do seu estado, cruzadas com as suas respostas."],
+    ["O que pode travar a aprovação", "SCR, rating bancário, documentos e protestos."],
+    ["O que resolver antes do pedido", "Para chegar ao banco com o pedido pronto, sem gastar uma negativa."]
+  ];
+  app.innerHTML = `<div class="fx">
+    <header class="fx-topo"><div class="fx-marca"><span class="fx-logo">${logo(18)}</span><span>Felipe Farias<small>Análise de crédito empresarial</small></span></div></header>
+    <section class="fx-hero">
+      <div class="fx-selo"><span class="fx-ponto"></span>PRÉ-ANÁLISE GRATUITA DE CRÉDITO PJ</div>
+      <div class="fx-chips">${CHIPS.map(c => `<span>${c}</span>`).join("")}</div>
+      <h1 class="fx-titulo">${t1} <em>${t2}</em></h1>
+      <p class="fx-sub">Antes do faturamento, o banco lê o SCR, o rating bancário e os documentos da empresa. Em 2 minutos você vê o que pode travar o seu pedido nesses pontos.</p>
+      ${video}
+      ${botao()}
+      <div class="fx-garantias"><span>${icone("relogio", 16)} Leva 2 minutos</span><span>${icone("certo", 16)} Resultado na hora</span><span>${icone("cadeado", 16)} Sem custo</span></div>
+      <div class="fx-numeros"><div><b>13</b><span>pontos verificados</span></div><div><b>2 min</b><span>para responder</span></div><div><b>R$ 0</b><span>custo da pré-análise</span></div></div>
+    </section>
+    <section class="fx-faixa"><div class="fx-bloco">
+      <div class="fx-rotulo">Para quem é</div>
+      <h2 class="fx-h2">A pré-análise é para você se:</h2>
+      <div class="fx-grade">${PARA.map(([a, b]) => `<div class="fx-cartao"><span class="fx-check">${icone("certo", 16)}</span><div><b>${a}</b><p>${b}</p></div></div>`).join("")}</div>
+    </div></section>
+    <section class="fx-bloco">
+      <div class="fx-rotulo">O que você vai descobrir</div>
+      <h2 class="fx-h2">A pré-análise mostra o que o banco vê antes de você chegar lá.</h2>
+      <ol class="fx-passos">${DESCOBRE.map(([a, b], i) => `<li><span class="fx-num">0${i + 1}</span><div><b>${a}</b><p>${b}</p></div></li>`).join("")}</ol>
+      ${botao("fx-botao-meio")}
+    </section>
+    <section class="fx-final"><div class="fx-bloco">
+      <div class="fx-rotulo fx-rotulo-claro">Próximo passo</div>
+      <h2 class="fx-h2">Análise primeiro. Pedido depois.</h2>
+      <p>Quem chega ao banco sabendo o que está no SCR e no rating escolhe a linha certa e corrige o que trava antes de pedir.</p>
+      ${botao("fx-botao-branco")}
+    </div></section>
+    <footer class="fx-rodape">Felipe Farias · Análise de crédito<br>Pré-análise informativa. Não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.<br><a href="${BASE}/privacidade">Política de privacidade</a></footer>
+  </div>`;
+  app.querySelectorAll("[data-iniciar]").forEach(b => b.onclick = () => { guarda("pa_iniciada", "1"); navegar("/pre-analise"); });
 }
 
 function privacidade() {
@@ -403,26 +426,26 @@ const titulo = (ic, t, margem = "mb-2") => `<div class="flex items-center gap-2 
 const hoje = () => new Date().toLocaleDateString("pt-BR");
 
 function cabecalho(nome, detalhe) {
-  return `<div class="rounded-xl overflow-hidden text-primary-foreground" style="background:var(--navy-deep)"><div class="px-5 pt-5 pb-4"><div class="label-caps opacity-80" style="color:var(--navy-soft)">Pré-Análise de Aprovação</div><h1 class="mt-1 text-xl font-semibold leading-tight">${esc(nome)}</h1>${detalhe ? `<div class="text-[13px] opacity-90 mt-0.5">${detalhe}</div>` : ""}<div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[12px]"><span class="opacity-80">Emitido em ${hoje()}</span>${id ? `<span class="tabular-nums opacity-90">Protocolo ${protocolo()}</span>` : ""}</div></div></div>`;
+  return `<div class="rounded-xl overflow-hidden text-primary-foreground" style="background:var(--navy-deep)"><div class="px-5 pt-5 pb-4"><div class="label-caps opacity-80" style="color:var(--navy-ink)">Pré-Análise de Aprovação</div><h1 class="mt-1 text-xl font-semibold leading-tight">${esc(nome)}</h1>${detalhe ? `<div class="text-[13px] opacity-90 mt-0.5">${detalhe}</div>` : ""}<div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[12px]"><span class="opacity-80">Emitido em ${hoje()}</span>${id ? `<span class="tabular-nums opacity-90">Protocolo ${protocolo()}</span>` : ""}</div></div></div>`;
 }
 const faixaAviso = t => `<div class="rounded-lg border border-hairline p-3 text-[12px] flex items-start gap-2" style="background:var(--muted)">${icone("info", 14, "color:var(--sem-yellow)", "mt-0.5")}<span class="text-muted-foreground">${t}</span></div>`;
 
 function blocoLeitura({ ok, travadas }) {
   const n = ok.length, um = n === 1;
   const selo = (ic, cor, q, t) => `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-hairline bg-card">${icone(ic, 12, `color:var(${cor})`)}<span class="tabular-nums">${q}</span> ${t}</span>`;
-  return `<section class="rounded-xl border p-5" style="border-color:var(--navy-soft);background:var(--navy-soft)"><div class="flex items-center gap-2 mb-2">${icone("escudo", 16, "color:var(--navy)")}<h2 class="label-caps" style="color:var(--navy-deep)">Leitura preliminar da sua rota</h2></div><h3 class="text-[17px] md:text-[18px] font-semibold leading-snug" style="color:var(--navy-deep)"><span style="color:var(--sem-green)">✔</span> Identificamos <span class="tabular-nums">${n}</span> ${um ? "linha" : "linhas"} de crédito ${um ? "compatível" : "compatíveis"} com o seu perfil declarado</h3><p class="mt-2 text-[13px] text-foreground/80">A probabilidade existe. Os pontos marcados abaixo precisam ser confirmados na leitura completa antes de qualquer pedido.</p>${n || travadas.length ? `<div class="mt-3 flex flex-wrap gap-2 text-[12px]">${n ? selo("info", "--sem-yellow", n, "a confirmar em birô") : ""}${travadas.length ? selo("alerta", "--navy", travadas.length, "destravável(is) no seu perfil") : ""}</div>` : ""}</section>`;
+  return `<section class="rounded-xl border p-5" style="border-color:var(--navy-soft);background:var(--navy-soft)"><div class="flex items-center gap-2 mb-2">${icone("escudo", 16, "color:var(--navy)")}<h2 class="label-caps" style="color:var(--navy-ink)">Leitura preliminar da sua rota</h2></div><h3 class="text-[17px] md:text-[18px] font-semibold leading-snug" style="color:var(--navy-ink)"><span style="color:var(--sem-green)">✔</span> Identificamos <span class="tabular-nums">${n}</span> ${um ? "linha" : "linhas"} de crédito ${um ? "compatível" : "compatíveis"} com o seu perfil declarado</h3><p class="mt-2 text-[13px] text-foreground/80">A probabilidade existe. Os pontos marcados abaixo precisam ser confirmados na leitura completa antes de qualquer pedido.</p>${n || travadas.length ? `<div class="mt-3 flex flex-wrap gap-2 text-[12px]">${n ? selo("info", "--sem-yellow", n, "a confirmar em birô") : ""}${travadas.length ? selo("alerta", "--navy", travadas.length, "destravável(is) no seu perfil") : ""}</div>` : ""}</section>`;
 }
 
 function blocoNivel() {
   const n = nivel(), [cor, q] = { estruturado: ["var(--sem-green)", .9], "em construção": ["var(--sem-yellow)", .6], inicial: ["var(--navy)", .3] }[n];
   const volta = Math.PI * 70, ang = -Math.PI + q * Math.PI, letra = "font-size:9px;letter-spacing:1px;fill:var(--muted-foreground)";
-  return `<section class="${CARTAO}">${titulo("medidor", "Prontidão do CNPJ")}<div class="flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--navy-deep)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--navy-deep)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô.</p></div></div></section>`;
+  return `<section class="${CARTAO}">${titulo("medidor", "Prontidão do CNPJ")}<div class="fx-nivel flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--foreground)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô.</p></div></div></section>`;
 }
 
 function blocoPorte() {
   const n = FATURAMENTOS.indexOf(estado.r.faturamento), v = estado.r.valor_buscado;
   const curto = f => f.replace("R$ ", "").replace("/mês", "").replace("Acima de ", "> ").replace("Até ", "≤ ");
-  return `<section class="${CARTAO}">${titulo("regua", "Régua de porte", "mb-3")}<div class="relative h-3 rounded-full overflow-hidden" style="background:linear-gradient(90deg, var(--sem-red), var(--sem-yellow) 50%, var(--sem-green))"></div><div class="relative h-6"><div class="absolute -top-1 -translate-x-1/2 flex flex-col items-center" style="left:${(n + .5) / 6 * 100}%"><div class="w-0.5 h-3" style="background:var(--navy-deep)"></div><div class="mt-0.5 label-caps tabular-nums" style="color:var(--navy-deep)">você</div></div></div><div class="grid grid-cols-6 gap-1 text-[10px] text-muted-foreground">${FATURAMENTOS.map((f, i) => `<div class="text-center leading-tight tabular-nums" style="font-weight:${i === n ? "600;color:var(--navy-deep)" : "400"}">${curto(f)}</div>`).join("")}</div>${v && v !== "Ainda não sei" ? `<div class="mt-4 rounded-md border border-hairline p-3 flex items-start gap-2" style="background:var(--navy-soft)">${icone("info", 14, "color:var(--navy)", "mt-0.5")}<div class="text-[12px] text-foreground">Valor buscado: <span class="font-semibold tabular-nums">${v}</span>. A leitura completa confirma se a faixa buscada é compatível com o porte lido do CNPJ.</div></div>` : ""}</section>`;
+  return `<section class="${CARTAO}">${titulo("regua", "Régua de porte", "mb-3")}<div class="relative h-3 rounded-full overflow-hidden" style="background:linear-gradient(90deg, var(--sem-red), var(--sem-yellow) 50%, var(--sem-green))"></div><div class="relative h-6"><div class="absolute -top-1 -translate-x-1/2 flex flex-col items-center" style="left:${(n + .5) / 6 * 100}%"><div class="w-0.5 h-3" style="background:var(--navy-deep)"></div><div class="mt-0.5 label-caps tabular-nums" style="color:var(--navy-ink)">você</div></div></div><div class="grid grid-cols-6 gap-1 text-[10px] text-muted-foreground">${FATURAMENTOS.map((f, i) => `<div class="text-center leading-tight tabular-nums" style="font-weight:${i === n ? "600;color:var(--navy-ink)" : "400"}">${curto(f)}</div>`).join("")}</div>${v && v !== "Ainda não sei" ? `<div class="mt-4 rounded-md border border-hairline p-3 flex items-start gap-2" style="background:var(--navy-soft)">${icone("info", 14, "color:var(--navy)", "mt-0.5")}<div class="text-[12px] text-foreground">Valor buscado: <span class="font-semibold tabular-nums">${v}</span>. A leitura completa confirma se a faixa buscada é compatível com o porte lido do CNPJ.</div></div>` : ""}</section>`;
 }
 
 /* Pontos que podem travar a aprovação, tirados das respostas. */
@@ -446,9 +469,9 @@ function travas() {
 }
 function blocoTravas() {
   const t = travas();
-  return `<section class="${CARTAO}">${titulo("alerta", t.length ? `${t.length} ${t.length === 1 ? "ponto pode" : "pontos podem"} travar sua aprovação hoje` : "Nenhum ponto de trava nas suas respostas")}${t.length ? `<ul class="mt-1 space-y-2 text-[13.5px] text-foreground">${t.map(x => `<li class="flex items-start gap-2">${icone("triangulo", 14, "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${x}</span></li>`).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A leitura completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A leitura completa confirma SCR, rating e protestos antes do pedido.</p>`}</section>`;
+  return `<section class="${CARTAO}">${titulo("alerta", t.length ? `${t.length} ${t.length === 1 ? "ponto pode" : "pontos podem"} travar sua aprovação hoje` : "Nenhum ponto de trava nas suas respostas")}${t.length ? `<ul class="mt-1 space-y-2 text-[15px] text-foreground">${t.map(x => `<li class="flex items-start gap-2">${icone("triangulo", 14, "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${x}</span></li>`).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A leitura completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A leitura completa confirma SCR, rating e protestos antes do pedido.</p>`}</section>`;
 }
-const blocoProximo = () => `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a leitura completa com o Felipe")}<ol class="mt-1 space-y-1.5 text-[13.5px] text-foreground list-decimal pl-5"><li>Consulta do SCR, do rating e dos protestos da empresa.</li><li>As linhas cifradas do mapa, com valor e condição de cada uma.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
+const blocoProximo = () => `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a leitura completa com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do rating e dos protestos da empresa.</li><li>As linhas cifradas do mapa, com valor e condição de cada uma.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
 
 const blocoParcial = () => `<section class="${CARTAO}">${titulo("subida", "Sua Rota de Crédito (parcial)", "mb-1")}<p class="text-[13px] text-muted-foreground">Uma linha compatível foi liberada abaixo, no Mapa. As demais camadas permanecem cifradas até a leitura completa do CNPJ com birô oficial.</p></section>`;
 
@@ -459,7 +482,7 @@ function blocoMapa({ ok, travadas }) {
   return `<section class="${CARTAO}">${titulo("mapa", "Mapa de linhas em camadas", "mb-1")}<p class="text-[12px] text-muted-foreground mb-4">Uma linha revelada. As demais permanecem cifradas até a leitura oficial.</p>
     <div class="mb-4">${camada("--sem-green", "Camada 1 · Compatíveis", ok.length)}${ok.length ? revelada(ok[0]) : `<div class="text-[13px] text-muted-foreground rounded-lg border border-hairline p-3 bg-card">Nenhuma linha classificada como compatível pelas suas declarações. A leitura oficial pode reclassificar as condicionais.</div>`}${ok.length > 1 ? `<div class="mt-2 space-y-2">${cifrada.repeat(ok.length - 1)}</div>` : ""}</div>
     <div class="mb-4">${camada("--sem-yellow", "Camada 2 · A confirmar em birô", ok.length)}${ok.length ? `<p class="text-[12px] text-muted-foreground mb-2">As linhas acima passam por checagem oficial de SCR, protestos e pendências antes do pedido. Muitos empresários acham que têm restrição quando não têm, ou o contrário.</p><div class="space-y-2">${cifrada.repeat(ok.length)}</div>` : `<div class="text-[13px] text-muted-foreground">Nenhuma linha aguardando confirmação de birô.</div>`}</div>
-    <div>${camada("--navy", "Camada 3 · Destraváveis no seu perfil", travadas.length)}${travadas.length ? `<ul class="text-[13px] text-foreground space-y-1.5">${travadas.map(l => `<li><button type="button" class="w-full text-left flex items-start justify-between gap-3 rounded-md px-2 py-2 border border-hairline bg-card hover:bg-muted/40 focus:outline-none focus:ring-2" style="--tw-ring-color:var(--navy-soft)"><span class="flex items-start gap-2 min-w-0">${icone("cadeado", 14, "color:var(--navy)", "mt-0.5 flex-none")}<span class="text-foreground truncate">${l.nome}</span></span><span class="label-caps text-muted-foreground flex-none">requisito: ${l.motivo}</span></button></li>`).join("")}</ul>` : `<div class="text-[13px] text-muted-foreground">Nenhum ponto a destravar no seu perfil declarado.</div>`}</div></section>`;
+    <div>${camada("--navy", "Camada 3 · Destraváveis no seu perfil", travadas.length)}${travadas.length ? `<ul class="text-[13px] text-foreground space-y-1.5">${travadas.map(l => `<li><button type="button" class="w-full text-left flex flex-col items-start gap-1 rounded-md px-2 py-2 border border-hairline bg-card hover:bg-muted/40 focus:outline-none focus:ring-2" style="--tw-ring-color:var(--navy-ink)"><span class="flex items-start gap-2 min-w-0">${icone("cadeado", 14, "color:var(--navy)", "mt-0.5 flex-none")}<span class="text-foreground">${l.nome}</span></span><span class="label-caps text-muted-foreground flex-none">requisito: ${l.motivo}</span></button></li>`).join("")}</ul>` : `<div class="text-[13px] text-muted-foreground">Nenhum ponto a destravar no seu perfil declarado.</div>`}</div></section>`;
 }
 
 const ESTADOS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");

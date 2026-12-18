@@ -1,0 +1,99 @@
+/* Tema escuro do Felipe Farias: 60% preto, 30% azul, 10% branco.
+   Carregado depois do estilo.css: as variáveis aqui substituem as de lá. */
+:root {
+  --background: #07080b; --surface: #07080b;
+  --card: #10131a; --card-foreground: #f3f5f9; --popover: #10131a; --popover-foreground: #f3f5f9;
+  --foreground: #f3f5f9;
+  --muted: #161b24; --muted-foreground: #9aa5b8;
+  --border: #242b38; --hairline: #242b38; --input: #2c3545;
+  --navy: #2563ff; --primary: #2563ff; --ring: #2563ff; --primary-foreground: #ffffff;
+  --navy-deep: #0c1832; --navy-soft: #122649; --navy-ink: #a9c3ff;
+  --accent: #122649; --accent-foreground: #a9c3ff; --secondary: #161b24; --secondary-foreground: #dbe4f5;
+  --gold: #2563ff; --gold-soft: #122649;
+  --sem-green: #5bd98b; --sem-yellow: #f3c64b; --sem-red: #ff6b5b;
+  --default-font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--background); color: var(--foreground); font-family: var(--default-font-family); }
+
+/* Quiz, resultado e telas de contato: letras maiores */
+[data-tela] h1 { font-size: 25px !important; line-height: 1.25 !important; font-weight: 800 !important; letter-spacing: -.01em; }
+[data-op] { font-size: 17px; padding: 18px !important; border-radius: 14px !important; min-height: 62px; }
+[data-tela] .text-\[15px\] { font-size: 16.5px; }
+[data-tela] .text-\[13px\] { font-size: 15px; }
+[data-tela] .text-\[12px\] { font-size: 13.5px; }
+[data-tela] section h2.text-\[15px\] { font-size: 18px; font-weight: 700; }
+[data-tela] input { font-size: 18px !important; }
+[data-tela] button.w-full, [data-tela] a[data-whats] { font-size: 17px; min-height: 58px; border-radius: 14px !important; }
+@media (min-width: 768px) {
+  [data-tela] h1 { font-size: 32px !important; }
+  [data-op] { font-size: 18px; }
+}
+.fx-lista-num { list-style: decimal; padding-left: 1.25rem; }
+
+/* Abertura */
+.fx { min-height: 100vh; background: var(--background); color: var(--foreground); }
+.fx b { font-weight: 700; }
+.fx-topo { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; padding: 14px 16px; background: rgba(7, 8, 11, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline); }
+.fx-marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+.fx-marca small { display: block; font-weight: 500; font-size: 12px; color: var(--muted-foreground); }
+.fx-logo { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.fx-hero { max-width: 880px; margin: 0 auto; padding: 36px 20px 48px; text-align: center; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(37, 99, 255, .22), transparent 70%); }
+.fx-selo { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid #2a3a5e; background: #0d1426; color: var(--navy-ink); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+.fx-ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 4px rgba(37, 99, 255, .25); }
+.fx-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.fx-chips span { padding: 6px 12px; border-radius: 999px; border: 1px solid #2c3d63; color: #dbe5fb; font-size: 13px; font-weight: 600; }
+.fx-titulo { margin: 24px auto 0; max-width: 820px; font-size: 40px; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; color: #fff; }
+.fx-titulo em { font-style: normal; color: #4d84ff; }
+.fx-sub { margin: 20px auto 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #b4bfd1; }
+.fx-video { position: relative; margin: 28px auto 0; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; }
+.fx-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.fx-botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 520px; margin-top: 30px; padding: 22px 26px; border-radius: 16px; background: var(--navy); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: .01em; text-wrap: balance; line-height: 1.3; box-shadow: 0 14px 40px -10px rgba(37, 99, 255, .7); transition: transform .15s, box-shadow .15s; }
+.fx-botao:hover { transform: translateY(-2px); box-shadow: 0 18px 46px -10px rgba(37, 99, 255, .85); }
+.fx-botao:focus-visible { outline: 3px solid #a9c3ff; outline-offset: 3px; }
+.fx-garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 16px; font-size: 14.5px; color: #b4bfd1; }
+.fx-garantias span { display: inline-flex; align-items: center; gap: 6px; }
+.fx-garantias svg { color: var(--sem-green); }
+.fx-numeros { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 620px; margin: 36px auto 0; border: 1px solid var(--hairline); border-radius: 18px; background: var(--card); }
+.fx-numeros div { padding: 16px 8px; }
+.fx-numeros div + div { border-left: 1px solid var(--hairline); }
+.fx-numeros b { display: block; font-size: 26px; font-weight: 800; color: #4d84ff; }
+.fx-numeros span { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); }
+.fx-faixa { background: #0b0d12; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.fx-bloco { max-width: 880px; margin: 0 auto; padding: 52px 20px; }
+.fx-rotulo { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #4d84ff; }
+.fx-rotulo::after { content: ""; display: block; width: 32px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--navy); }
+.fx-h2 { margin-top: 14px; font-size: 32px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.fx-grade { display: grid; gap: 12px; margin-top: 26px; }
+.fx-cartao { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 16px; border: 1px solid var(--hairline); background: var(--card); }
+.fx-cartao b, .fx-passos b { font-size: 17.5px; color: #fff; }
+.fx-cartao p, .fx-passos p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: #a7b2c5; }
+.fx-check { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #122649; color: #7fa6ff; }
+.fx-passos { display: grid; gap: 22px; margin-top: 28px; }
+.fx-passos li { display: flex; gap: 16px; align-items: flex-start; }
+.fx-num { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800; font-size: 16px; }
+.fx-botao-meio { margin-top: 34px; }
+.fx-final { text-align: center; background: linear-gradient(160deg, #1d4ed8, #2563ff 45%, #1a3fb8); }
+.fx-final .fx-rotulo-claro { color: #dbe6ff; }
+.fx-final .fx-rotulo-claro::after { margin-left: auto; margin-right: auto; background: #fff; }
+.fx-final .fx-h2 { font-size: 38px; }
+.fx-final p { margin: 16px auto 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #e3ebff; }
+.fx-botao-branco { background: #fff; color: #1640c4; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .5); }
+.fx-botao-branco:hover { box-shadow: 0 18px 46px -12px rgba(0, 0, 0, .6); }
+.fx-rodape { padding: 28px 20px 40px; text-align: center; font-size: 13px; line-height: 1.7; color: #7d889b; }
+.fx-rodape a { text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 768px) {
+  .fx-hero { padding: 64px 24px 72px; }
+  .fx-titulo { font-size: 64px; }
+  .fx-sub { font-size: 20px; }
+  .fx-botao { width: auto; padding: 22px 40px; }
+  .fx-grade { grid-template-columns: 1fr 1fr; }
+  .fx-h2 { font-size: 44px; }
+  .fx-final .fx-h2 { font-size: 52px; }
+  .fx-bloco { padding: 80px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-botao, .fx-botao:hover { transition: none; transform: none; } }
+
+/* Medidor da Prontidão: rótulos sem sobrepor e texto embaixo no celular */
+.fx-nivel svg text { display: none; }
+@media (max-width: 480px) { .fx-nivel { flex-direction: column; align-items: flex-start; gap: 8px; } .fx-nivel svg { width: 180px; height: 100px; } }
