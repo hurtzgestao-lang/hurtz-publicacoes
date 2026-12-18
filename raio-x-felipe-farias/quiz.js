@@ -108,7 +108,7 @@ function abertura() {
     <section class="fx-hero">
       <div class="fx-selo"><span class="fx-ponto"></span>PRÉ-ANÁLISE GRATUITA DE CRÉDITO PJ</div>
       <div class="fx-chips">${CHIPS.map(c => `<span>${c}</span>`).join("")}</div>
-      <h1 class="fx-titulo">${t1} <em>${t2}</em></h1>
+      <h1 class="fx-titulo${(t1 + t2).length > 80 ? " fx-longo" : ""}">${t1} <em>${t2}</em></h1>
       <p class="fx-sub">Antes do faturamento, o banco lê o SCR, o rating bancário e os documentos da empresa. Em 2 minutos você vê o que pode travar o seu pedido nesses pontos.</p>
       ${video}
       ${botao()}
