@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#181614">
+<title>Método Hurtz de Atendimento</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+.logo {
+  width:104px; aspect-ratio: 731 / 193; max-width: 100%; background: #F5F2EC;
+  -webkit-mask: url("data:image/png;base64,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") center / contain no-repeat;
+  mask: url("data:image/png;base64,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") center / contain no-repeat;
+}
+:root{--bg:#F5F2EC;--sf:#fff;--fg:#181614;--mu:#3D3A36;--sub:#77726A;--ln:#E8E4DC;--ac:#C06018;--acs:#F9EDE3;--ink:#73380D;--lt:#E2A87A;--ok:#1A7A4A;--oks:#E7F2EC;--bad:#B52A2A;--bads:#F7E6E3;--wa:#EFEAE2;--out:#D9FDD3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#3a2414 0,#181614 55%);color:#F5F2EC;padding:28px 0 40px;overflow:hidden}
+.hero .logo{width:104px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);font-weight:800;margin:28px 0 12px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--lt)}
+.hero p.lead{font-size:18px;color:#D3CDC3;max-width:640px;margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ac);color:#fff}.btn.pri:hover{background:#974A12}
+.btn.sec{background:rgba(255,255,255,.08);color:#F5F2EC;border:1px solid rgba(255,255,255,.18)}
+.maparea{margin-top:34px}
+.hint{font-size:13px;color:#A39E95;margin:0 0 6px}
+svg.mapa{display:block;width:100%;height:auto;font-family:Inter,Arial,sans-serif}
+.ln{fill:none;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease forwards;animation-delay:var(--d)}
+.nd{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+.nd.go{cursor:pointer}.nd.go:hover rect{filter:brightness(1.15)}.nd.go:focus{outline:none}.nd.go:focus rect{stroke:#fff;stroke-width:3}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.tl{display:none;list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:rgba(226,168,122,.35)}
+.tl li{position:relative;padding:0 0 16px 54px;opacity:0;animation:up .5s ease forwards;animation-delay:var(--d)}
+.tl .n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-weight:800}
+.tl .n.dk{background:#F5F2EC;color:var(--fg)}
+.tl button{background:none;border:0;color:#F5F2EC;padding:0;text-align:left;font-weight:700;font-size:17px}
+.tl .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl .chips span{font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;color:#D3CDC3}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.top a{flex:none;text-decoration:none;color:var(--mu);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+nav.top a.on{background:var(--fg);color:#F5F2EC}
+
+section.s{padding:64px 0 8px}
+.sh{max-width:680px;margin-bottom:26px}.sh h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:8px 0 10px}.sh p{margin:0;color:var(--mu);font-size:17px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+
+/* método */
+.q4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.q{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.q:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(24,22,20,.35)}
+.q b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acs);color:var(--ac);font-size:18px}
+.q h3{font-size:19px;margin:14px 0 6px}.q p{margin:0;color:var(--sub);font-size:14px}
+.q:after{content:attr(data-n);position:absolute;right:-6px;bottom:-30px;font-size:110px;font-weight:800;color:var(--bg);z-index:0}
+.q>*{position:relative;z-index:1}
+.dados{margin-top:18px;background:var(--fg);color:#F5F2EC;border-radius:20px;padding:24px}
+.dados h3{font-size:20px;margin-bottom:4px}.dados .src{color:#A39E95;font-size:13px;margin:0 0 18px}
+.bar{margin:14px 0}.bar .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#D3CDC3}
+.bar .t{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:4px 0}
+.bar .f{height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .f.a{background:var(--lt)}.bar .f.b{background:#5E5850}
+.bar .k{display:flex;gap:10px;font-size:12.5px;color:#A39E95;align-items:center}.bar .k b{color:#F5F2EC;font-variant-numeric:tabular-nums;min-width:40px}
+.leg{display:flex;gap:18px;font-size:13px;color:#D3CDC3}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+/* passos */
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.stepper button{border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:var(--mu);transition:all .25s}
+.stepper button i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--sub);font-weight:800;transition:all .25s}
+.stepper button.on{border-color:var(--ac);color:var(--fg);box-shadow:0 8px 20px -14px var(--ac)}
+.stepper button.on i,.stepper button.done i{background:var(--ac);color:#fff}
+.prog{height:4px;background:var(--ln);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog div{height:100%;background:var(--ac);width:20%;transition:width .5s ease}
+.panel{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.info{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:26px}
+.anim{animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--acs);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.info h3{font-size:28px;font-weight:800;margin:12px 0 4px}
+.info h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:20px 0 8px}
+.info p{margin:0;color:var(--mu)}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:flex;gap:10px;margin:8px 0}
+.chk li:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--oks) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231A7A4A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+.erro{margin-top:20px;background:var(--bads);border-radius:14px;padding:12px 14px;display:flex;gap:10px;color:#6E1A1A}
+.erro b{flex:none}
+.navb{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.navb button{border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700}
+.navb button.nx{background:var(--fg);color:#F5F2EC;border-color:var(--fg)}
+.navb button:disabled{opacity:.35;cursor:default}
+
+/* phone */
+.phone{background:#111;border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px rgba(24,22,20,.55);max-width:380px;margin:0 auto;width:100%;position:sticky;top:80px}
+.scr{border-radius:30px;overflow:hidden;background:var(--wa)}
+.wtop{background:#008069;color:#fff;display:flex;gap:10px;align-items:center;padding:14px 14px 12px}
+.wtop .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700}
+.wtop b{display:block;font-size:15px}.wtop small{font-size:12px;opacity:.85}
+.wtop .rp{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}
+.chat{height:480px;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:16px 16px}
+.bb{max-width:86%;padding:7px 10px 8px;border-radius:10px;font-size:14.5px;line-height:1.4;position:relative;animation:bub .35s cubic-bezier(.2,1.3,.4,1);white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes bub{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.bb.p{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.bb.s{align-self:flex-end;background:var(--out);border-top-right-radius:2px;padding-right:34px}
+.bb .cp{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border:0;border-radius:7px;background:rgba(0,0,0,.06);display:grid;place-items:center;opacity:.65}
+.bb .cp:hover{opacity:1}.bb .cp svg{width:14px;height:14px}
+.bb.img{width:150px;height:110px;padding:0;overflow:hidden;background:#fff}
+.bb.img div{height:100%;background:linear-gradient(135deg,#d9cfc2,#bfb2a2);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.bb.doc{display:flex;gap:8px;align-items:center;background:#fff}.bb.doc span{width:30px;height:36px;border-radius:5px;background:#E54B4B;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.note{align-self:center;background:#FFF5C4;color:#5c4b00;font-size:12px;border-radius:8px;padding:4px 10px;margin:6px 0;animation:bub .35s}
+.typ{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typ.s{align-self:flex-end;background:var(--out)}
+.typ i{width:7px;height:7px;border-radius:50%;background:#9aa5ab;animation:dot 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.tk{background:var(--acs);color:var(--ink);border-radius:5px;padding:0 3px;font-weight:600;white-space:nowrap}
+.wbot{background:#F0F0F0;padding:8px;display:flex;gap:8px;align-items:center}.wbot div{flex:1;background:#fff;border-radius:99px;padding:9px 14px;color:#999;font-size:14px}.wbot span{width:38px;height:38px;border-radius:50%;background:#008069}
+
+/* imprevistos */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--mu);transition:all .2s}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.pane{display:none}.pane.on{display:block;animation:fade .4s ease}
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flip{perspective:1000px;height:210px;border:0;background:none;padding:0;text-align:left}
+.fi{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:18px;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.fa{background:var(--sf);border:1px solid var(--ln)}.fa small{color:var(--sub);font-weight:600}.fa h3{font-size:24px;margin-top:auto}.fa em{font-style:normal;color:var(--ac);font-size:13px;font-weight:700;margin-top:10px}
+.fb{background:var(--fg);color:#F5F2EC;transform:rotateY(180deg)}.fb small{color:var(--lt);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.fb p{margin:10px 0 0;font-size:16px}
+.fb .c2{margin-top:auto;align-self:flex-start;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.seq li{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.seq .when{font-weight:800;color:var(--ac)}.seq .msg{background:var(--out);border-radius:10px;padding:8px 12px}
+.seq button,.one button{border:0;background:var(--fg);color:#F5F2EC;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+.one{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.one .msg{background:var(--out);border-radius:10px;padding:10px 14px;margin:12px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pills span{background:var(--bads);color:#6E1A1A;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+
+/* teste */
+.quiz{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:28px;max-width:760px}
+.qtop{display:flex;justify-content:space-between;color:var(--sub);font-weight:600;font-size:14px}
+.qbar{height:6px;background:var(--ln);border-radius:9px;margin:10px 0 20px;overflow:hidden}.qbar div{height:100%;background:var(--ac);transition:width .4s}
+.quiz h3{font-size:22px;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--ln);background:var(--bg);border-radius:14px;padding:14px 16px;margin:10px 0;font-weight:600;transition:all .2s}
+.opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(4px)}
+.opt:disabled{color:var(--fg);cursor:default}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.no{border-color:var(--bad);background:var(--bads);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb2{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--acs);color:var(--ink);display:none}.fb2.on{display:block;animation:fade .3s}
+.qnext{margin-top:16px}
+.res{text-align:center;padding:10px 0}.res .big{font-size:64px;font-weight:800;color:var(--ac)}
+
+/* ficha */
+.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ficha label{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.ficha input{width:20px;height:20px;accent-color:var(--ok)}
+.ficha label:has(input:checked){background:var(--oks);border-color:var(--ok)}
+footer{margin-top:70px;background:var(--fg);color:#A39E95;padding:30px 0;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--fg);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px;transition:all .3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+.var{border:1px solid var(--ln);border-radius:12px;margin:8px 0;background:var(--bg)}
+.var summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.var summary:after{content:"+";color:var(--ac);font-weight:800;transition:transform .2s}.var[open] summary:after{transform:rotate(45deg)}
+.var summary::-webkit-details-marker{display:none}.var[open]{background:#fff}
+.vm{display:flex;gap:8px;align-items:flex-start;background:var(--out);border-radius:10px;padding:8px 10px;margin:0 10px 8px;animation:bub .3s}
+.vm span{flex:1}.cv{flex:none;width:28px;height:28px;border:0;border-radius:8px;background:rgba(0,0,0,.06);display:grid;place-items:center}.cv svg{width:14px;height:14px}
+.tline{list-style:none;margin:0;padding:0;position:relative}.tline:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--ln)}
+.tline li{position:relative;padding-left:64px;margin-bottom:16px}
+.tline .dt{position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:var(--fg);color:#F5F2EC;font-weight:800;display:grid;place-items:center;border:4px solid var(--bg)}
+.tc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}.tc h3{font-size:18px}.tc p{margin:4px 0 10px;color:var(--mu)}.tc .vm{margin:0}
+.lig{display:grid;gap:12px;max-width:760px}.ls{display:flex;gap:14px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.ls b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--acs);color:var(--ac);display:grid;place-items:center}.ls h3{font-size:17px}.ls p{margin:4px 0 0;color:var(--mu)}.say{font-style:italic;color:var(--fg)!important}
+.tom{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tom>div{border-radius:18px;padding:20px 22px}.tom ul{margin:10px 0 0;padding-left:20px}.tom li{margin:6px 0}
+.do{background:var(--oks);color:#0f4a2c}.dont{background:var(--bads);color:#6E1A1A}
+#rot{grid-template-columns:1fr 1fr}#rot label{align-items:flex-start}#rot label:has(input:checked) span{text-decoration:line-through;opacity:.6}
+@media(max-width:700px){.tom,#rot{grid-template-columns:1fr}.tline li{padding-left:56px}}
+@media(max-width:900px){.panel{grid-template-columns:1fr}.phone{position:static}.q4{grid-template-columns:1fr 1fr}.flips{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr 1fr}
+.stepper{display:flex;overflow-x:auto;scrollbar-width:none}.stepper button{flex:none}}
+@media(max-width:700px){svg.mapa{display:none}.tl{display:block}.hint{display:none}.flips{grid-template-columns:1fr}.flip{height:190px}
+.seq li{grid-template-columns:1fr}.chat{height:430px}.info{padding:20px}.info h3{font-size:24px}.stepper button span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}.nd,.tl li,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="logo" role="img" aria-label="Hurtz"></div>
+    <h1>Do primeiro <em>oi</em> ao sinal pago</h1>
+    <p class="lead">Método Hurtz de atendimento no WhatsApp. Serve para qualquer procedimento ou serviço: da primeira mensagem até o pós-atendimento.</p>
+    <div class="cta"><a class="btn pri" href="#metodo">Começar o estudo</a><a class="btn sec" href="#passos">Ir para as mensagens</a></div>
+    <div class="maparea"><p class="hint">Toque em um passo do mapa para abrir</p><svg class="mapa" viewBox="0 0 1000 600" role="img" aria-label="Mapa do atendimento em 5 passos"><path class="ln" pathLength="1" style="--len:1;--d:0.2s" d="M500,300 C395.0,300 395.0,100 290,100" stroke="#C06018" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:0.7s" d="M290,100 C195.0,100 195.0,78.0 100,78.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.7999999999999998s" d="M290,100 C195.0,100 195.0,122.0 100,122.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.38s" d="M500,300 C395.0,300 395.0,300 290,300" stroke="#C06018" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:0.8800000000000001s" d="M290,300 C195.0,300 195.0,278.0 100,278.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.9800000000000002s" d="M290,300 C195.0,300 195.0,322.0 100,322.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.56s" d="M500,300 C395.0,300 395.0,500 290,500" stroke="#C06018" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:1.06s" d="M290,500 C195.0,500 195.0,478.0 100,478.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.1600000000000001s" d="M290,500 C195.0,500 195.0,522.0 100,522.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.74s" d="M500,300 C605.0,300 605.0,100 710,100" stroke="#C06018" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:1.24s" d="M710,100 C805.0,100 805.0,78.0 900,78.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.34s" d="M710,100 C805.0,100 805.0,122.0 900,122.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:0.9199999999999999s" d="M500,300 C605.0,300 605.0,300 710,300" stroke="#C06018" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:1.42s" d="M710,300 C805.0,300 805.0,278.0 900,278.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.52s" d="M710,300 C805.0,300 805.0,322.0 900,322.0" stroke="#C06018" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.0999999999999999s" d="M500,300 C605.0,300 605.0,500 710,500" stroke="#F5F2EC" stroke-width="3"/><path class="ln" pathLength="1" style="--len:1;--d:1.5999999999999999s" d="M710,500 C805.0,500 805.0,456.0 900,456.0" stroke="#F5F2EC" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.7s" d="M710,500 C805.0,500 805.0,500.0 900,500.0" stroke="#F5F2EC" stroke-opacity=".4" stroke-width="2"/><path class="ln" pathLength="1" style="--len:1;--d:1.7999999999999998s" d="M710,500 C805.0,500 805.0,544.0 900,544.0" stroke="#F5F2EC" stroke-opacity=".4" stroke-width="2"/><g class="nd" style="--d:0.8999999999999999s"><rect x="8" y="62.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Responder em até 5 min</text></g><g class="nd" style="--d:0.9999999999999999s"><rect x="8" y="106.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="122.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Perguntar o que incomoda</text></g><g class="nd go" data-go="1" tabindex="0" role="button" aria-label="Abrir Chamou agora" style="--d:0.65s"><rect x="188" y="72" width="204" height="56" rx="14" fill="#C06018"/><text x="290" y="100.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#fff">1. Chamou agora</text></g><g class="nd" style="--d:1.08s"><rect x="8" y="262.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="278.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Perguntas e fotos</text></g><g class="nd" style="--d:1.1800000000000002s"><rect x="8" y="306.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="322.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">A Dra. avalia</text></g><g class="nd go" data-go="2" tabindex="0" role="button" aria-label="Abrir Entenda o caso" style="--d:0.8300000000000001s"><rect x="188" y="272" width="204" height="56" rx="14" fill="#C06018"/><text x="290" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#fff">2. Entenda o caso</text></g><g class="nd" style="--d:1.26s"><rect x="8" y="462.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="478.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">O caso dela primeiro</text></g><g class="nd" style="--d:1.36s"><rect x="8" y="506.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="100" y="522.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Valor por escrito</text></g><g class="nd go" data-go="3" tabindex="0" role="button" aria-label="Abrir Solução e valor" style="--d:1.01s"><rect x="188" y="472" width="204" height="56" rx="14" fill="#C06018"/><text x="290" y="500.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#fff">3. Solução e valor</text></g><g class="nd" style="--d:1.44s"><rect x="808" y="62.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="78.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Duas opções de data</text></g><g class="nd" style="--d:1.54s"><rect x="808" y="106.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="122.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Pix e comprovante</text></g><g class="nd go" data-go="4" tabindex="0" role="button" aria-label="Abrir Data e sinal" style="--d:1.19s"><rect x="608" y="72" width="204" height="56" rx="14" fill="#C06018"/><text x="710" y="100.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#fff">4. Data e sinal</text></g><g class="nd" style="--d:1.6199999999999999s"><rect x="808" y="262.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="278.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Tudo em 1 mensagem</text></g><g class="nd" style="--d:1.72s"><rect x="808" y="306.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="322.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Lembrar na véspera</text></g><g class="nd go" data-go="5" tabindex="0" role="button" aria-label="Abrir Confirmação" style="--d:1.3699999999999999s"><rect x="608" y="272" width="204" height="56" rx="14" fill="#C06018"/><text x="710" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#fff">5. Confirmação</text></g><g class="nd" style="--d:1.7999999999999998s"><rect x="808" y="440.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="456.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Objeção: o que pesou?</text></g><g class="nd" style="--d:1.9s"><rect x="808" y="484.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="500.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Sumiu: 4 tentativas</text></g><g class="nd" style="--d:1.9999999999999998s"><rect x="808" y="528.0" width="184" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><text x="900" y="544.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="500" fill="#D3CDC3">Dúvida médica: Dra.</text></g><g class="nd go" data-go="?" tabindex="0" role="button" aria-label="Abrir Deu algo diferente" style="--d:1.5499999999999998s"><rect x="608" y="472" width="204" height="56" rx="14" fill="#F5F2EC"/><text x="710" y="500.0" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#181614">Deu algo diferente</text></g><g class="nd" style="--d:0s"><circle cx="500" cy="300" r="78" fill="#F5F2EC"/><circle cx="500" cy="300" r="90" fill="none" stroke="#E2A87A" stroke-opacity=".35" stroke-width="2"/><text x="500" y="288.6" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#181614">Método</text><text x="500" y="311.40000000000003" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#181614">Hurtz</text></g></svg><ul class="tl" id="tl"></ul></div>
+  </div>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a href="#metodo">Método</a><a href="#rotina">Rotina</a><a href="#passos">5 passos</a><a href="#imprevistos">Situações</a><a href="#depois">Depois do sinal</a><a href="#ligacao">Ligação</a><a href="#tom">Tom de voz</a><a href="#teste">Teste</a><a href="#ficha">Antes de usar</a>
+</div></nav>
+
+<main>
+<section class="s" id="metodo"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Método Hurtz</span><h2>As 4 perguntas da paciente</h2><p>A paciente só paga o sinal quando tem resposta para estas quatro perguntas. Cada passo do atendimento responde uma delas. Se a conversa travou, descubra qual ficou sem resposta.</p></div>
+  <div class="q4">
+    <div class="q rv" data-n="1"><b>1</b><h3>Isso serve pra mim?</h3><p>Passos 1, 2 e 3: queixa, caso e avaliação da Dra.</p></div>
+    <div class="q rv" data-n="2"><b>2</b><h3>Quanto custa?</h3><p>Passo 3: valor e parcelas, por escrito.</p></div>
+    <div class="q rv" data-n="3"><b>3</b><h3>Quando eu faço?</h3><p>Passo 4: duas opções de data.</p></div>
+    <div class="q rv" data-n="4"><b>4</b><h3>Como eu garanto?</h3><p>Passos 4 e 5: sinal, comprovante e confirmação.</p></div>
+  </div>
+</div></section>
+
+
+<section class="s" id="rotina"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Rotina</span><h2>O dia da secretária</h2><p>Siga nesta ordem. Marque o que já fez hoje; a lista volta a ficar em branco amanhã.</p></div>
+  <div class="ficha rv" id="rot"></div>
+</div></section>
+<section class="s" id="passos"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Os 5 passos</span><h2>Treine cada passo na conversa</h2><p>À esquerda, por que e como fazer. À direita, a conversa acontecendo. Abaixo, as variações mais comuns. Toque no ícone do balão verde para copiar.</p></div>
+  <div class="stepper" id="stepper"></div>
+  <div class="prog"><div id="prog"></div></div>
+  <div class="panel">
+    <div class="info" id="info"></div>
+    <div class="phone"><div class="scr">
+      <div class="wtop"><div class="av">A</div><div><b>Ana</b><small id="wst">online</small></div><button class="rp" id="replay" type="button">↻ Repetir</button></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="wbot"><div>Mensagem</div><span></span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="s" id="imprevistos"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Situações</span><h2>Objeções, sumiço, falta e dúvida médica</h2><p>Primeiro descubra o que travou. Depois responda só aquilo.</p></div>
+  <div class="tabs" id="tabs">
+    <button type="button" class="on" data-p="obj">Objeções</button><button type="button" data-p="sum">Parou de responder</button><button type="button" data-p="fal">Faltou</button><button type="button" data-p="med">Dúvida médica</button>
+  </div>
+  <div class="pane on" id="obj"><div class="flips" id="flips"></div></div>
+  <div class="pane" id="sum"><ul class="seq" id="seq"></ul></div>
+  <div class="pane" id="fal"><div class="one"><h3>Ela não veio</h3><p>Chame no mesmo dia, sem cobrar. Pergunte o que aconteceu e já ofereça duas datas.</p><div class="msg" data-t="[nome], você não conseguiu vir hoje. Aconteceu algo? Tenho [dia] ou [dia] para remarcar."></div><button type="button" class="c3">Copiar</button></div></div>
+  <div class="pane" id="med"><div class="one"><h3>Quem responde é a Dra.</h3><p>Se a pergunta for sobre um destes assuntos, não responda por conta própria:</p><div class="pills"><span>Remédio</span><span>Exame</span><span>Se pode operar</span><span>Cigarro</span><span>Academia</span><span>Dor ou inchaço</span><span>Cicatriz</span></div><div class="msg" data-t="[nome], essa orientação precisa vir da Dra. Vou perguntar e te retorno até [hora]."></div><button type="button" class="c3">Copiar</button></div></div>
+</div></section>
+
+
+<section class="s" id="depois"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Depois do sinal</span><h2>Da confirmação ao pós-atendimento</h2><p>A paciente que pagou continua com você até a revisão. É nessa fase que surgem as indicações.</p></div>
+  <ol class="tline" id="tline"></ol>
+</div></section>
+
+<section class="s" id="ligacao"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Ligação</span><h2>Quando o texto não resolve</h2><p>Ligue para quem pediu valor ou data e parou de responder, e para quem tem uma dúvida longa. Mande o resumo por escrito depois.</p></div>
+  <div class="lig rv">
+    <div class="ls"><b>1</b><div><h3>Abra pedindo licença</h3><p class="say">"Oi, [nome], aqui é a [seu nome], do [nome da Dra.]. Consegue falar dois minutinhos?"</p></div></div>
+    <div class="ls"><b>2</b><div><h3>Retome o que ela escreveu</h3><p class="say">"Você me falou que [o que ela contou]."</p></div></div>
+    <div class="ls"><b>3</b><div><h3>Ouça antes de explicar</h3><p class="say">"O que ficou de dúvida para você?"</p></div></div>
+    <div class="ls"><b>4</b><div><h3>Responda só o ponto que travou</h3><p>Valor, data, medo ou outra pessoa: use as respostas das situações acima.</p></div></div>
+    <div class="ls"><b>5</b><div><h3>Feche com duas datas e o resumo</h3><p class="say">"Tenho [dia] ou [dia]. Te mando tudo por escrito agora."</p></div></div>
+    <div class="one"><h3>Não atendeu</h3><div class="msg" data-t="[nome], tentei te ligar agora. Prefere que eu continue por aqui?"></div><button type="button" class="c3">Copiar</button></div>
+  </div>
+</div></section>
+
+<section class="s" id="tom"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Tom de voz</span><h2>Como escrever no WhatsApp</h2><p>A paciente precisa sentir que fala com uma pessoa da clínica, que entende do assunto e responde rápido.</p></div>
+  <div class="tom rv">
+    <div class="do"><h3>✓ Faça</h3><ul><li>Uma ideia por balão, mensagens curtas</li><li>Chame pelo nome</li><li>Áudio de até 1 minuto, com o valor escrito depois</li><li>Dê prazo em toda promessa: "te retorno até 16h"</li><li>Emoji com moderação</li><li>Repita o que ela contou antes de oferecer data</li></ul></div>
+    <div class="dont"><h3>✕ Evite</h3><ul><li>"Fico no aguardo"</li><li>"Últimas vagas" quando não é verdade</li><li>Texto pronto longo colado</li><li>"Amiga, corre"</li><li>Responder dúvida médica</li><li>Insistir com quem disse que tem medo</li></ul></div>
+  </div>
+</div></section>
+
+<section class="s" id="teste"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Teste</span><h2>Teste rápido</h2><p>Oito situações do dia a dia. Escolha o que você faria.</p></div>
+  <div class="quiz rv" id="quiz"></div>
+</div></section>
+
+<section class="s" id="ficha"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Antes de usar</span><h2>Confirme com a Dra.</h2><p>O que está entre colchetes nas mensagens, como <span class="tk">[valor]</span>, sai daqui. Marque o que já confirmou.</p></div>
+  <div class="ficha rv" id="fic"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Hurtz Company · Método Hurtz de Atendimento</div></footer>
+<div class="toast" id="toast">Copiado</div>
+
+<script>
+const STEPS=[
+ {t:'Chamou agora',q:'Isso serve pra mim?',
+  why:'Quem chama pelo anúncio quer resolver um incômodo. Se ela contar qual é, você passa a falar do caso dela, e o preço entra depois na conversa.',
+  how:['Responda em até 5 minutos no horário de atendimento.','Use o nome dela e diga o seu.','Faça uma pergunta por mensagem. Quando souber o procedimento, dê duas ou três opções de resposta.'],
+  err:'Mandar Pix, ficha de dados ou texto longo logo na primeira resposta.',
+  chat:[['p','Oi! Vi o anúncio e queria saber mais'],['s','Oi, [nome]! Aqui é a [seu nome], secretária do [nome da Dra.] 😊'],['s','O que você gostaria de melhorar?'],['p','Minhas pálpebras, estão bem caídas']],
+  vars:[['Exemplos de pergunta com opções',['Pálpebras: pálpebra caída, bolsas ou os dois?','Nariz: dorso, ponta ou largura?','Rosto: flacidez, sulcos ou contorno?','Pescoço: papada, pele solta ou os dois?']],['Mandou só "oi"',['Oi! Aqui é a [seu nome], secretária do [nome da Dra.].','Você quer saber sobre qual procedimento?']],
+        ['Perguntou o preço logo',['O [procedimento] fica [valor] e dá para parcelar.','Me conta: o que mais te incomoda hoje?']],
+        ['Chamou à noite ou no fim de semana',['Bom dia, [nome]! Vi sua mensagem agora.','O que você gostaria de melhorar?']],
+        ['Mandou áudio',['Ouvi seu áudio, [nome].','Faz quanto tempo que isso te incomoda?']]]},
+ {t:'Entenda o caso',q:'Isso serve pra mim?',
+  why:'Quem diz se o procedimento é indicado é a Dra. Com fotos ou perguntas, ela avalia antes da consulta, e a paciente começa a participar.',
+  how:['Pergunte há quanto tempo incomoda e se já fez algo antes.','Se o procedimento depende de avaliação, peça foto de frente e de lado.','Diga para que serve e que a foto não será divulgada.','Diga até que horas ela terá o retorno.'],
+  err:'Dizer que ela tem indicação antes de a Dra. avaliar.',
+  chat:[['s','Para a Dra. avaliar, me manda uma foto de frente e uma de lado?'],['s','As fotos não são divulgadas sem a sua autorização.'],['img','Foto de frente'],['img','Foto de lado'],['s','Recebi! Vou mostrar aa Dra. e te retorno até [hora].']],
+  vars:[['Não quer mandar foto',['Sem problema. A foto só serve para a Dra. ver se o procedimento é indicado para você.','Se preferir, marcamos uma consulta e ela avalia pessoalmente.']],
+        ['Foto escura ou de longe',['A foto ficou um pouco escura.','Consegue tirar outra de frente para uma janela, com o rosto mais perto?']],
+        ['A Dra. ainda não respondeu',['[nome], a Dra. está em atendimento hoje.','Ela vê suas fotos até [hora] e eu te aviso.']]]},
+ {t:'Solução e valor',q:'Quanto custa?',
+  why:'Conte primeiro o que a Dra. viu no caso dela. Depois mande o valor por escrito, para ela reler e mostrar em casa. Se explicar em áudio, mande o texto logo depois.',
+  how:['Conte o que a Dra. disse.','Escreva o valor, o sinal e as parcelas.','Ofereça a simulação no cartão.','Termine com uma pergunta.'],
+  err:'Passar o preço só em áudio ou sem as formas de pagamento.',
+  chat:[['s','[nome], a Dra. olhou suas fotos. Você tem indicação para [o que ela disse].'],['s','O valor é [valor].\nVocê reserva a data com [sinal] e paga o restante no dia.'],['p','Dá pra parcelar?'],['s','Dá sim, em até [parcelas], com os juros da maquininha. Quer que eu simule? Qual a bandeira do cartão?']],
+  vars:[['Pediu desconto',['Vou ver com a Dra. o que é possível.','Te respondo até [hora].']],
+        ['Quer saber o que está incluso',['No valor estão [o que está incluso].','Ficou alguma dúvida?']],
+        ['Quer pagar à vista (se a Dra. definiu valor à vista)',['À vista fica [valor à vista].','Prefere Pix ou dinheiro?']]]},
+ {t:'Data e sinal',q:'Quando eu faço? Como eu garanto?',
+  why:'Escolher entre duas datas é mais fácil do que responder "quando você quer?". A data só sai da agenda com o sinal pago.',
+  how:['Olhe a agenda e os feriados antes.','Ofereça duas datas.','Peça só nome completo e data de nascimento.','Diga o nome que vai aparecer no Pix.'],
+  err:'Considerar a data reservada sem o comprovante.',
+  chat:[['s','Tenho [dia] às [hora] ou [dia] às [hora]. Qual fica melhor?'],['p','O primeiro!'],['s','Ótimo! Me manda seu nome completo e data de nascimento.'],['p','Ana Souza, 12/03/1974'],['s','Segue a chave Pix, no nome de [recebedor].\nAssim que fizer, me manda o comprovante que eu reservo o seu dia.'],['doc','comprovante.pdf']],
+  vars:[['Nenhuma data serviu',['Sem problema. Para você é melhor de manhã ou de tarde?','Vejo aqui e te mando outras duas opções.']],
+        ['Escolheu, mas não pagou',['[nome], conseguiu fazer o Pix?','Seguro a data até [hora] de hoje.']],
+        ['Quer pagar o sinal no cartão (se houver link)',['Pode sim.','Te mando o link de pagamento.']]]},
+ {t:'Confirmação',q:'Como eu garanto?',
+  why:'Uma mensagem com tudo evita pergunta repetida e erro de data. Confira o ano antes de enviar.',
+  how:['Confirme logo depois do comprovante.','Escreva data com ano, hora, endereço e o que falta pagar.','Diga a regra para remarcar.'],
+  err:'Esquecer o ano, o endereço ou a regra para remarcar.',
+  chat:[['s','Confirmado ✅\nData: [dia/mês/ano] às [hora]\nEndereço: [localização]\nFalta pagar no dia: [valor]\nPara remarcar: [regra]'],['p','Perfeito, obrigada!'],['s','Uma semana antes eu crio um grupo com as orientações da Dra.']],
+  vars:[['Quer remarcar',['Sem problema, [nome]. Tenho [dia] ou [dia].','Pela nossa regra, [regra de remarcação].']],
+        ['Perguntou o que levar',['Traga documento com foto e os exames que a Dra. pediu.','E venha com um acompanhante.']]]}
+];
+const LEAVES=[['Responder em até 5 min','Perguntar o que incomoda'],['Perguntas e fotos','A Dra. avalia'],['O caso dela primeiro','Valor por escrito'],['Duas opções de data','Pix e comprovante'],['Tudo em 1 mensagem','Lembrar na véspera'],['Objeção: o que pesou?','Sumiu: 4 tentativas','Dúvida médica: Dr.']];
+const OBJ=[['"Está caro"','Entendo. O que pesou mais: o valor total ou a forma de pagar?'],['"Vou pensar"','Claro. O que você quer pensar melhor: o valor, a recuperação ou a data?'],['"Vou falar com meu marido"','Claro. Te mando o resumo para vocês verem juntos. Posso te chamar [dia]?'],['"Tenho medo"','É uma decisão importante. Qual é o seu maior receio? Posso pedir para a Dra. falar com você por vídeo.'],['"Achei mais barato em outro lugar"','Entendo. Aqui o valor inclui [o que está incluso]. O que pesou na sua comparação?'],['"Não tenho limite no cartão"','Dá para dividir entre Pix e cartão, ou em dois cartões. Quanto você consegue dar de entrada?'],['"Quero deixar para depois"','Tudo bem. Qual mês fica melhor para você? Anoto aqui e te chamo antes.'],['"Moro longe"','A primeira conversa com a Dra. pode ser online. Para o procedimento, venha com um acompanhante.'],['"Trabalho nesse dia"','Podemos te passar o atestado. Ou prefere outro dia?']];
+const SEQ=[['No mesmo dia','[nome], conseguiu ver o que te mandei?'],['No dia seguinte','Ficou alguma dúvida sobre o valor ou a data?'],['2 ou 3 dias depois','Consegui uma data no dia [dia]. Quer que eu segure para você? (só se a data existir)'],['Última tentativa','[nome], vou parar por aqui para não incomodar. Quando quiser, é só me chamar.'],['Mais de 30 dias','Oi, [nome]! Você tinha falado com a gente sobre [procedimento]. Abrimos datas em [mês]. Quer que eu te passe? (só se for verdade)']];
+const DEPOIS=[['Logo após o comprovante','Mande a confirmação completa do passo 5.','Confirmado ✅ Data: [dia/mês/ano] às [hora]. Endereço: [localização].'],
+ ['Uma semana antes','Crie o grupo com a paciente e envie as orientações que a Dra. definiu. Não escreva orientação por conta própria.','[nome], criei este grupo para cuidar do seu procedimento. Aqui estão as orientações da Dra.:'],
+ ['Na véspera','Confirme horário e acompanhante.','[nome], amanhã é o seu dia, às [hora]. Lembre de vir com acompanhante. Está tudo certo?'],
+ ['No dia seguinte ao procedimento','Pergunte como ela está. Dor forte, sangramento ou qualquer queixa diferente vão para a Dra. na hora.','[nome], como você passou a noite? Qualquer dor forte ou sangramento, me avise na hora.'],
+ ['Revisão','Confirme a data do retorno marcada pela Dra.','[nome], sua revisão com a Dra. é [dia] às [hora]. Posso confirmar?'],
+ ['Cerca de 30 dias depois','Peça indicação quando ela estiver satisfeita.','[nome], que bom acompanhar sua recuperação. Se alguma amiga quiser conversar com a Dra., pode passar o meu contato.']];
+const ROTINA=['Responder quem chamou à noite e no fim de semana','Confirmar os procedimentos e consultas de amanhã','Fazer as retomadas marcadas para hoje','Responder quem chega em até 5 minutos','Cobrar comprovantes combinados para hoje','Conferir se todo sinal pago tem data na agenda','Anotar o dia do próximo contato de cada conversa parada'];
+const QUIZ=[
+ ['A paciente escreveu: "quanto custa?". O que você faz?',['Diz que o valor só sai na consulta','Responde o valor e pergunta o que incomoda','Manda a chave Pix para reservar'],1,'Responda o que ela perguntou e leve a conversa para o caso dela.'],
+ ['Chegaram as fotos. O que você responde?',['"Você tem indicação, vamos marcar?"','"Ficou ótimo, dá pra fazer"','"Recebi! Vou mostrar aa Dra. e te retorno até [hora]"'],2,'Quem diz se há indicação é a Dra. Você dá o prazo do retorno.'],
+ ['Ela não quer mandar foto.',['Insiste até ela mandar','Explica para que serve e oferece a consulta','Encerra a conversa'],1,'A foto serve para a Dra. avaliar. Sem ela, a consulta resolve.'],
+ ['Você explicou o valor em áudio. E agora?',['Escreve valor, sinal e parcelas','Espera ela responder','Manda outro áudio resumindo'],0,'Valor sempre escrito. Ela relê e mostra em casa.'],
+ ['Ela disse "vou pensar". Qual a primeira resposta?',['"Fico no aguardo"','"O que você quer pensar melhor: valor, recuperação ou data?"','"São as últimas vagas, corre!"'],1,'Descubra o que travou antes de responder.'],
+ ['Ela disse que achou mais barato em outro lugar.',['Baixa o preço na hora','Fala mal da outra clínica','Mostra o que está incluso e pergunta o que pesou'],2,'Compare o que está incluso. Desconto só com a Dra.'],
+ ['Ela escolheu a data, mas não mandou o comprovante. A data está reservada?',['Sim','Sim, por 24 horas','Não, só com o comprovante'],2,'A data só sai da agenda com o comprovante.'],
+ ['Paciente que fez o procedimento ontem diz que está com dor forte.',['Indica um analgésico','Diz que é normal','Passa para a Dra. na hora'],2,'Qualquer queixa depois do procedimento vai para a Dra.']
+];
+const FICHA=['Nome da Dra.','Procedimentos e valores','O que está incluso','Sinal','Parcelas','Nome no Pix e chave','Regra para remarcar','Endereço','Lista de exames','Orientações do pré e do pós'];
+
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tk=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="tk">[$1]</span>');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t||'Copiado';e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1400)};
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Mensagem copiada')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Mensagem copiada')}catch(e){toast('Segure o texto para copiar')}a.remove()})}
+const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="#3D3A36" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+
+/* mapa mobile */
+$('#tl').innerHTML=STEPS.map((s,i)=>({n:i+1,t:s.t})).concat([{n:'?',t:'Deu algo diferente'}]).map((s,i)=>`<li style="--d:${.15+i*.12}s"><span class="n ${s.n==='?'?'dk':''}">${s.n}</span><button type="button" data-go="${s.n}">${s.t}</button><div class="chips">${LEAVES[i].map(l=>`<span>${esc(l)}</span>`).join('')}</div></li>`).join('');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const n=g.dataset.go;if(n==='?')$('#imprevistos').scrollIntoView();else{go(+n-1);$('#passos').scrollIntoView()}});
+document.querySelectorAll('.nd.go').forEach(n=>n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}));
+
+/* passos */
+let cur=0,timers=[];
+$('#stepper').innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}"><i>${i+1}</i><span>${s.t}</span></button>`).join('');
+$('#stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+function go(i){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur];
+  document.querySelectorAll('#stepper button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.classList.toggle('done',j<cur)});
+  $('#stepper button.on').scrollIntoView({block:'nearest',inline:'center'});
+  $('#prog').style.width=((cur+1)/STEPS.length*100)+'%';
+  $('#info').innerHTML=`<div class="anim"><span class="tag">Responde: ${esc(s.q)}</span><h3>${cur+1}. ${esc(s.t)}</h3><h4>Por que</h4><p>${esc(s.why)}</p><h4>Como fazer</h4><ul class="chk">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="erro"><b>✕ Erro comum:</b><span>${esc(s.err)}</span></div>${s.vars?`<h4>Variações</h4>${s.vars.map(([a,m])=>`<details class="var"><summary>${esc(a)}</summary>${m.map(x=>`<div class="vm"><span>${tk(x)}</span><button type="button" class="cv" data-c="${esc(x)}" aria-label="Copiar">${ICO}</button></div>`).join('')}</details>`).join('')}`:''}<div class="navb"><button type="button" id="pv" ${cur?'':'disabled'}>← Anterior</button><button type="button" class="nx" id="nx">${cur<STEPS.length-1?'Próximo passo →':'Ver imprevistos →'}</button></div></div>`;
+  $('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>cur<STEPS.length-1?go(cur+1):$('#imprevistos').scrollIntoView();
+  play();
+}
+function bubble(m){
+  const [k,t]=m,d=document.createElement('div');
+  if(k==='img'){d.className='bb p img';d.innerHTML=`<div>📷 ${esc(t)}</div>`}
+  else if(k==='doc'){d.className='bb p doc';d.innerHTML=`<span>PDF</span>${esc(t)}`}
+  else if(k==='n'){d.className='note';d.textContent=t}
+  else{d.className='bb '+k;d.innerHTML=tk(t)+(k==='s'?`<button type="button" class="cp" aria-label="Copiar mensagem">${ICO}</button>`:'');if(k==='s')d.querySelector('.cp').onclick=()=>copy(t)}
+  return d;
+}
+function play(){
+  timers.forEach(clearTimeout);timers=[];const c=$('#chat');c.innerHTML='';const msgs=STEPS[cur].chat;
+  if(reduce){msgs.forEach(m=>c.appendChild(bubble(m)));return}
+  let t=300;msgs.forEach(m=>{
+    if(m[0]!=='n'){timers.push(setTimeout(()=>{const y=document.createElement('div');y.className='typ '+(m[0]==='s'?'s':'');y.innerHTML='<i></i><i></i><i></i>';c.appendChild(y);c.scrollTop=c.scrollHeight;$('#wst').textContent=m[0]==='s'?'online':'digitando…'},t));t+=750}
+    timers.push(setTimeout(()=>{c.querySelector('.typ')?.remove();c.appendChild(bubble(m));c.scrollTop=c.scrollHeight;$('#wst').textContent='online'},t));t+=550;
+  });
+}
+$('#replay').onclick=play;
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const r=$('#passos').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+/* imprevistos */
+$('#flips').innerHTML=OBJ.map(([a,b])=>`<button type="button" class="flip"><div class="fi"><div class="fa"><small>Ela diz</small><h3>${esc(a)}</h3><em>Toque para ver a resposta</em></div><div class="fb"><small>Você responde</small><p>${tk(b)}</p><span class="c2" data-c="${esc(b)}">Copiar</span></div></div></button>`).join('');
+$('#flips').addEventListener('click',e=>{const c=e.target.closest('.c2');if(c){e.stopPropagation();copy(c.dataset.c);return}e.target.closest('.flip')?.classList.toggle('on')});
+$('#seq').innerHTML=SEQ.map(([a,b],i)=>`<li class="rv"><span class="when">${i+1}. ${esc(a)}</span><span class="msg">${tk(b)}</span><button type="button" data-c="${esc(b.replace(/ \(só.*\)$/,''))}">Copiar</button></li>`).join('');
+$('#seq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b.dataset.c)});
+document.querySelectorAll('.one .msg').forEach(m=>{m.innerHTML=tk(m.dataset.t);m.nextElementSibling.onclick=()=>copy(m.dataset.t)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));document.querySelectorAll('#'+b.dataset.p+' .rv').forEach(x=>x.classList.add('in'))});
+
+/* teste */
+let qi=0,pts=0;
+function quiz(){
+  const z=$('#quiz');
+  if(qi>=QUIZ.length){z.innerHTML=`<div class="res anim"><div class="big">${pts}/${QUIZ.length}</div><h3>${pts===QUIZ.length?'Perfeito! Você está pronta.':pts>=3?'Bom! Revise os passos que errou.':'Vale reler os 5 passos e tentar de novo.'}</h3><button type="button" class="btn pri" id="again">Fazer de novo</button></div>`;$('#again').onclick=()=>{qi=0;pts=0;quiz()};return}
+  const [q,o,c,ex]=QUIZ[qi];
+  z.innerHTML=`<div class="anim"><div class="qtop"><span>Pergunta ${qi+1} de ${QUIZ.length}</span><span>${pts} ${pts===1?'acerto':'acertos'}</span></div><div class="qbar"><div style="width:${qi/QUIZ.length*100}%"></div></div><h3>${esc(q)}</h3>${o.map((x,i)=>`<button type="button" class="opt" data-i="${i}">${tk(x)}</button>`).join('')}<div class="fb2" id="fb2"></div></div>`;
+  z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;z.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===c)x.classList.add('ok')});if(i===c)pts++;else b.classList.add('no');
+    const f=$('#fb2');f.innerHTML=`<b>${i===c?'Isso mesmo.':'Não é bem isso.'}</b> ${tk(ex)}<div class="qnext"><button type="button" class="btn pri" id="qn">${qi<QUIZ.length-1?'Próxima':'Ver resultado'}</button></div>`;f.classList.add('on');$('#qn').onclick=()=>{qi++;quiz()}});
+}
+quiz();
+
+/* ficha */
+$('#fic').innerHTML=FICHA.map((f,i)=>`<label><input type="checkbox" id="f${i}">${esc(f)}</label>`).join('');
+try{const sv=JSON.parse(localStorage.getItem('metodohurtz-ficha')||'[]');sv.forEach(i=>{const x=$('#f'+i);if(x)x.checked=true})}catch(e){}
+$('#fic').addEventListener('change',()=>{try{localStorage.setItem('metodohurtz-ficha',JSON.stringify([...document.querySelectorAll('#fic input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null)))}catch(e){}});
+
+
+document.addEventListener('click',e=>{const b=e.target.closest('.cv');if(b)copy(b.dataset.c)});
+$('#tline').innerHTML=DEPOIS.map(([a,b,c],i)=>`<li class="rv"><span class="dt">${i+1}</span><div class="tc"><h3>${esc(a)}</h3><p>${esc(b)}</p><div class="vm"><span>${tk(c)}</span><button type="button" class="cv" data-c="${esc(c)}" aria-label="Copiar">${ICO}</button></div></div></li>`).join('');
+(()=>{const k='metodohurtz-rotina-'+new Date().toISOString().slice(0,10);$('#rot').innerHTML=ROTINA.map((f,i)=>`<label><input type="checkbox" id="r${i}"><span><b>${i+1}.</b> ${esc(f)}</span></label>`).join('');try{JSON.parse(localStorage.getItem(k)||'[]').forEach(i=>{const x=$('#r'+i);if(x)x.checked=true})}catch(e){}$('#rot').addEventListener('change',()=>{try{localStorage.setItem(k,JSON.stringify([...document.querySelectorAll('#rot input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null)))}catch(e){}})})();
+
+/* animações de entrada e menu */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+const links=[...document.querySelectorAll('nav.top a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.s').forEach(s=>so.observe(s));
+go(0);
+</script>
+</body>
+</html>
