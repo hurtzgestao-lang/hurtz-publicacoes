@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Conversas da IA | Dr. Alan Andrade</title>
+<title>Conversas | Dr. Alan Andrade</title>
 <link rel="icon" type="image/png" href="../favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -89,15 +89,20 @@ main{padding:24px 28px}
 @media (max-width:900px){.des{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.cvia{height:auto}.tabs{flex-wrap:wrap}.tabs button,.volta{padding:7px 11px;font-size:12px}header{padding:14px 16px}main{padding:18px 16px}.fase input{min-width:0;flex:1 1 100%}}
 @media (max-width:900px){.cv{grid-template-columns:1fr;height:auto}.lista{height:45vh}.chat{height:75vh}header{flex-wrap:wrap}.tabs{margin-left:0}}
 .l1 em{font-style:normal;font-weight:400;color:var(--pedra);margin-left:8px;font-size:12px}.ch-top .fone{margin:4px 0 6px;font-size:15px}.ch-top .fone a{color:var(--brasa-clara);text-decoration:none;font-weight:600}.corte{margin:14px 0;padding:8px 12px;border-radius:10px;background:rgba(192,96,24,.15);color:var(--brasa-clara);font-size:12px;text-align:center}.b .cit{display:block;border-left:3px solid rgba(232,228,220,.3);padding:2px 8px;margin-bottom:6px;font-size:12px;opacity:.75}.b .rea{display:inline-block;margin-left:6px;font-size:14px}
+.tag.pri{background:var(--brasa);color:var(--off)}.it.pri{border-left:3px solid var(--brasa)}#pend .cv.cvia{height:calc(100vh - 220px)}@media (max-width:900px){#pend .cv.cvia{height:auto}#pend .lista{height:auto;overflow:visible}header{position:static}}
 </style>
 </head>
 <body>
 <header>
   <a href="../"><img src="../logo-hurtz.png" alt="Hurtz Company"></a>
-  <h1>Dr. Alan Andrade<small>Conversas da IA, todas as conversas e anúncios · 01/11 a 10/12/2026</small></h1>
-  <div class="tabs"><button data-t="ia">Conversas da IA</button><button data-t="conversas">Todas as conversas</button><button data-t="anuncios">Anúncios</button><a class="volta" href="../">Voltar ao resumo</a></div>
+  <h1>Dr. Alan Andrade<small>Conversas até 18/12/2026 · anúncios de 01/11 a 10/12</small></h1>
+  <div class="tabs"><button data-t="pend">Para responder (18)</button><button data-t="ia">Conversas da IA</button><button data-t="conversas">Todas as conversas</button><button data-t="anuncios">Anúncios</button><a class="volta" href="../">Voltar ao resumo</a></div>
 </header>
 <main>
+  <section id="pend" hidden>
+    <div class="ia-top"><div><h2>18 conversas esperando resposta</h2><p><b>Conferido em 18/12 às 11h54</b> no WhatsApp da clínica. Toque em um nome para abrir a conversa inteira. Quem for respondido depois desse horário continua na lista até a próxima atualização.</p></div></div>
+    <div class="cv cvia"><div class="lista" id="plista"></div><div class="chat" id="pchat"><div class="vazio">Escolha uma conversa na lista.</div></div></div>
+  </section>
   <section id="ia" hidden>
     <div class="ia-top"><div><h2 id="iaTit"></h2><p><b>Período:</b> IA no ar desde 03/12/2026 às 18h até 10/12/2026. <b>Fonte:</b> WhatsApp da clínica, conferido em três registros (servidor do WhatsApp do HurtzCRM, HurtzCRM e sistema da IA), lido em 10/12/2026. Cada conversa abre inteira, desde a primeira mensagem já registrada com a paciente. Mensagem da IA = enviada pelo sistema da IA, sem ninguém da equipe digitar. <b>Desfecho</b> = o que aconteceu na conversa, lido conversa por conversa.</p></div></div>
     <div class="des" id="des"></div>
@@ -142,12 +147,13 @@ const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)});
 // anúncios
+const FIM10=Date.UTC(2026,11,11,3)/1000, temIA=c=>c.iaAr>0||c.ian>0;
 let per='tudo';
 function ads(){
   const v=a=>per==='tudo'?{g:a.nov.g+a.dez.g,c:a.nov.c+a.dez.c,s:a.nov.s+a.dez.s,al:Math.max(a.nov.al,a.dez.al)}:a[per];
   const L=D.ads.map(a=>({a,m:v(a)})).filter(x=>x.m.g>0).sort((x,y)=>y.m.c-x.m.c||x.m.g-y.m.g);
   const comC=L.filter(x=>x.m.c>=5), menor=comC.length?comC.reduce((p,x)=>x.m.g/x.m.c<p.m.g/p.m.c?x:p):null;
-  $('#ads').innerHTML=L.map((x,i)=>{const a=x.a,m=x.m;const n=D.conv.filter(c=>c.ad===a.id).length;
+  $('#ads').innerHTML=L.map((x,i)=>{const a=x.a,m=x.m;const n=D.conv.filter(c=>c.ad===a.id&&c.desde<FIM10).length;
     return '<div class="ad">'+(a.img?'<img src="../'+a.img+'" alt="">':'<div></div>')+'<div><div class="nm">'+a.nome+'</div>'+
     '<span class="st'+(a.ativo?' on':'')+'">'+(a.ativo?'No ar':'Pausado')+'</span>'+(i===0&&m.c?'<span class="st top">Mais conversas</span>':'')+(menor&&menor.a===a?'<span class="st top">Menor custo por conversa</span>':'')+
     '<div class="kp"><div><b>'+m.c+'</b>conversas</div><div><b>'+(m.c?brl(m.g/m.c):'-')+'</b>por conversa</div><div><b>'+brl(m.g)+'</b>investido</div><div><b>'+m.s+'</b>seguiram</div><div><b>'+(m.al||0).toLocaleString('pt-BR')+'</b>alcance</div><div><b>'+n+'</b>no WhatsApp</div></div></div>'+
@@ -164,10 +170,10 @@ D.ads.filter(a=>D.conv.some(c=>c.ad===a.id)).forEach(a=>$('#fad').insertAdjacent
 let sel=null;
 function lista(){
   const q=$('#fq').value.trim().toLowerCase(),m=$('#fm').value,a=$('#fa').value,r=$('#fr').value,p=$('#fp').value,o=$('#fo').value,h=$('#fh').value,ad=$('#fad').value;
-  const L=D.conv.filter(c=>(!m||c.m.includes(m))&&(!a||(a==='ia'?c.iaAr>0:c.iaAr===0))&&(!r||c.r===r)&&(!p||c.pr===p)&&(!o||(o==='ad'?c.ad:!c.ad))&&(!h||c.fh)&&(!ad||c.ad===ad)&&(!q||busca(c,q)));
+  const L=D.conv.filter(c=>(!m||c.m.includes(m))&&(!a||(a==='ia'?temIA(c):!temIA(c)))&&(!r||c.r===r)&&(!p||c.pr===p)&&(!o||(o==='ad'?c.ad:!c.ad))&&(!h||c.fh)&&(!ad||c.ad===ad)&&(!q||busca(c,q)));
   $('#cont').textContent=L.length+' conversas'+(a==='ia'?' com a IA':'');
-  $('#lista').innerHTML=L.map(c=>'<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+dt(c.t0)+' '+hr(c.t0)+'</span></div><div class="l2">'+esc(c.rs||'')+'</div><div class="tg">'+(c.iaAr?'<span class="tag ia">IA · '+c.iaAr+' msgs</span>':'')+(c.r==='Marcou'?'<span class="tag ok">Marcou'+(c.dm?' · '+esc(c.dm):'')+'</span>':(c.r?'<span class="tag">'+c.r+'</span>':''))+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.ad?'<span class="tag">Anúncio</span>':'')+(c.fh?'<span class="tag">Fora do horário</span>':'')+'</div></div>').join('');
-  document.querySelectorAll('.it').forEach(e=>e.onclick=()=>abrir(e.dataset.id));
+  $('#lista').innerHTML=L.map(c=>'<div class="it'+(c.id===sel?' on':'')+'" data-id="'+c.id+'"><div class="l1">'+quem(c)+'<span>'+dt(c.ult)+' '+hr(c.ult)+'</span></div><div class="l2">'+esc(c.rs||((c.s[c.s.length-1]||[])[2]||'').slice(0,110))+'</div><div class="tg">'+(temIA(c)?'<span class="tag ia">IA · '+(c.iaAr+(c.ian||0))+' msgs</span>':'')+(c.r==='Marcou'?'<span class="tag ok">Marcou'+(c.dm?' · '+esc(c.dm):'')+'</span>':(c.r?'<span class="tag">'+c.r+'</span>':''))+(c.pr?'<span class="tag">'+c.pr+'</span>':'')+(c.ad?'<span class="tag">Anúncio</span>':'')+(c.fh?'<span class="tag">Fora do horário</span>':'')+'</div></div>').join('');
+  document.querySelectorAll('#lista .it').forEach(e=>e.onclick=()=>abrir(e.dataset.id));
 }
 function abrir(id,alvo){
   alvo=alvo||'#chat';sel=id;const c=D.conv.find(x=>x.id===id);document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
@@ -175,7 +181,7 @@ function abrir(id,alvo){
   let h='<div class="ch-top"><b>'+esc(c.nc||c.n)+'</b><div class="fone">'+(c.fn?'<a href="'+wa+'" target="_blank" rel="noopener">'+esc(c.fn)+'</a>':'Número não informado pelo WhatsApp: o contato só aparece com código interno nas três fontes')+'</div><small>'+(c.adn?'Veio do anúncio: '+esc(c.adn)+' · ':'')+(c.pr||'')+(c.r?' · '+c.r:'')+(c.iaAr?' · IA enviou '+c.iaAr+' mensagens':'')+(c.iarr!=null&&c.iaAr?' · IA respondeu em '+mins(c.iarr):'')+'<br>'+c.s.length+' mensagens desde '+dt(c.desde)+'/'+new Date((c.desde-10800)*1000).getUTCFullYear()+(c.rs?' · '+esc(c.rs):'')+'</small></div><div class="ch-body">';
   let dia='',marcou=false;
   for(const [t,a,x,fl] of c.s){
-    if(!marcou&&t>=INI&&c.desde<INI){marcou=true;h+='<div class="corte">A partir daqui: período do relatório (01/11 a 10/12/2026)</div>';}
+    if(!marcou&&t>=INI&&c.desde<INI){marcou=true;h+='<div class="corte">A partir daqui: mensagens desde 01/11/2026</div>';}
     const d=dt(t)+'/'+new Date((t-10800)*1000).getUTCFullYear();if(d!==dia){dia=d;const w=SEM[new Date((t-10800)*1000).getUTCDay()];h+='<div class="dia">'+w+', '+d+'</div>';}
     const teste=a==='ia'&&t<IA0;
     h+='<div class="b '+a+'">'+(a!=='p'?'<span class="who">'+(a==='ia'?(teste?'IA da recepção · teste de 24 e 25/11':'IA da recepção'):'Equipe')+'</span>':'')+(fl&&fl.q?'<span class="cit">'+esc(fl.q)+'</span>':'')+esc(x||'(mensagem sem texto)')+'<i>'+(fl&&fl.e?'editada · ':'')+(fl&&fl.d?'apagada por quem enviou · ':'')+hr(t)+'</i>'+(fl&&fl.r?'<span class="rea">'+esc(fl.r)+'</span>':'')+'</div>';}
@@ -207,7 +213,12 @@ $('#iq').addEventListener('input',iaLista);
 ['#fq','#fm','#fa','#fr','#fp','#fo','#fh','#fad'].forEach(s=>$(s).addEventListener(s==='#fq'?'input':'change',lista));
 const ini=new URLSearchParams(location.hash.split('?')[1]||'');
 ['m','a','r','o','h'].forEach(k=>{if(ini.get(k))$('#f'+k).value=ini.get(k)});
-ads();lista();iaLista();const h0=location.hash.slice(1).split('?')[0];tab(['conversas','anuncios'].includes(h0)?h0:'ia');
+const GR=[['urg','Prioridade: ligar agora'],['hoje','Hoje'],['agenda','Agendar, confirmar ou remarcar'],['perg','Perguntas e arquivos']];
+function pendLista(){
+  $('#plista').innerHTML=GR.map(([g,t])=>{const L=D.pend.filter(x=>x.g===g);return L.length?'<div class="gd">'+t+' · '+L.length+'</div>'+L.map(x=>{const c=D.conv.find(y=>y.id===x.id);return '<div class="it'+(g==='urg'?' pri':'')+'" data-id="'+x.id+'"><div class="l1">'+quem(c)+'<span>'+x.q+'</span></div><div class="l2">'+esc(x.s)+'</div>'+(g==='urg'?'<div class="tg"><span class="tag pri">Prioridade</span></div>':'')+'</div>';}).join(''):'';}).join('');
+  document.querySelectorAll('#plista .it').forEach(e=>e.onclick=()=>{abrir(e.dataset.id,'#pchat');document.querySelectorAll('#plista .it').forEach(x=>x.classList.toggle('on',x.dataset.id===e.dataset.id));const b=document.querySelector('#pchat .ch-body');b.scrollTop=b.scrollHeight;if(innerWidth<900)$('#pchat').scrollIntoView({behavior:'smooth'});});
+}
+pendLista();ads();lista();iaLista();const h0=location.hash.slice(1).split('?')[0];tab(['conversas','anuncios','ia'].includes(h0)?h0:'pend');
 addEventListener('hashchange',()=>{if(location.hash.includes('?'))location.reload();});
 </script>
 </body>
