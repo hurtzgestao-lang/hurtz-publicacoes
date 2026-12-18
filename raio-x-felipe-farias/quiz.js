@@ -38,7 +38,8 @@ const logo = tam => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fil
 const TITULOS = {
   1: "As regras do crédito PJ mudaram em 2026. Antes de pedir crédito, descubra o que os bancos veem quando digitam o seu CNPJ.",
   2: "Descubra quanto crédito seu CNPJ sustenta antes de pedir e levar um não.",
-  3: "Seu CNPJ pode estar sendo negado automaticamente, e ninguém te avisou."
+  3: "Seu CNPJ pode estar sendo negado automaticamente, e ninguém te avisou.",
+  4: "CNPJ sem restrição e crédito negado. O motivo costuma estar no SCR, no rating ou nos documentos da empresa. Descubra qual é o seu antes do próximo pedido."
 };
 const CHIPS = ["Pronampe", "FGI", "FINAME/BNDES", "FNE", "Fomento estadual", "Linhas cooperativas"];
 const FATURAMENTOS = ["Até R$ 10 mil/mês", "R$ 10 mil a R$ 30 mil/mês", "R$ 30 mil a R$ 80 mil/mês", "R$ 80 mil a R$ 200 mil/mês", "R$ 200 mil a R$ 400 mil/mês", "Acima de R$ 400 mil/mês"];
@@ -60,17 +61,21 @@ const PERGUNTAS = {
     opcoes: ["Comércio/varejo", "Indústria", "Serviços", "Alimentação (bares/restaurantes)", "Construção civil", "Saúde", "Transporte/logística", "Agronegócio", "Tecnologia", "Outro"] },
   garantias: { titulo: "Sua empresa possui algum desses?", nota: "✔ Garantias e estrutura abrem linhas com taxas menores, mas não são obrigatórias.", varias: true,
     opcoes: ["Ponto físico (loja, escritório, galpão)", "Imóvel próprio (residencial, comercial ou terreno)", "Veículo quitado", "Nenhum desses"], verifica: "verificando requisitos de garantia (FGI / CGI)…" },
+  banco: { titulo: "Onde entra o dinheiro das vendas da sua empresa?", nota: "✔ O banco só considera o faturamento que passa pela conta da empresa.",
+    opcoes: ["Conta PJ em banco com agência", "Conta PJ só em banco digital", "Parte na conta PJ, parte na minha conta pessoal", "Na minha conta pessoal"] },
   scr: { titulo: "Você sabe qual é o seu SCR? (Sistema de Informações de Crédito do Banco Central)", nota: "💡 O SCR registra todas as suas operações de crédito. É a primeira coisa que o banco consulta.",
     opcoes: ["Sim, conheço meu SCR e está limpo", "Sim, conheço e tenho algumas restrições", "Já ouvi falar mas nunca consultei", "Não sei o que é SCR"] },
   ecf: { titulo: "Sua empresa entrega ECF (Escrituração Contábil Fiscal) ao Governo?", nota: "💡 ECF atrasada ou incorreta trava a análise na maioria das linhas governamentais. Se não souber, o Gerente verifica pra você.",
     opcoes: ["Sim, entregamos em dia", "Sim, mas com atrasos", "Não sei se entregamos", "Não sei o que é ECF"] },
+  documentos: { titulo: "Como está a contabilidade da empresa?", nota: "💡 Documento faltando, balanço desatualizado ou certidão vencida reprovam o pedido mesmo com faturamento bom.",
+    opcoes: ["Balanço, DRE e certidões em dia", "Tenho contador, mas não sei se está tudo em dia", "Balanço atrasado ou certidão vencida", "Não tenho contador"] },
   rating: { titulo: "Você sabe o rating bancário da sua empresa? (score de crédito empresarial)", nota: "💡 Quem não conhece o próprio rating pede crédito no escuro. Cada pedido negado piora a leitura seguinte.",
     opcoes: ["Não sei / nunca consultei", "Sim, é A ou B (excelente)", "Sim, é C (médio)", "Sim, é D, E ou F (ruim)"] },
   protestos: { titulo: "Sua empresa tem protestos ou dívidas ativas registradas?", nota: "💡 Boa parte das pendências pode ser negociada ou removida, quando se sabe que existem.",
     opcoes: ["Não sei / nunca consultei", "Não, cadastro limpo", "Sim, tenho protestos/dívidas", "Tive no passado mas já regularizei"] }
 };
 const [PONTO, IMOVEL, VEICULO, NENHUM] = PERGUNTAS.garantias.opcoes;
-const ROTA = ["objetivo", "valor_buscado", "faturamento", "tempo_cnpj", "historico_credito", "funcionarios", "segmento", "garantias", "@pausa", "scr", "ecf", "rating", "protestos", "@cnpj", "@contato", "@gerando", "@resultado"];
+const ROTA = ["objetivo", "valor_buscado", "faturamento", "tempo_cnpj", "historico_credito", "funcionarios", "segmento", "garantias", "banco", "@pausa", "scr", "ecf", "documentos", "rating", "protestos", "@cnpj", "@contato", "@gerando", "@resultado"];
 
 /* ---------- Estado ---------- */
 const novoEstado = () => ({ r: {}, cnpj: "", empresa: null, semCnpj: false, lido: "preenchimento", nome: "", telefone: "", email: "", desenquadrou: false, uf: "", avisar: false, tocou: false });
@@ -100,9 +105,11 @@ function abertura() {
         <button data-iniciar class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg text-primary-foreground font-semibold text-[15px] shadow-sm transition hover:opacity-95" style="background:var(--navy)">INICIAR MINHA PRÉ-ANÁLISE GRATUITA${icone("seta", 18)}</button>
         <p class="mt-3 text-[13px] text-muted-foreground flex flex-wrap justify-center items-center gap-x-3 gap-y-1"><span class="inline-flex items-center gap-1">${icone("relogio", 12)} Leva 2 minutos</span><span class="inline-flex items-center gap-1">${icone("certo", 12, "color:var(--sem-green)")} Resultado na hora</span></p>
       </div>
-      <div class="mt-12 rounded-xl border border-hairline bg-card p-5 md:p-6"><div class="label-caps mb-3 text-left">O que você recebe</div><ul class="space-y-3 text-[14px] text-foreground">
-        ${item("Leitura oficial do seu CNPJ no registro público do CNPJ")}${item("Sua rota de crédito preliminar cruzada com as linhas ativas")}${item("Mapa das camadas que decidem sua aprovação, públicas e restritas")}
+      <div class="mt-12 rounded-xl border border-hairline bg-card p-5 md:p-6"><div class="label-caps mb-3 text-left">O que você vai descobrir</div><ul class="space-y-3 text-[14px] text-foreground">
+        ${item("O que o registro público mostra do seu CNPJ: situação, data de abertura e porte")}${item("Quais linhas de crédito combinam com o perfil que você declarou")}${item("O que pode travar sua aprovação hoje: SCR, rating, documentos ou protestos")}${item("O que resolver antes de levar o pedido ao banco")}
       </ul></div>
+      <div class="mt-4 rounded-xl border border-hairline bg-card p-5 md:p-6 text-left"><div class="label-caps mb-2">Para quem é</div><p class="text-[14px] text-foreground leading-relaxed">Empresas com CNPJ ativo que querem crédito para giro, expansão, máquinas ou para trocar uma dívida cara. MEI e empresas que faturam até R$ 10 mil por mês recebem uma orientação separada no final.</p></div>
+      <p class="mt-6 text-[12px] text-muted-foreground">Pré-análise informativa. Não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p>
     </main></div>`;
   app.querySelector("[data-iniciar]").onclick = () => { guarda("pa_iniciada", "1"); navegar("/pre-analise"); };
 }
@@ -120,7 +127,9 @@ const CURTO = {
   scr: ["declarado limpo", "restrições declaradas", "não consultado", "desconhece"],
   ecf: ["em dia", "com atrasos", "a verificar", "a verificar"],
   rating: ["não consultado", "A-B", "C", "D-F"],
-  protestos: ["a verificar", "sem registro declarado", "declarados", "declarados (regularizados)"]
+  protestos: ["a verificar", "sem registro declarado", "declarados", "declarados (regularizados)"],
+  banco: ["conta PJ com agência", "conta PJ digital", "parte fora da conta PJ", "fora da conta PJ"],
+  documentos: ["em dia (declarado)", "a verificar", "pendências declaradas", "sem contador"]
 };
 function campos() {
   const r = estado.r, curto = k => CURTO[k][PERGUNTAS[k].opcoes.indexOf(r[k])];
@@ -133,8 +142,10 @@ function campos() {
     r.historico_credito && ["t5", `Histórico de crédito: ${curto("historico_credito")}`],
     r.funcionarios && ["t6", `Quadro CLT: ${r.funcionarios}`],
     ["t7", `Estrutura e garantias: ${bens.length ? bens.join(", ") : "não informadas"}`],
+    r.banco && ["t8", `Faturamento: ${curto("banco")}`],
     r.scr && ["t9", `SCR: ${curto("scr")} (leitura oficial pendente)`, true],
     r.ecf && ["t10", `ECF: ${curto("ecf")}`],
+    r.documentos && ["t13", `Balanço e certidões: ${curto("documentos")}`],
     r.rating && ["t11", `Rating: ${curto("rating")} (não auditado)`, true],
     r.protestos && ["t12", `Apontamentos: ${curto("protestos")}`]
   ].filter(Boolean);
@@ -164,7 +175,7 @@ function painel() {
         ${verificacoes.map(v => linha("v-" + v.id, `${v.pronto ? visto : icone("girando", 11, "", "animate-spin flex-none opacity-80")}<span class="truncate opacity-90">${v.pronto ? "registrado" : v.texto}</span>`)).join("")}
       </div>
       ${chips ? `<div class="mt-2 ${novo("chips") ? "abre-faixa" : ""}"><div class="text-[10.5px] opacity-80 mb-1">As próximas respostas alimentam a verificação destes critérios:</div><div class="flex flex-wrap gap-1">${CHIPS.map(c => `<span class="text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(255,255,255,0.08)">${c}</span>`).join("")}</div></div>` : ""}
-      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de 11 campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
+      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de 13 campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
     </div></div>`;
   const rola = alvo.querySelector("[data-lista]");
   rola.scrollTop = rola.scrollHeight;
@@ -223,7 +234,7 @@ function pergunta(main, chave) {
 }
 
 function pausa(main) {
-  main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 4 perguntas são mais técnicas.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Pronampe, FGI, FINAME/BNDES, FNE, fomento do seu estado: cada linha dessas tem critérios próprios de aprovação. As próximas perguntas verificam exatamente esses critérios no seu caso. Não se preocupe se não souber alguma resposta. As regras mudaram em 2026 e a maioria dos empresários está sendo lida pelo critério novo sem saber.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
+  main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são mais técnicas.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Quando você pede crédito, o banco não começa pelo faturamento. Ele lê o SCR da empresa (o histórico de crédito no Banco Central), o rating bancário (a nota que o banco dá ao CNPJ) e os documentos: balanço, ECF e certidões. Um desses pontos fora do lugar reprova o pedido mesmo com faturamento bom.</p><p class="text-[15px] text-foreground leading-relaxed">As próximas perguntas verificam esses pontos no seu caso. Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
   main.querySelector("[data-continuar]").onclick = () => ir(passo + 1);
 }
 
@@ -336,11 +347,11 @@ if (origem) guarda("pa_origem", origem);
 async function enviarContato() {
   const r = estado.r, e = estado.empresa;
   // A planilha não tem coluna para estas respostas: vão juntas em "organizacao".
-  const extra = [["E-mail", estado.email], ["SCR", r.scr], ["ECF", r.ecf], ["Rating", r.rating], ["Funcionários", r.funcionarios], ["Segmento", r.segmento], ["Garantias", (r.garantias || []).join("; ")], ["Pediu aviso futuro", estado.avisar ? "Sim" : ""], ["Pediu o link", estado.semCnpj ? "Sim, sem CNPJ na hora" : ""]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
+  const extra = [["E-mail", estado.email], ["SCR", r.scr], ["ECF", r.ecf], ["Contabilidade", r.documentos], ["Conta", r.banco], ["Rating", r.rating], ["Funcionários", r.funcionarios], ["Segmento", r.segmento], ["Garantias", (r.garantias || []).join("; ")], ["Pediu aviso futuro", estado.avisar ? "Sim" : ""], ["Pediu o link", estado.semCnpj ? "Sim, sem CNPJ na hora" : ""]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
   const corpo = JSON.stringify({
     id, nome: estado.nome, telefone: estado.telefone.slice(2), tocou: estado.tocou, origem: ["Página ficha", guarda("pa_origem")].filter(Boolean).join(" / "),
     perfil: "Empresa", objetivo: r.objetivo, valor: r.valor_buscado, renda: r.faturamento, base: r.tempo_cnpj, historico: r.historico_credito, restricoes: r.protestos,
-    organizacao: extra, empresa: e?.razao || "", cnpj: mascaraCnpj(estado.cnpj), pendentes: faixa() === "ate_10k" ? "Faturamento até R$ 10 mil" : mei() ? "MEI" : `Nível ${nivel()}`
+    organizacao: extra, empresa: e?.razao || "", cnpj: mascaraCnpj(estado.cnpj), pendentes: faixa() === "ate_10k" ? "Faturamento até R$ 10 mil" : mei() ? "MEI" : `Nível ${nivel()}; ${travas().length} pontos de trava`
   });
   for (let i = 0; i < 3; i++) {
     try {
@@ -381,9 +392,9 @@ function calcular() {
 }
 function nivel() {
   const r = estado.r;
-  const naoSabe = [r.scr === "Não sei o que é SCR", /^Não sei/.test(r.ecf), r.rating === "Não sei / nunca consultei", r.protestos === "Não sei / nunca consultei"].filter(Boolean).length;
+  const naoSabe = [r.scr === "Não sei o que é SCR", /^Não sei/.test(r.ecf), r.documentos === "Tenho contador, mas não sei se está tudo em dia", r.rating === "Não sei / nunca consultei", r.protestos === "Não sei / nunca consultei"].filter(Boolean).length;
   if (naoSabe >= 2) return "inicial";
-  return r.scr === "Sim, conheço meu SCR e está limpo" && r.ecf === "Sim, entregamos em dia" && r.rating === "Sim, é A ou B (excelente)" ? "estruturado" : "em construção";
+  return r.scr === "Sim, conheço meu SCR e está limpo" && r.ecf === "Sim, entregamos em dia" && r.documentos === "Balanço, DRE e certidões em dia" && r.rating === "Sim, é A ou B (excelente)" ? "estruturado" : "em construção";
 }
 
 /* ---------- Resultado ---------- */
@@ -405,7 +416,7 @@ function blocoLeitura({ ok, travadas }) {
 function blocoNivel() {
   const n = nivel(), [cor, q] = { estruturado: ["var(--sem-green)", .9], "em construção": ["var(--sem-yellow)", .6], inicial: ["var(--navy)", .3] }[n];
   const volta = Math.PI * 70, ang = -Math.PI + q * Math.PI, letra = "font-size:9px;letter-spacing:1px;fill:var(--muted-foreground)";
-  return `<section class="${CARTAO}">${titulo("medidor", "Prontidão do CNPJ")}<div class="flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--navy-deep)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--navy-deep)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">Nível derivado das suas respostas técnicas (SCR, ECF, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô.</p></div></div></section>`;
+  return `<section class="${CARTAO}">${titulo("medidor", "Prontidão do CNPJ")}<div class="flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--navy-deep)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--navy-deep)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô.</p></div></div></section>`;
 }
 
 function blocoPorte() {
@@ -413,6 +424,31 @@ function blocoPorte() {
   const curto = f => f.replace("R$ ", "").replace("/mês", "").replace("Acima de ", "> ").replace("Até ", "≤ ");
   return `<section class="${CARTAO}">${titulo("regua", "Régua de porte", "mb-3")}<div class="relative h-3 rounded-full overflow-hidden" style="background:linear-gradient(90deg, var(--sem-red), var(--sem-yellow) 50%, var(--sem-green))"></div><div class="relative h-6"><div class="absolute -top-1 -translate-x-1/2 flex flex-col items-center" style="left:${(n + .5) / 6 * 100}%"><div class="w-0.5 h-3" style="background:var(--navy-deep)"></div><div class="mt-0.5 label-caps tabular-nums" style="color:var(--navy-deep)">você</div></div></div><div class="grid grid-cols-6 gap-1 text-[10px] text-muted-foreground">${FATURAMENTOS.map((f, i) => `<div class="text-center leading-tight tabular-nums" style="font-weight:${i === n ? "600;color:var(--navy-deep)" : "400"}">${curto(f)}</div>`).join("")}</div>${v && v !== "Ainda não sei" ? `<div class="mt-4 rounded-md border border-hairline p-3 flex items-start gap-2" style="background:var(--navy-soft)">${icone("info", 14, "color:var(--navy)", "mt-0.5")}<div class="text-[12px] text-foreground">Valor buscado: <span class="font-semibold tabular-nums">${v}</span>. A leitura completa confirma se a faixa buscada é compatível com o porte lido do CNPJ.</div></div>` : ""}</section>`;
 }
+
+/* Pontos que podem travar a aprovação, tirados das respostas. */
+function travas() {
+  const r = estado.r, t = [];
+  if (r.tempo_cnpj === "Menos de 1 ano") t.push("CNPJ com menos de 12 meses: fica fora do Pronampe e da maior parte das linhas incentivadas.");
+  if (r.historico_credito === "Já pedi e foi negado") t.push("Pedido negado antes: sem saber o motivo, o próximo pedido tende a parar no mesmo ponto.");
+  if (r.banco && r.banco !== PERGUNTAS.banco.opcoes[0] && r.banco !== PERGUNTAS.banco.opcoes[1]) t.push("Faturamento fora da conta PJ: o banco não considera o que entra na sua conta pessoal.");
+  if (r.scr === "Sim, conheço e tenho algumas restrições") t.push("SCR com restrições: precisam ser lidas antes de qualquer pedido.");
+  else if (r.scr && r.scr !== "Sim, conheço meu SCR e está limpo") t.push("SCR nunca consultado: é o primeiro dado que o banco vê, e você ainda não sabe o que está lá.");
+  if (r.ecf === "Sim, mas com atrasos") t.push("ECF com atraso: trava a análise na maioria das linhas governamentais.");
+  else if (/^Não sei/.test(r.ecf || "")) t.push("ECF não confirmada: precisa ser conferida com o contador.");
+  if (r.documentos === "Balanço atrasado ou certidão vencida") t.push("Balanço atrasado ou certidão vencida: o pedido para na fase de documentos.");
+  else if (r.documentos === "Não tenho contador") t.push("Sem contador: o banco pede faturamento e balanço assinados por contador.");
+  else if (r.documentos === "Tenho contador, mas não sei se está tudo em dia") t.push("Documentos não conferidos: balanço, DRE e certidões precisam estar em dia antes do pedido.");
+  if (r.rating === "Não sei / nunca consultei") t.push("Rating bancário desconhecido: cada pedido negado piora a nota seguinte.");
+  else if (r.rating === "Sim, é D, E ou F (ruim)") t.push("Rating D, E ou F: precisa subir antes do pedido.");
+  if (r.protestos === "Sim, tenho protestos/dívidas") t.push("Protestos ou dívidas ativas: barram a aprovação até serem negociados.");
+  else if (r.protestos === "Não sei / nunca consultei") t.push("Protestos não consultados: precisam ser verificados no cartório e nos birôs.");
+  return t;
+}
+function blocoTravas() {
+  const t = travas();
+  return `<section class="${CARTAO}">${titulo("alerta", t.length ? `${t.length} ${t.length === 1 ? "ponto pode" : "pontos podem"} travar sua aprovação hoje` : "Nenhum ponto de trava nas suas respostas")}${t.length ? `<ul class="mt-1 space-y-2 text-[13.5px] text-foreground">${t.map(x => `<li class="flex items-start gap-2">${icone("triangulo", 14, "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${x}</span></li>`).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A leitura completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A leitura completa confirma SCR, rating e protestos antes do pedido.</p>`}</section>`;
+}
+const blocoProximo = () => `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a leitura completa com o Felipe")}<ol class="mt-1 space-y-1.5 text-[13.5px] text-foreground list-decimal pl-5"><li>Consulta do SCR, do rating e dos protestos da empresa.</li><li>As linhas cifradas do mapa, com valor e condição de cada uma.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
 
 const blocoParcial = () => `<section class="${CARTAO}">${titulo("subida", "Sua Rota de Crédito (parcial)", "mb-1")}<p class="text-[13px] text-muted-foreground">Uma linha compatível foi liberada abaixo, no Mapa. As demais camadas permanecem cifradas até a leitura completa do CNPJ com birô oficial.</p></section>`;
 
@@ -431,7 +467,7 @@ const blocoEstado = () => `<section class="${CARTAO}">${titulo("mapa", "Em qual 
 
 function linkWhats() {
   const e = estado.empresa;
-  const linhas = [`Olá, Felipe. Fiz a Pré-Análise e quero liberar a leitura completa da minha Rota.`, `Nome: ${estado.nome}`, e?.razao && `Empresa: ${e.razao}`, estado.cnpj && `CNPJ: ${mascaraCnpj(estado.cnpj)}`, `Objetivo: ${estado.r.objetivo}`, `Valor: ${estado.r.valor_buscado}`, `Protocolo: ${protocolo()}`];
+  const linhas = [`Olá, Felipe. Fiz a Pré-Análise e quero liberar a leitura completa da minha Rota.`, `Nome: ${estado.nome}`, e?.razao && `Empresa: ${e.razao}`, estado.cnpj && `CNPJ: ${mascaraCnpj(estado.cnpj)}`, `Objetivo: ${estado.r.objetivo}`, `Valor: ${estado.r.valor_buscado}`, travas().length ? `Pontos de trava: ${travas().length}` : "", `Protocolo: ${protocolo()}`];
   return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.filter(Boolean).join("\n"))}`;
 }
 
@@ -447,7 +483,7 @@ function resultado(main) {
   main.querySelector("[data-whats]").onclick = () => { estado.tocou = true; enviarContato(); };
   const uf = main.querySelector("[data-uf]");
   if (uf) uf.onchange = () => { estado.uf = uf.value; resultado(main); };
-  else revelar(main.querySelector("[data-blocos]"), [blocoLeitura(conta), blocoNivel(), blocoPorte(), blocoParcial(), blocoMapa(conta)]);
+  else revelar(main.querySelector("[data-blocos]"), [blocoLeitura(conta), blocoTravas(), blocoNivel(), blocoPorte(), blocoParcial(), blocoMapa(conta), blocoProximo()]);
 }
 
 /* Mostra um bloco a cada 0,6 s. Se a pessoa rolar ou tocar, mostra tudo de uma vez. */
