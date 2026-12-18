@@ -179,13 +179,17 @@ footer{margin-top:70px;background:var(--fg);color:#A39E95;padding:30px 0;font-si
 .tline{list-style:none;margin:0;padding:0;position:relative}.tline:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--ln)}
 .tline li{position:relative;padding-left:64px;margin-bottom:16px}
 .tline .dt{position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:var(--fg);color:#F5F2EC;font-weight:800;display:grid;place-items:center;border:4px solid var(--bg)}
-.tc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}.tc h3{font-size:18px}.tc p{margin:4px 0 10px;color:var(--mu)}.tc .vm{margin:0}
+.tc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}.tc h3{font-size:18px}.tc p{margin:4px 0 10px;color:var(--mu)}.tc .vm{margin:0 0 6px}
 .lig{display:grid;gap:12px;max-width:760px}.ls{display:flex;gap:14px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
 .ls b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--acs);color:var(--ac);display:grid;place-items:center}.ls h3{font-size:17px}.ls p{margin:4px 0 0;color:var(--mu)}.say{font-style:italic;color:var(--fg)!important}
 .tom{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tom>div{border-radius:18px;padding:20px 22px}.tom ul{margin:10px 0 0;padding-left:20px}.tom li{margin:6px 0}
 .do{background:var(--oks);color:#0f4a2c}.dont{background:var(--bads);color:#6E1A1A}
 #rot{grid-template-columns:1fr 1fr}#rot label{align-items:flex-start}#rot label:has(input:checked) span{text-decoration:line-through;opacity:.6}
 @media(max-width:700px){.tom,#rot{grid-template-columns:1fr}.tline li{padding-left:56px}}
+.sx{display:flex;align-items:center;gap:6px;margin:0 0 22px;flex-wrap:wrap}.sx div{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px}
+.sx b{width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px}.sx div:nth-child(5){border-color:var(--ac);background:var(--acs)}.sx i{width:18px;height:2px;background:var(--lt)}
+.sub{font-size:20px;margin:28px 0 10px}#sindv .var{background:var(--sf)}
+@media(max-width:700px){.sx i{display:none}}
 @media(max-width:900px){.panel{grid-template-columns:1fr}.phone{position:static}.q4{grid-template-columns:1fr 1fr}.flips{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr 1fr}
 .stepper{display:flex;overflow-x:auto;scrollbar-width:none}.stepper button{flex:none}}
 @media(max-width:700px){svg.mapa{display:none}.tl{display:block}.hint{display:none}.flips{grid-template-columns:1fr}.flip{height:190px}
@@ -205,7 +209,7 @@ footer{margin-top:70px;background:var(--fg);color:#A39E95;padding:30px 0;font-si
 </header>
 
 <nav class="top"><div class="wrap">
-  <a href="#metodo">Método</a><a href="#rotina">Rotina</a><a href="#passos">5 passos</a><a href="#imprevistos">Situações</a><a href="#depois">Depois do sinal</a><a href="#ligacao">Ligação</a><a href="#tom">Tom de voz</a><a href="#teste">Teste</a><a href="#ficha">Antes de usar</a>
+  <a href="#metodo">Método</a><a href="#rotina">Rotina</a><a href="#passos">5 passos</a><a href="#sinal">Cobrar o sinal</a><a href="#imprevistos">Situações</a><a href="#depois">Depois do sinal</a><a href="#ligacao">Ligação</a><a href="#tom">Tom de voz</a><a href="#teste">Teste</a><a href="#ficha">Antes de usar</a>
 </div></nav>
 
 <main>
@@ -235,6 +239,21 @@ footer{margin-top:70px;background:var(--fg);color:#A39E95;padding:30px 0;font-si
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="wbot"><div>Mensagem</div><span></span></div>
     </div></div>
+  </div>
+</div></section>
+
+
+<section class="s" id="sinal"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow">Cobrar o sinal</span><h2>Como pedir e receber o sinal</h2><p>O sinal é o que tira a data da agenda e mostra que a paciente decidiu. Peça só depois que ela souber o valor e escolher o dia. Explique para que serve, envie a chave e combine o prazo.</p></div>
+  <div class="sx rv">
+    <div><b>1</b><span>Valor explicado</span></div><i></i><div><b>2</b><span>Data escolhida</span></div><i></i><div><b>3</b><span>Sinal pedido</span></div><i></i><div><b>4</b><span>Comprovante</span></div><i></i><div><b>5</b><span>Confirmação</span></div>
+  </div>
+  <ol class="tline" id="sinline"></ol>
+  <h3 class="sub rv">Dúvidas da paciente sobre o sinal</h3>
+  <div id="sindv"></div>
+  <div class="tom rv" style="margin-top:18px">
+    <div class="do"><h3>✓ Faça</h3><ul><li>Peça o sinal logo depois que ela escolher a data</li><li>Diga que o valor é descontado do total</li><li>Avise antes o nome que vai aparecer no Pix</li><li>Combine um prazo para o pagamento</li><li>Só considere a data reservada com o comprovante</li><li>Confirme por escrito assim que o comprovante chegar</li></ul></div>
+    <div class="dont"><h3>✕ Evite</h3><ul><li>Mandar a chave antes de ela saber o valor</li><li>Pedir ficha longa antes do sinal</li><li>Enviar chave de outro profissional ou conta pessoal</li><li>Dizer que outra paciente quer o horário quando não é verdade</li><li>Cobrar várias vezes no mesmo dia</li><li>Esquecer de dar baixa no comprovante recebido</li></ul></div>
   </div>
 </div></section>
 
@@ -276,7 +295,7 @@ footer{margin-top:70px;background:var(--fg);color:#A39E95;padding:30px 0;font-si
 </div></section>
 
 <section class="s" id="teste"><div class="wrap">
-  <div class="sh rv"><span class="eyebrow">Teste</span><h2>Teste rápido</h2><p>Oito situações do dia a dia. Escolha o que você faria.</p></div>
+  <div class="sh rv"><span class="eyebrow">Teste</span><h2>Teste rápido</h2><p>Nove situações do dia a dia. Escolha o que você faria.</p></div>
   <div class="quiz rv" id="quiz"></div>
 </div></section>
 
@@ -340,6 +359,23 @@ const DEPOIS=[['Logo após o comprovante','Mande a confirmação completa do pas
  ['No dia seguinte ao procedimento','Pergunte como ela está. Dor forte, sangramento ou qualquer queixa diferente vão para a Dra. na hora.','[nome], como você passou a noite? Qualquer dor forte ou sangramento, me avise na hora.'],
  ['Revisão','Confirme a data do retorno marcada pela Dra.','[nome], sua revisão com a Dra. é [dia] às [hora]. Posso confirmar?'],
  ['Cerca de 30 dias depois','Peça indicação quando ela estiver satisfeita.','[nome], que bom acompanhar sua recuperação. Se alguma amiga quiser conversar com a Dra., pode passar o meu contato.']];
+
+const SINAL=[
+ ['Apresente o sinal','Faça junto com a data escolhida. Explique quanto é, para que serve e que é descontado do total.',['Para reservar o dia [dia], é feito um sinal de [sinal].','Esse valor é descontado do total, e o restante você paga no dia.','Assim que o sinal entra, a data fica bloqueada para você.']],
+ ['Envie a chave','Peça só o necessário para o cadastro e avise o nome que vai aparecer, para ela não estranhar.',['Me manda seu nome completo e data de nascimento?','Segue a chave Pix: [chave]','Vai aparecer o nome [recebedor].','Quando fizer, me manda o comprovante por aqui.']],
+ ['Combine o prazo','Um horário definido evita a conversa parada com a data presa na agenda.',['Consegue fazer até [hora] de hoje?','Até lá eu seguro o dia [dia] para você.']],
+ ['Cobre se o prazo passar','Uma cobrança por vez, sem pressão. Na última, libere a data de verdade.',['[nome], conseguiu fazer o Pix?','[nome], o dia [dia] ainda está separado para você. Consegue fazer o sinal hoje?','[nome], como o sinal não entrou, vou liberar o dia [dia] na agenda. Se quiser, te passo outras datas.']],
+ ['Recebeu o comprovante','Confira o valor e o nome. Responda na hora e mande a confirmação completa do passo 5.',['Recebi! Seu dia [dia] está reservado ✅','Já te mando todas as informações.']]
+];
+const SINDV=[
+ ['"Posso pagar tudo no dia?"',['O sinal é o que bloqueia a data na agenda.','Sem ele, o horário continua livre para outras pacientes.','O valor é descontado do total no dia.']],
+ ['"E se eu precisar desmarcar?"',['Pela nossa regra, [regra de cancelamento e remarcação].']],
+ ['"Esse Pix é seguro?"',['É a conta [da clínica ou da Dra.], no nome de [recebedor].','Se preferir, confirme pelo telefone da clínica: [telefone].']],
+ ['"Só consigo pagar dia [X]"',['Combinado. Seguro a data até [dia].','Se a agenda mudar antes disso, eu te aviso.']],
+ ['"Não tenho esse valor agora"',['Sem problema. Quer que eu veja uma data mais para frente?','Ou, se preferir, o sinal pode ser no cartão pelo link. (só se houver link)']],
+ ['"Já paguei" e não mandou o comprovante',['Ótimo! Me manda o comprovante para eu dar baixa e reservar o seu dia.']],
+ ['O comprovante não abriu',['O comprovante não abriu aqui.','Consegue mandar de novo, em print?']]
+];
 const ROTINA=['Responder quem chamou à noite e no fim de semana','Confirmar os procedimentos e consultas de amanhã','Fazer as retomadas marcadas para hoje','Responder quem chega em até 5 minutos','Cobrar comprovantes combinados para hoje','Conferir se todo sinal pago tem data na agenda','Anotar o dia do próximo contato de cada conversa parada'];
 const QUIZ=[
  ['A paciente escreveu: "quanto custa?". O que você faz?',['Diz que o valor só sai na consulta','Responde o valor e pergunta o que incomoda','Manda a chave Pix para reservar'],1,'Responda o que ela perguntou e leve a conversa para o caso dela.'],
@@ -348,6 +384,7 @@ const QUIZ=[
  ['Você explicou o valor em áudio. E agora?',['Escreve valor, sinal e parcelas','Espera ela responder','Manda outro áudio resumindo'],0,'Valor sempre escrito. Ela relê e mostra em casa.'],
  ['Ela disse "vou pensar". Qual a primeira resposta?',['"Fico no aguardo"','"O que você quer pensar melhor: valor, recuperação ou data?"','"São as últimas vagas, corre!"'],1,'Descubra o que travou antes de responder.'],
  ['Ela disse que achou mais barato em outro lugar.',['Baixa o preço na hora','Fala mal da outra clínica','Mostra o que está incluso e pergunta o que pesou'],2,'Compare o que está incluso. Desconto só com a Dra.'],
+ ['A paciente pergunta se pode pagar tudo no dia.',['Diz que pode, sem problema','Explica que o sinal bloqueia a data e é descontado do total','Diz que outra paciente vai pegar a vaga'],1,'O sinal tem uma função: segurar a data. Explique isso e lembre que ele é descontado.'],
  ['Ela escolheu a data, mas não mandou o comprovante. A data está reservada?',['Sim','Sim, por 24 horas','Não, só com o comprovante'],2,'A data só sai da agenda com o comprovante.'],
  ['Paciente que fez o procedimento ontem diz que está com dor forte.',['Indica um analgésico','Diz que é normal','Passa para a Dra. na hora'],2,'Qualquer queixa depois do procedimento vai para a Dra.']
 ];
@@ -426,6 +463,10 @@ $('#fic').addEventListener('change',()=>{try{localStorage.setItem('metodohurtz-f
 document.addEventListener('click',e=>{const b=e.target.closest('.cv');if(b)copy(b.dataset.c)});
 $('#tline').innerHTML=DEPOIS.map(([a,b,c],i)=>`<li class="rv"><span class="dt">${i+1}</span><div class="tc"><h3>${esc(a)}</h3><p>${esc(b)}</p><div class="vm"><span>${tk(c)}</span><button type="button" class="cv" data-c="${esc(c)}" aria-label="Copiar">${ICO}</button></div></div></li>`).join('');
 (()=>{const k='metodohurtz-rotina-'+new Date().toISOString().slice(0,10);$('#rot').innerHTML=ROTINA.map((f,i)=>`<label><input type="checkbox" id="r${i}"><span><b>${i+1}.</b> ${esc(f)}</span></label>`).join('');try{JSON.parse(localStorage.getItem(k)||'[]').forEach(i=>{const x=$('#r'+i);if(x)x.checked=true})}catch(e){}$('#rot').addEventListener('change',()=>{try{localStorage.setItem(k,JSON.stringify([...document.querySelectorAll('#rot input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null)))}catch(e){}})})();
+
+
+$('#sinline').innerHTML=SINAL.map(([a,b,ms],i)=>`<li class="rv"><span class="dt">${i+1}</span><div class="tc"><h3>${esc(a)}</h3><p>${esc(b)}</p>${ms.map(c=>`<div class="vm"><span>${tk(c)}</span><button type="button" class="cv" data-c="${esc(c.replace(/ \(só.*\)$/,''))}" aria-label="Copiar">${ICO}</button></div>`).join('')}</div></li>`).join('');
+$('#sindv').innerHTML=SINDV.map(([a,ms])=>`<details class="var rv"><summary>${esc(a)}</summary>${ms.map(c=>`<div class="vm"><span>${tk(c)}</span><button type="button" class="cv" data-c="${esc(c.replace(/ \(só.*\)$/,''))}" aria-label="Copiar">${ICO}</button></div>`).join('')}</details>`).join('');
 
 /* animações de entrada e menu */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
