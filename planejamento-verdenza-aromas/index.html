@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#181614">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF92lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjAtMTEtMjNUMTQ6NDM6MzMtMDM6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIwLTExLTIzVDE1OjAwOjMyLTAzOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIwLTExLTIzVDE1OjAwOjMyLTAzOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmNlNTQxZTc0LTIyYTItNGMyMS05NzBlLWY3MjVkY2UwNjA0YiIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOmRkM2JlZmUzLWRmY2QtMGE0MC1iZDVjLWI1ZjY0MGQyZDJlYyIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjVlZTc4NWEwLTM1MDUtNGI5OS05YTI5LWRmYjdlZjgxMGQ1NiI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6NWVlNzg1YTAtMzUwNS00Yjk5LTlhMjktZGZiN2VmODEwZDU2IiBzdEV2dDp3aGVuPSIyMDIwLTExLTIzVDE0OjQzOjMzLTAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6Y2U1NDFlNzQtMjJhMi00YzIxLTk3MGUtZjcyNWRjZTA2MDRiIiBzdEV2dDp3aGVuPSIyMDIwLTExLTIzVDE1OjAwOjMyLTAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4P/8ZyAAAKTElEQVRogd2aeZDT5RnHP+/vTLLJHtkbUEAUEetBRcSDIl5Vi+sBaAsqAuJRq+igdCyK4lXrMa6tZ0e0BcXxbq1ab4tKRaiIVGUEFSqyC5vdTbI5f+fbPwJaC7jJ7sJM+51JMpO8z/s+3zzn+74/IaXk/wFaEWPuAYYBJLqgPAKKAPABhXQGzADo6i7UEu4Dnv2+AcUQmTh1+m31ulzGOedUMmqEi6FuBjeHEmzgqy/CPLZY56XXdBobfcojEs/rveZSShLxGL+aeyXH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">
+<title>Verdenza Aromas | Planejamento do TikTok Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: #F5F2EC; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #181614; font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.muted { color: #8C8880; }
+.hero { padding: 28px 0 30px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 13px; margin-bottom: 36px; }
+.logo { height: 30px; mix-blend-mode: multiply; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
+.hero .dark { margin: 24px 0 12px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C06018; margin-bottom: 8px; }
+.lead { font-size: 17px; color: #3D3A36; max-width: 820px; margin-bottom: 18px; }
+.src { font-size: 13px; color: #8C8880; margin-top: 8px; }
+.nav { position: sticky; top: 0; z-index: 5; background: #181614; }
+.nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav a { color: #E8E4DC; text-decoration: none; font-size: 14px; font-weight: 500; padding: 14px 12px; white-space: nowrap; }
+.nav a:hover { color: #E2A87A; }
+.sec { padding: 40px 0 8px; border-top: 1px solid #E8E4DC; }
+.sec:first-child { border-top: 0; }
+h2.t { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 12px; }
+h2 { font-size: 19px; font-weight: 700; margin: 26px 0 12px; }
+h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+p { margin-bottom: 10px; }
+.card { background: #FFFDF9; border: 1px solid #E8E4DC; border-top: 3px solid #C06018; border-radius: 10px; padding: 18px 20px; }
+.card.g { border-top-color: #1A7A4A; }
+.card.n { border-top-color: #3D3A36; }
+.grid2, .grid3, .grid4, .grid5 { display: grid; gap: 14px; }
+.grid2 { grid-template-columns: repeat(2, 1fr); }
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid5 { grid-template-columns: repeat(5, 1fr); }
+.num { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+.num.s { font-size: 26px; }
+.grid5 .num { font-size: 23px; }
+.lbl { font-size: 13.5px; color: #3D3A36; margin-top: 4px; }
+.g-txt { color: #1A7A4A; }
+.dark { background: #181614; color: #F5F2EC; border-radius: 12px; padding: 24px 26px; }
+.dark .num { color: #E2A87A; }
+.dark .lbl { color: #E8E4DC; }
+.dark .kicker { margin-bottom: 14px; }
+.dark .src { color: #8C8880 !important; margin-top: 14px !important; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; background: #FFFDF9; border: 1px solid #E8E4DC; font-size: 15px; }
+th { background: #EFEAE1; text-align: left; font-size: 12px; font-weight: 700; color: #3D3A36; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 14px; }
+td { padding: 10px 14px; border-top: 1px solid #E8E4DC; vertical-align: top; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+tr.best td { background: #EEF6F1; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: #F9EDE3; color: #73380D; white-space: nowrap; }
+.tag.g { background: #E3F1E9; color: #1A7A4A; }
+.tag.n { background: #EFEAE1; color: #3D3A36; }
+.bar { height: 22px; background: #EFEAE1; border-radius: 5px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #C06018; }
+.barrow { display: grid; grid-template-columns: 260px 1fr 170px; gap: 14px; align-items: center; margin-bottom: 10px; font-size: 15px; }
+.barrow .v { text-align: right; font-weight: 700; }
+ul.clean { list-style: none; }
+ul.clean li { padding-left: 18px; position: relative; margin-bottom: 7px; }
+ul.clean li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #C06018; position: absolute; left: 1px; top: 9px; }
+.flow { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr; align-items: center; }
+.flow .st { background: #FFFDF9; border: 1px solid #E8E4DC; border-radius: 10px; padding: 14px 16px; height: 100%; font-size: 15px; }
+.flow .st b { display: block; color: #C06018; font-size: 22px; line-height: 1; margin-bottom: 6px; }
+.flow .ar { text-align: center; color: #C06018; font-size: 22px; font-weight: 700; }
+.vid { display: grid; grid-template-columns: 130px 1fr; gap: 16px; background: #FFFDF9; border: 1px solid #E8E4DC; border-radius: 10px; padding: 14px; }
+.vid img { width: 130px; height: 231px; object-fit: cover; border-radius: 8px; display: block; }
+.vid .q { font-size: 15.5px; font-style: italic; color: #3D3A36; border-left: 3px solid #C06018; padding-left: 10px; margin: 8px 0 10px; }
+.vid .meta { font-size: 13px; color: #8C8880; }
+.vid p { font-size: 15px !important; }
+.vid .leg { font-size: 13.5px; color: #3D3A36; background: #F5F2EC; border-radius: 6px; padding: 8px 10px; margin-top: 8px; }
+.week { display: grid; grid-template-columns: 160px 1fr 1fr; background: #FFFDF9; border: 1px solid #E8E4DC; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+.week > div { padding: 14px 16px; font-size: 15px; }
+.week .when { background: #181614; color: #F5F2EC; font-size: 13px; }
+.week .when b { display: block; font-size: 17px; color: #E2A87A; margin-bottom: 2px; }
+.week .who { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8C8880; margin-bottom: 4px; }
+.week .col2 { border-left: 1px solid #E8E4DC; }
+.split { display: flex; height: 48px; border-radius: 10px; overflow: hidden; font-weight: 700; font-size: 15px; }
+.split div { display: flex; align-items: center; padding: 0 16px; }
+.note { background: #F9EDE3; border-radius: 10px; padding: 14px 18px; font-size: 15px; color: #4E2508; }
+details { background: #FFFDF9; border: 1px solid #E8E4DC; border-radius: 10px; margin-bottom: 10px; }
+details summary { cursor: pointer; padding: 14px 18px; font-size: 16px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "+"; color: #C06018; font-weight: 700; display: inline-block; width: 20px; }
+details[open] summary::before { content: "−"; }
+details .tw { padding: 0 14px 14px; }
+details table { font-size: 14px; }
+details th, details td { padding: 8px 10px; }
+.foot2 { padding: 30px 28px 40px; font-size: 13px; color: #8C8880; }
+/* ajustes do documento A4 que não valem na página */
+[style*="margin-top:26px"], [style*="margin-top:24px"], [style*="margin-top:34px"], [style*="margin-top:28px"] { margin-top: 16px !important; }
+h2[style] { margin-top: 18px !important; }
+h3[style] { margin: 18px 0 10px !important; }
+@media (max-width: 860px) {
+  .grid3, .grid5 { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+  .barrow { grid-template-columns: 1fr 120px; }
+  .barrow .bar { display: none; }
+  .flow { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow .ar { display: none; }
+  .week { grid-template-columns: 1fr; }
+  .week .col2 { border-left: 0; border-top: 1px solid #E8E4DC; }
+  .split div:first-child { width: 80% !important; }
+  .split div:last-child { width: 20% !important; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 18px; }
+  .top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .grid3 { grid-template-columns: 1fr; }
+  .num { font-size: 28px; }
+  .grid5 .num { font-size: 19px; }
+  .grid5 .card, .grid3 .card { padding: 14px; }
+  .grid5 { gap: 10px; }
+  th[style] { width: auto !important; }
+  .barrow { grid-template-columns: 1fr; gap: 2px; margin-bottom: 12px; }
+  .barrow .v { text-align: left; }
+  .vid { grid-template-columns: 96px 1fr; gap: 12px; }
+  .vid img { width: 96px; height: 171px; }
+  table { font-size: 14px; }
+  td, th { padding: 8px 10px; }
+}
+
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><img src="img/hurtz.png" alt="Hurtz" class="logo"><span class="muted">Documento para Verdenza Aromas · versão de 19/12/2026</span></div>
+  <div class="kicker">Verdenza Aromas · Mês 1</div>
+  <h1>Planejamento do TikTok Shop</h1>
+  <p class="lead">Período: 22/12/2026 a 20/01/2027. Verba: até R$ 1.000 no mês, com o imposto incluído.</p>
+  <div class="dark" style="margin-top:70px">
+    <div class="kicker" style="color:#E2A87A">Números atuais</div>
+    <div class="grid3" style="gap:34px">
+      <div><div class="num">R$ 5.757,39</div><div class="lbl">vendidos na loja do TikTok de 18/11 a 17/12, em 95 pedidos</div></div>
+      <div><div class="num">27 pedidos</div><div class="lbl">vieram do anúncio de 03 a 17/12, somando R$ 1.939,20 em vendas</div></div>
+      <div><div class="num">R$ 7,53</div><div class="lbl">de anúncio por pedido no mesmo período</div></div>
+    </div>
+    <div class="src" style="color:#8C8880;margin-top:18px">Fonte: Central do Vendedor do TikTok Shop, leitura de 17/12/2026.</div>
+  </div>
+  <p class="src">Preparado pela Hurtz Company para Ana Paula Oliveira e Luciano. Gestor: Vinicius.</p>
+</div></header>
+<nav class="nav"><div class="wrap"><a href="#resumo">Resumo</a><a href="#resultado">Resultado</a><a href="#anuncio">Como funciona</a><a href="#acoes">Ações</a><a href="#videos">Vídeos</a><a href="#gravacao">Gravação</a><a href="#cronograma">Cronograma</a><a href="#verba">Verba</a><a href="#pendencias">Pendências</a><a href="#roteiros">Roteiros</a></div></nav>
+<main class="wrap">
+<section class="sec" id="resumo">
+  <div class="kicker">01 · Resumo do plano</div>
+  <h2 class="t">Resumo do plano</h2>
+  <p class="lead">Neste mês, toda a verba vai para o TikTok Shop. Google Shopping, Facebook e Instagram ficam para o mês 2.</p>
+
+  <div class="grid2" style="margin-top:34px">
+    <div class="card"><h3>Objetivo</h3><p style="margin:0">Aumentar os pedidos do anúncio no TikTok Shop com custo de até R$ 10 por pedido. O limite muda quando recebermos a margem dos produtos.</p></div>
+    <div class="card"><h3>Canal</h3><p style="margin:0">TikTok Shop. A compra é feita dentro do TikTok.</p></div>
+    <div class="card"><h3>Produtos</h3><p style="margin:0">Semente de uva 500 ml e kit de 3 óleos de 30 ml a partir de 22/12. Rosa mosqueta 500 ml e rícino 500 ml a partir de 04/01, depois da gravação.</p></div>
+    <div class="card"><h3>Vídeos</h3><p style="margin:0">4 editados. 6 roteiros para a gravação de 28/12 e 1 opcional de alecrim 500 ml.</p></div>
+    <div class="card"><h3>Verba</h3><p style="margin:0">R$ 880 para anúncio e R$ 120 para imposto. Avisamos no grupo quando o gasto chegar a R$ 700.</p></div>
+    <div class="card"><h3>Acompanhamento</h3><p style="margin:0">Relatório toda segunda-feira no grupo: gasto, pedidos, custo por pedido, vendas e vídeo com mais pedidos.</p></div>
+  </div>
+
+  <h2>Datas</h2>
+  <div class="tw"><table>
+    <tr><th style="width:170px">Data</th><th>O que acontece</th></tr>
+    <tr><td><b>Até 21/12</b></td><td>Ok de vocês para publicar os vídeos e ajustar a conta</td></tr>
+    <tr><td><b>22/12</b></td><td>Publicação dos 4 vídeos de semente de uva e kit</td></tr>
+    <tr><td><b>28/12</b></td><td>Gravação de rosa mosqueta e rícino. Primeiro relatório</td></tr>
+    <tr><td><b>04/01</b></td><td>Publicação dos vídeos de rosa mosqueta e rícino</td></tr>
+    <tr><td><b>18/01</b></td><td>Resultado do mês e proposta para o mês 2</td></tr>
+  </table></div>
+</section><section class="sec" id="resultado">
+  <div class="kicker">02 · Resultado do TikTok Shop</div>
+  <h2 class="t">Resultado do TikTok Shop até 19/12</h2>
+
+  <h2 style="margin-top:22px">Vendas da loja no TikTok, 18/11 a 17/12</h2>
+  <div class="grid3">
+    <div class="card n"><div class="num s">R$ 5.757,39</div><div class="lbl">vendas: valor total dos pedidos feitos na loja</div></div>
+    <div class="card n"><div class="num s">95</div><div class="lbl">pedidos</div></div>
+    <div class="card n"><div class="num s">R$ 60,60</div><div class="lbl">valor médio por pedido (vendas divididas por pedidos)</div></div>
+  </div>
+
+  <h3 style="margin:26px 0 14px">Origem das vendas</h3>
+  <div class="barrow"><div>Página do produto (busca e aba Loja)</div><div class="bar"><span style="width:57.6%"></span></div><div class="v">R$ 3.313,93 · 58%</div></div>
+  <div class="barrow"><div>Vídeos de afiliados</div><div class="bar"><span style="width:22.1%"></span></div><div class="v">R$ 1.272,37 · 22%</div></div>
+  <div class="barrow"><div>Vídeos da própria Verdenza</div><div class="bar"><span style="width:20.3%"></span></div><div class="v">R$ 1.171,09 · 20%</div></div>
+  <p class="src">Afiliado: criador que divulga o produto e recebe comissão por venda. De 16/11 a 15/12, 14 afiliados venderam produtos da Verdenza.</p>
+
+  <h2>Anúncio atual, 03 a 17/12</h2>
+  <div class="grid5">
+    <div class="card"><div class="num s">27</div><div class="lbl">pedidos pelo anúncio</div></div>
+    <div class="card"><div class="num s">R$ 1.939,20</div><div class="lbl">em vendas pelo anúncio</div></div>
+    <div class="card"><div class="num s">R$ 203,26</div><div class="lbl">de custo do anúncio</div></div>
+    <div class="card g"><div class="num s g-txt">R$ 7,53</div><div class="lbl">de anúncio por pedido</div></div>
+    <div class="card g"><div class="num s g-txt">9,54</div><div class="lbl">de retorno: R$ 9,54 em vendas a cada R$ 1</div></div>
+  </div>
+
+  <h3 style="margin:26px 0 12px">Pedidos pelo anúncio, por produto (03 a 17/12)</h3>
+  <div class="tw"><table>
+    <tr><th>Produto</th><th class="r">Pedidos</th><th class="r">Custo por pedido</th><th></th></tr>
+    <tr class="best"><td><b>Semente de uva 500 ml</b></td><td class="r"><b>15</b></td><td class="r">R$ 6,92</td><td><span class="tag g">Mais pedidos e menor custo</span></td></tr>
+    <tr><td>Rosa mosqueta 500 ml</td><td class="r">7</td><td class="r">R$ 7,74</td><td></td></tr>
+    <tr><td>Alecrim 500 ml</td><td class="r">2</td><td class="r">R$ 11,04</td><td><span class="tag n">Sem vídeo próprio</span></td></tr>
+    <tr><td>Ojon, abacate e rícino 500 ml</td><td class="r">3</td><td class="r">R$ 7,72</td><td></td></tr>
+  </table></div>
+  <p class="src">Última semana, 12 a 19/12: 12 pedidos, R$ 835,97 em vendas e R$ 7,77 por pedido. Fonte: Central do Vendedor do TikTok Shop, leituras de 17 e 19/12/2026.</p>
+</section><section class="sec" id="anuncio">
+  <div class="kicker">03 · Como funciona o anúncio</div>
+  <h2 class="t">Como funciona o anúncio do TikTok Shop</h2>
+  <p class="lead">O anúncio do TikTok Shop se chama GMV Max. O TikTok escolhe o público, o vídeo e o lugar do app onde o anúncio aparece.</p>
+
+  <h2>Etapas da compra</h2>
+  <div class="flow">
+    <div class="st"><b>1</b>A pessoa vê um vídeo da Verdenza no TikTok</div><div class="ar">›</div>
+    <div class="st"><b>2</b>Toca no produto que aparece no vídeo</div><div class="ar">›</div>
+    <div class="st"><b>3</b>Paga dentro do TikTok</div><div class="ar">›</div>
+    <div class="st"><b>4</b>A Verdenza recebe o pedido e envia</div>
+  </div>
+
+  <h2>Cobrança</h2>
+  <div class="grid2">
+    <div class="card"><h3>Cobrança por venda</h3><p style="margin:0">A campanha principal não tem orçamento diário. Com a meta de retorno atual, o custo é de cerca de R$ 11 a cada R$ 100 vendidos pelo anúncio.</p></div>
+    <div class="card"><h3>Pedido cancelado</h3><p style="margin:0">Em pedido cancelado ou devolvido, o TikTok devolve o custo do anúncio.</p></div>
+  </div>
+
+  <h2>O que a Hurtz ajusta</h2>
+  <div class="tw"><table>
+    <tr><th style="width:250px">Item</th><th>Como usamos</th></tr>
+    <tr><td><b>Vídeos</b></td><td>Cada vídeo é ligado a um produto. O TikTok usa o vídeo nos anúncios desse produto.</td></tr>
+    <tr><td><b>Produtos</b></td><td>Quais produtos entram na campanha.</td></tr>
+    <tr><td><b>Meta de retorno</b></td><td>Hoje é 9: o TikTok busca R$ 9 em vendas para cada R$ 1 de anúncio. Com meta menor, o TikTok mostra mais o anúncio e o custo por pedido sobe.</td></tr>
+  </table></div>
+
+  <h2>Por que começar pelo TikTok Shop</h2>
+  <ul class="clean">
+    <li>O anúncio trouxe 27 pedidos de 03 a 17/12.</li>
+    <li>Cada pedido do anúncio custou R$ 7,53. Para o site, a estimativa da reunião de 14/12 é de R$ 40 por venda.</li>
+    <li>R$ 880 divididos entre três canais dariam R$ 9,78 por dia para cada um.</li>
+  </ul>
+</section><section class="sec" id="acoes">
+  <div class="kicker">04 · Ações do mês</div>
+  <h2 class="t">Ações do mês</h2>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card">
+      <h3>1. Vídeos dos produtos mais vendidos</h3>
+      <p>Semente de uva 500 ml, rosa mosqueta 500 ml e rícino 500 ml são os mais vendidos no TikTok Shop, segundo vocês. O kit de 3 óleos está entre os mais vendidos nos outros canais.</p>
+      <p style="margin:0">Cada produto terá pelo menos dois vídeos com aberturas diferentes, para compararmos os pedidos de cada abertura.</p>
+    </div>
+    <div class="card">
+      <h3>2. Ajustes na conta</h3>
+      <ul class="clean" style="margin:0">
+        <li>Baixar o limite diário da campanha automática (rosa mosqueta 100 ml) de R$ 1.000 para R$ 20. Ela gastou R$ 0,47 de 12 a 19/12.</li>
+        <li>Desligar os vídeos que o TikTok cria sozinho, com legenda em inglês.</li>
+        <li>Ligar os vídeos do kit ao kit de 30 ml, e não ao de 100 ml.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Uso da verba</h3>
+      <p>No ritmo de 03 a 17/12, o anúncio gastaria cerca de R$ 435 em 30 dias. O restante entra em etapas:</p>
+      <ul class="clean" style="margin:0">
+        <li>Semana 1: meta de retorno em 9 enquanto os vídeos novos começam.</li>
+        <li>Semana 2: meta em 8,2, valor sugerido pelo TikTok, se o custo por pedido estiver em até R$ 10.</li>
+        <li>Semana 4: R$ 10 por dia, durante 7 dias, no vídeo com mais pedidos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4. Relatório semanal</h3>
+      <p style="margin:0">Toda segunda-feira, no grupo: gasto, pedidos, custo por pedido, vendas e vídeo com mais pedidos na semana. As regras abaixo usam esses números.</p>
+    </div>
+  </div>
+
+  <h2>Regras de decisão</h2>
+  <div class="tw"><table>
+    <tr><th style="width:470px">Situação</th><th>O que fazemos</th></tr>
+    <tr><td>Vídeo trouxe pedido</td><td>Continua no anúncio. Fazemos uma nova versão dele</td></tr>
+    <tr><td>Vídeo gastou R$ 20 sem pedido</td><td>Sai do anúncio e continua no perfil</td></tr>
+    <tr><td>Gasto da semana abaixo de R$ 150 e custo por pedido de até R$ 10</td><td>Meta de retorno passa de 9 para 8,2</td></tr>
+    <tr><td>Custo por pedido acima de R$ 10 por 7 dias</td><td>Meta de retorno volta para 9</td></tr>
+    <tr><td>Gasto do mês chega a R$ 700</td><td>Avisamos no grupo</td></tr>
+    <tr><td>Gasto do mês chega a R$ 880</td><td>Subimos a meta de retorno ou pausamos, com o ok de vocês</td></tr>
+  </table></div>
+</section><section class="sec" id="videos">
+  <div class="kicker">05 · Vídeos prontos</div>
+  <h2 class="t">Vídeos para publicar em 22/12</h2>
+  <p class="lead">Feitos com as gravações do videomaker. Cortamos trechos, tiramos a música e colocamos "Toque e compre" no final. Cada produto tem duas aberturas.</p>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="vid"><img src="img/semente-de-uva-A-varios-cuidados-2.jpg" alt="">
+      <div><div class="meta">Semente de uva 500 ml · 32 s</div><div class="q">"O que eu gosto desse óleo é que ele acompanha vários cuidados"</div><p style="font-size:17px;margin:0">Uso do mesmo óleo em massagem, depois do banho e no cabelo.</p>
+      <div class="leg">Legenda: Óleo de semente de uva 500 ml, para pele e cabelo. Textura leve e frasco com válvula.</div></div></div>
+    <div class="vid"><img src="img/semente-de-uva-B-dois-em-um-6.jpg" alt="">
+      <div><div class="meta">Semente de uva 500 ml · 29 s</div><div class="q">"Se você gosta dessa praticidade de dois em um"</div><p style="font-size:17px;margin:0">Uso na pele depois do banho e nas pontas do cabelo.</p>
+      <div class="leg">Legenda: Um óleo só para a pele depois do banho e para as pontas do cabelo. Semente de uva 500 ml.</div></div></div>
+    <div class="vid"><img src="img/kit-3-oleos-A-cabelo-ressecado-6.jpg" alt="">
+      <div><div class="meta">Kit de 3 óleos, 30 ml cada · 42 s</div><div class="q">"Se o seu cabelo está ressecado, sem brilho, áspero"</div><p style="font-size:17px;margin:0">Começa pelo cabelo ressecado e apresenta os três óleos.</p>
+      <div class="leg">Legenda: Kit com ojon, alecrim e rícino, 30 ml cada, para a rotina do cabelo.</div></div></div>
+    <div class="vid"><img src="img/kit-3-oleos-B-como-usar-2.jpg" alt="">
+      <div><div class="meta">Kit de 3 óleos, 30 ml cada · 32 s</div><div class="q">"Cada óleo entra na sua rotina de um jeito diferente"</div><p style="font-size:17px;margin:0">Onde usar cada óleo do kit.</p>
+      <div class="leg">Legenda: Ojon no comprimento e nas pontas, alecrim no couro cabeludo e rícino em pouca quantidade.</div></div></div>
+  </div>
+
+  <div class="note" style="margin-top:24px">Os vídeos falam de hidratação, brilho, maciez, textura e modo de uso. Até recebermos a documentação da Anvisa, nenhum anúncio fala de manchas, cicatrizes, queda ou caspa.</div>
+</section><section class="sec" id="gravacao">
+  <div class="kicker">06 · Gravação de 28/12</div>
+  <h2 class="t">Roteiros para a gravação de 28/12</h2>
+  <p class="lead">Seis vídeos de rosa mosqueta e rícino, e um opcional de alecrim. Cada um tem uma abertura diferente. Depois de publicados, comparamos os pedidos de cada um. Roteiro cena a cena no fim da página.</p>
+
+  <div class="tw"><table style="margin-top:24px">
+    <tr><th style="width:40px">#</th><th style="width:150px">Produto</th><th>Abertura (primeiros 3 segundos)</th><th>O que o vídeo mostra</th><th class="r">Tempo</th></tr>
+    <tr><td>1</td><td>Rosa mosqueta 500 ml</td><td>"Repara na cor do frasco antes de comprar óleo."</td><td>O frasco âmbar protege o óleo da luz</td><td class="r">28 s</td></tr>
+    <tr><td>2</td><td>Rosa mosqueta 500 ml</td><td>"Olha o brilho que fica na pele."</td><td>Aplicação na pele úmida, depois do banho</td><td class="r">22 s</td></tr>
+    <tr><td>3</td><td>Rosa mosqueta 500 ml</td><td>"Vem embalar um pedido de rosa mosqueta comigo."</td><td>Origem do óleo, proteção do frasco e folheto</td><td class="r">26 s</td></tr>
+    <tr><td>4</td><td>Rícino 500 ml</td><td>"Olha como esse óleo é grosso."</td><td>Textura e uso no comprimento e nas pontas</td><td class="r">25 s</td></tr>
+    <tr><td>5</td><td>Rícino 500 ml</td><td>"Não usa esse tanto de rícino no cabelo."</td><td>A quantidade certa para o cabelo não pesar</td><td class="r">26 s</td></tr>
+    <tr><td>6</td><td>Rícino 500 ml</td><td>"Se o seu rícino acaba rápido, olha esse tamanho."</td><td>O frasco de 500 ml rende mais de 16 de 30 ml</td><td class="r">22 s</td></tr>
+    <tr><td>7</td><td>Alecrim 500 ml <span class="tag n">opcional</span></td><td>"Eu faço isso antes de lavar o cabelo."</td><td>Massagem no couro cabeludo com poucas gotas</td><td class="r">24 s</td></tr>
+  </table></div>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card n">
+      <h3>Para o videomaker</h3>
+      <ul class="clean" style="margin:0">
+        <li>Vertical, sem música e sem legenda no arquivo</li>
+        <li>Frasco com o rótulo novo, de frente para a câmera</li>
+        <li>10 segundos só do produto e das mãos usando o óleo</li>
+        <li>Vídeo 3: caixa, proteção e folheto da marca</li>
+        <li>Vídeo 6: frascos de rícino de 30 ml e de 500 ml</li>
+      </ul>
+    </div>
+    <div class="card n">
+      <h3>Dois finais em cada vídeo</h3>
+      <p><b>TikTok Shop:</b> "Toca no produto aqui embaixo e compra o seu."</p>
+      <p style="margin:0"><b>Site, para o mês 2:</b> "Toca no anúncio e compra no nosso site."</p>
+      <p class="src" style="margin-top:14px">Com os dois finais gravados, os vídeos servem também para o site, sem nova gravação.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:22px"><b>Confirmar no rótulo antes de gravar:</b> a rosa mosqueta de 500 ml é pura e prensada a frio; todo frasco de 500 ml vem com válvula; o rícino de 500 ml é indicado para pele; e o modo de uso do alecrim no couro cabeludo.</div>
+</section><section class="sec" id="cronograma">
+  <div class="kicker">07 · Cronograma</div>
+  <h2 class="t">Cronograma de 22/12 a 20/01</h2>
+
+  <div style="margin-top:28px">
+    <div class="week"><div class="when"><b>Até 21/12</b>segunda-feira</div>
+      <div><div class="who">Hurtz</div>Vídeos, legendas e produtos de cada vídeo prontos para publicar.</div>
+      <div class="col2"><div class="who">Verdenza</div>Ok para publicar os vídeos e ajustar a conta. Confirmar a gravação de 28/12.</div></div>
+    <div class="week"><div class="when"><b>Semana 1</b>22 a 27/12</div>
+      <div><div class="who">Hurtz</div>Publica os 4 vídeos ligados à semente de uva e ao kit. Ajusta a campanha automática e desliga os vídeos automáticos. Meta de retorno fica em 9.</div>
+      <div class="col2"><div class="who">Verdenza</div>Confirma no rótulo os pontos dos roteiros.</div></div>
+    <div class="week"><div class="when"><b>28/12</b>segunda-feira</div>
+      <div><div class="who">Hurtz</div>Primeiro relatório no grupo.</div>
+      <div class="col2"><div class="who">Verdenza</div>Gravação dos roteiros 1 a 6, e do 7 se aprovado. Envio dos arquivos brutos.</div></div>
+    <div class="week"><div class="when"><b>Semana 2</b>29/12 a 03/01</div>
+      <div><div class="who">Hurtz</div>Edita os vídeos novos. Aplica as regras de decisão da seção Ações.</div>
+      <div class="col2"><div class="who">Verdenza</div>Aprova os vídeos editados.</div></div>
+    <div class="week"><div class="when"><b>Semana 3</b>04 a 10/01</div>
+      <div><div class="who">Hurtz</div>Publica os vídeos de rosa mosqueta e rícino. Relatório em 04/01.</div>
+      <div class="col2"><div class="who">Verdenza</div>Envia a documentação da Anvisa, se ainda não tiver enviado.</div></div>
+    <div class="week"><div class="when"><b>Semana 4</b>11 a 17/01</div>
+      <div><div class="who">Hurtz</div>R$ 10 por dia, por 7 dias, no vídeo com mais pedidos, se houver verba. Nova versão desse vídeo. Relatório em 11/01.</div>
+      <div class="col2"><div class="who">Verdenza</div>Sem tarefa prevista.</div></div>
+    <div class="week"><div class="when"><b>18 a 20/01</b>fechamento</div>
+      <div><div class="who">Hurtz</div>Relatório do mês e proposta do mês 2 em 18/01.</div>
+      <div class="col2"><div class="who">Verdenza</div>Decide a verba e os canais do mês 2.</div></div>
+  </div>
+</section><section class="sec" id="verba">
+  <div class="kicker">08 · Verba</div>
+  <h2 class="t">Verba de até R$ 1.000 no mês</h2>
+
+  <h2 style="margin-top:24px">Divisão da verba</h2>
+  <div class="split"><div style="width:88%;background:#C06018;color:#fff">R$ 880 · anúncio no TikTok Shop</div><div style="width:12%;background:#E8E4DC;color:#3D3A36;justify-content:center">R$ 120</div></div>
+  <p class="src">R$ 120 para imposto: estimativa de 12%, feita na reunião de 14/12.</p>
+
+  <h2>Estimativa para 30 dias</h2>
+  <div class="tw"><table>
+    <tr><th>Cenário</th><th class="r">Custo do anúncio</th><th class="r">Vendas pelo anúncio</th><th class="r">Pedidos</th></tr>
+    <tr><td>Ritmo de 03 a 17/12 mantido por 30 dias</td><td class="r">cerca de R$ 435</td><td class="r">cerca de R$ 4.150</td><td class="r">cerca de 58</td></tr>
+    <tr><td>Verba de anúncio inteira, com meta de retorno 8,2</td><td class="r">R$ 880</td><td class="r">cerca de R$ 7.200</td><td class="r">cerca de 100</td></tr>
+  </table></div>
+  <p class="src">Cálculo com os números de 03 a 17/12 (média de R$ 71,82 por pedido do anúncio). Não é garantia de resultado. Para gastar R$ 880, o anúncio precisa vender cerca de R$ 7.200 no mês.</p>
+
+  <h2>Saldo de anúncio</h2>
+  <div class="grid2">
+    <div class="card n"><div class="num s">R$ 57,81</div><div class="lbl">saldo em 19/12/2026</div></div>
+    <div class="card n"><p style="margin:0">De 17 para 19/12, o saldo caiu de R$ 57,86 para R$ 57,81. O custo da campanha principal nesse período não foi descontado do saldo. O saldo cobre a campanha automática e os R$ 70 da semana 4. Não precisa recarregar agora.</p></div>
+  </div>
+
+  <h2>Definições</h2>
+  <div class="tw"><table>
+    <tr><th style="width:280px">Métrica</th><th>Definição</th></tr>
+    <tr><td><b>Pedido</b></td><td>Compra feita a partir do anúncio, contada pelo TikTok Shop</td></tr>
+    <tr><td><b>Custo por pedido</b></td><td>Valor gasto em anúncio dividido pelo número de pedidos</td></tr>
+    <tr><td><b>Vendas pelo anúncio</b></td><td>Valor dos pedidos que vieram do anúncio (receita bruta no painel do TikTok)</td></tr>
+    <tr><td><b>Retorno</b></td><td>Vendas pelo anúncio divididas pelo custo. Retorno 9 = R$ 9 em vendas a cada R$ 1 de anúncio</td></tr>
+  </table></div>
+  <p class="src">Fonte de todos os números: Central do Vendedor do TikTok Shop.</p>
+</section><section class="sec" id="pendencias">
+  <div class="kicker">09 · O que precisamos de vocês</div>
+  <h2 class="t">O que precisamos de vocês</h2>
+
+  <div class="tw"><table style="margin-top:26px">
+    <tr><th style="width:40px">#</th><th>Item</th><th>Para quê</th><th class="r">Até</th></tr>
+    <tr><td>1</td><td>Ok para publicar os 4 vídeos no perfil da Verdenza, ligados aos produtos</td><td>A campanha só usa vídeo publicado</td><td class="r">21/12</td></tr>
+    <tr><td>2</td><td>Ok para baixar o limite da campanha automática de R$ 1.000 para R$ 20 por dia</td><td>Manter o gasto dentro dos R$ 1.000</td><td class="r">21/12</td></tr>
+    <tr><td>3</td><td>Ok para desligar os vídeos automáticos do TikTok</td><td>Deixar no perfil só os vídeos da marca</td><td class="r">21/12</td></tr>
+    <tr><td>4</td><td>O desconto de 15% de fim de ano vale no TikTok Shop? Até quando?</td><td>Usar o preço certo nos vídeos e no relatório</td><td class="r">21/12</td></tr>
+    <tr><td>5</td><td>Confirmar a gravação de 28/12 com o videomaker</td><td>Manter as datas de janeiro</td><td class="r">22/12</td></tr>
+    <tr><td>6</td><td>Rótulos: pureza e prensagem da rosa mosqueta, válvula nos 500 ml, rícino para pele e modo de uso do alecrim</td><td>Confirmar as falas dos roteiros</td><td class="r">27/12</td></tr>
+    <tr><td>7</td><td>Margem dos produtos no TikTok Shop: os 20% já descontam comissão, frete e imposto?</td><td>Definir o custo máximo por pedido</td><td class="r">28/12</td></tr>
+    <tr><td>8</td><td>Documentação da Anvisa de semente de uva, rosa mosqueta, rícino e kit</td><td>Saber o que o anúncio pode dizer</td><td class="r">08/01</td></tr>
+  </table></div>
+
+  <h2>Depois do mês 1</h2>
+  <p>Previsto para depois de 18/01, conforme o resultado do mês:</p>
+  <div class="grid2">
+    <div class="card n"><h3>Google Shopping</h3><p style="margin:0">Produtos na busca do Google, com compra no site. Antes, ajustar nomes e descrições dos produtos na Nuvemshop.</p></div>
+    <div class="card n"><h3>Facebook e Instagram</h3><p style="margin:0">Anúncio para quem já visitou o site ou já comprou da Verdenza.</p></div>
+    <div class="card n"><h3>Site</h3><p style="margin:0">E-mail de contato, banners da página inicial e descrições dos produtos.</p></div>
+    <div class="card n"><h3>TikTok Shop</h3><p style="margin:0">Novas versões do vídeo com mais pedidos e vídeos de girassol e alecrim (curva B).</p></div>
+  </div>
+</section><section class="sec" id="roteiros"><div class="kicker">10 · Roteiros</div><h2 class="t">Roteiros cena a cena</h2><p class="lead">Toque no roteiro para abrir.</p><details><summary><b>1. A cor do frasco <span>· 28 s</span></b> <span class="muted">· Rosa mosqueta 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Mão coloca o frasco perto da janela, com a luz batendo</td><td>"Repara na cor do frasco antes de comprar óleo."</td><td>Olhe a cor do frasco</td></tr>
+    <tr><td>3 a 9 s</td><td>Ana segura o frasco ao lado do rosto</td><td>"Esse aqui é âmbar. Ele protege o óleo da luz."</td><td>Frasco âmbar protege da luz</td></tr>
+    <tr><td>9 a 14 s</td><td>Close na válvula e no óleo caindo na mão</td><td>"Dentro tem rosa mosqueta pura, prensada a frio."</td><td>100% pura, prensada a frio</td></tr>
+    <tr><td>14 a 20 s</td><td>Ana espalha no braço</td><td>"Eu passo depois do banho. A pele fica macia."</td><td>Pele macia depois do banho</td></tr>
+    <tr><td>20 a 24 s</td><td>Frasco inteiro na mesa</td><td>"Esse é o de 500 ml, com válvula."</td><td>500 ml com válvula</td></tr>
+    <tr><td>24 a 28 s</td><td>Ana aponta para baixo</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>2. Depois do banho <span>· 22 s</span></b> <span class="muted">· Rosa mosqueta 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Close no braço já com o óleo, virando na luz</td><td>"Olha o brilho que fica na pele."</td><td>Olha esse brilho</td></tr>
+    <tr><td>3 a 8 s</td><td>Ana mostra o frasco</td><td>"É rosa mosqueta. Acabei de passar."</td><td>Óleo de rosa mosqueta</td></tr>
+    <tr><td>8 a 14 s</td><td>Aperta a válvula e espalha na perna ou no braço</td><td>"Eu passo com a pele ainda úmida do banho."</td><td>Use com a pele úmida</td></tr>
+    <tr><td>14 a 18 s</td><td>Close na mão deslizando</td><td>"Hidrata e deixa a pele bem macia."</td><td>Hidrata e deixa macia</td></tr>
+    <tr><td>18 a 22 s</td><td>Frasco na mão, Ana olha para a câmera</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>3. Embalando o pedido <span>· 26 s</span></b> <span class="muted">· Rosa mosqueta 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Caixa aberta, mão colocando o frasco dentro</td><td>"Vem embalar um pedido de rosa mosqueta comigo."</td><td>Embalando um pedido</td></tr>
+    <tr><td>3 a 9 s</td><td>Ana segura o frasco sobre a caixa</td><td>"A gente sabe de qual cooperativa vem esse óleo."</td><td>Origem rastreada</td></tr>
+    <tr><td>9 a 14 s</td><td>Coloca a proteção sustentável em volta</td><td>"Aí vem a proteção, para o frasco chegar inteiro."</td><td>Vai bem protegido</td></tr>
+    <tr><td>14 a 18 s</td><td>Coloca o folheto da marca</td><td>"E o nosso folheto, com um pouco da marca."</td><td>Com carinho da Verdenza</td></tr>
+    <tr><td>18 a 22 s</td><td>Fecha a caixa</td><td>"Pronto. O próximo pode ser o seu."</td><td>O próximo pode ser o seu</td></tr>
+    <tr><td>22 a 26 s</td><td>Ana com o frasco na mão</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>4. A textura <span>· 25 s</span></b> <span class="muted">· Rícino 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Close no óleo escorrendo devagar na mão</td><td>"Olha como esse óleo é grosso."</td><td>Olha a textura</td></tr>
+    <tr><td>3 a 8 s</td><td>Ana mostra o frasco de 500 ml</td><td>"É rícino puro, prensado a frio."</td><td>Rícino puro, prensado a frio</td></tr>
+    <tr><td>8 a 13 s</td><td>Esfrega as mãos com pouco óleo</td><td>"Por ser denso, eu uso bem pouquinho."</td><td>Um pouco já basta</td></tr>
+    <tr><td>13 a 17 s</td><td>Passa no comprimento e nas pontas</td><td>"Passo no comprimento e nas pontas, antes de lavar."</td><td>Comprimento e pontas</td></tr>
+    <tr><td>17 a 21 s</td><td>Cabelo seco e solto, em movimento</td><td>"O cabelo fica hidratado e com brilho."</td><td>Hidratação e brilho</td></tr>
+    <tr><td>21 a 25 s</td><td>Ana com o frasco</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>5. A quantidade certa <span>· 26 s</span></b> <span class="muted">· Rícino 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Mão cheia de óleo, Ana faz que não com a cabeça</td><td>"Não usa esse tanto de rícino no cabelo."</td><td>Não use tudo isso</td></tr>
+    <tr><td>3 a 8 s</td><td>Limpa a mão e pega o frasco</td><td>"Ele é denso. Se exagerar, o cabelo pesa."</td><td>Muito óleo pesa</td></tr>
+    <tr><td>8 a 13 s</td><td>Coloca pouco óleo na palma</td><td>"Começa assim, com pouco, e esquenta na mão."</td><td>Comece com pouco</td></tr>
+    <tr><td>13 a 18 s</td><td>Aplica nas pontas</td><td>"Passa nas pontas, deixa agir e depois lava."</td><td>Passe, espere e lave</td></tr>
+    <tr><td>18 a 22 s</td><td>Cabelo pronto</td><td>"Fica macio e com brilho."</td><td>Macio e com brilho</td></tr>
+    <tr><td>22 a 26 s</td><td>Ana com o frasco</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>6. O tamanho <span>· 22 s</span></b> <span class="muted">· Rícino 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Frasco de 30 ml na mesa, o de 500 ml entra ao lado</td><td>"Se o seu rícino acaba rápido, olha esse tamanho."</td><td>30 ml e 500 ml</td></tr>
+    <tr><td>3 a 9 s</td><td>Os dois frascos lado a lado</td><td>"Esse de 500 ml rende mais de 16 do pequeno."</td><td>500 ml = mais de 16 frascos de 30 ml</td></tr>
+    <tr><td>9 a 14 s</td><td>Passa no cabelo, depois na mão</td><td>"Uso no cabelo e na pele, quando está ressecada."</td><td>Para cabelo e pele</td></tr>
+    <tr><td>14 a 18 s</td><td>Close na válvula</td><td>"E tem válvula, é só apertar."</td><td>Com válvula</td></tr>
+    <tr><td>18 a 22 s</td><td>Ana com o frasco de 500 ml</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details><details><summary><b>7. Alecrim: antes de lavar <span>· 24 s · opcional</span></b> <span class="muted">· Alecrim 500 ml</span></summary><div class="tw"><table class="rt">
+    <tr><th style="width:90px">Tempo</th><th style="width:300px">Cena</th><th>Fala</th><th style="width:220px">Texto na tela</th></tr>
+    <tr><td>0 a 3 s</td><td>Dedos repartem o cabelo e pingam o óleo no couro cabeludo</td><td>"Eu faço isso antes de lavar o cabelo."</td><td>Antes de lavar</td></tr>
+    <tr><td>3 a 8 s</td><td>Ana mostra o frasco de 500 ml</td><td>"É óleo de alecrim. Uso só algumas gotas."</td><td>Óleo de alecrim 500 ml</td></tr>
+    <tr><td>8 a 14 s</td><td>Massagem com a ponta dos dedos</td><td>"Passo no couro cabeludo e massageio com a ponta dos dedos."</td><td>Massagem com a ponta dos dedos</td></tr>
+    <tr><td>14 a 20 s</td><td>Close no cabelo sendo enxaguado</td><td>"Deixo uns minutos e lavo normal."</td><td>Espere e lave normal</td></tr>
+    <tr><td>20 a 24 s</td><td>Ana com o frasco</td><td>Final do TikTok ou do site</td><td>Toque e compre</td></tr>
+  </table></div></details></section>
+</main>
+<footer class="wrap foot2">Hurtz Company · Planejamento do TikTok Shop da Verdenza Aromas · 19/12/2026</footer>
+</body>
+</html>
