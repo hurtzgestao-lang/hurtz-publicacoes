@@ -133,6 +133,16 @@ h3[style] { margin: 18px 0 10px !important; }
 .month a.on { background: #181614; color: #F5F2EC; }
 .week.w2 { grid-template-columns: 160px 1fr; }
 a { color: #C06018; }
+.play { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; overflow: hidden; align-self: start; }
+.play img { transition: transform .2s; }
+.play:hover img { transform: scale(1.04); }
+.play .pi { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(24,22,20,.78); }
+.play .pi::after { content: ""; position: absolute; left: 18px; top: 14px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #F5F2EC; }
+.play .pl { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0; font-size: 12px; font-weight: 700; color: #F5F2EC; background: rgba(24,22,20,.7); text-align: center; }
+.vmodal { position: fixed; inset: 0; z-index: 50; background: rgba(12,11,10,.9); display: none; align-items: center; justify-content: center; padding: 20px; }
+.vmodal.on { display: flex; }
+.vmodal video { max-height: 88vh; max-width: 100%; border-radius: 10px; background: #000; }
+.vmodal .x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #F5F2EC; color: #181614; font-size: 22px; font-weight: 700; cursor: pointer; }
 @media (max-width: 860px) { .week.w2 { grid-template-columns: 1fr; } }
 
 </style>
@@ -201,6 +211,7 @@ a { color: #C06018; }
 </table></div>
 <p class="src">Fonte de todos os números: Central do Vendedor do TikTok Shop.</p></section>
 </main>
+
 <footer class="wrap foot2">Hurtz Company · Planejamento de janeiro da Verdenza Aromas · 19/12/2026</footer>
 </body>
 </html>

@@ -133,6 +133,16 @@ h3[style] { margin: 18px 0 10px !important; }
 .month a.on { background: #181614; color: #F5F2EC; }
 .week.w2 { grid-template-columns: 160px 1fr; }
 a { color: #C06018; }
+.play { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; overflow: hidden; align-self: start; }
+.play img { transition: transform .2s; }
+.play:hover img { transform: scale(1.04); }
+.play .pi { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(24,22,20,.78); }
+.play .pi::after { content: ""; position: absolute; left: 18px; top: 14px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #F5F2EC; }
+.play .pl { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0; font-size: 12px; font-weight: 700; color: #F5F2EC; background: rgba(24,22,20,.7); text-align: center; }
+.vmodal { position: fixed; inset: 0; z-index: 50; background: rgba(12,11,10,.9); display: none; align-items: center; justify-content: center; padding: 20px; }
+.vmodal.on { display: flex; }
+.vmodal video { max-height: 88vh; max-width: 100%; border-radius: 10px; background: #000; }
+.vmodal .x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #F5F2EC; color: #181614; font-size: 22px; font-weight: 700; cursor: pointer; }
 @media (max-width: 860px) { .week.w2 { grid-template-columns: 1fr; } }
 
 </style>
@@ -251,17 +261,17 @@ a { color: #C06018; }
 <tr><td>Custo por pedido acima de R$ 10 por 7 dias</td><td>Meta de retorno volta para 9</td></tr>
 <tr><td>Gasto do mês chega a R$ 700</td><td>Avisamos no grupo</td></tr>
 <tr><td>Gasto do mês chega a R$ 880</td><td>Subimos a meta de retorno para o gasto parar em R$ 880</td></tr>
-</table></div></section><section class="sec" id="videos"><div class="kicker">05 · Vídeos</div><h2 class="t">Vídeos publicados em 22/12</h2><p class="lead">Feitos com as gravações do videomaker. Cortamos trechos, tiramos a música e colocamos "Toque e compre" no final. Cada produto tem duas aberturas.</p><div class="grid2" style="margin-top:26px">
-    <div class="vid"><img src="img/semente-de-uva-A-varios-cuidados-2.jpg" alt="">
+</table></div></section><section class="sec" id="videos"><div class="kicker">05 · Vídeos</div><h2 class="t">Vídeos publicados em 22/12</h2><p class="lead">Feitos com as gravações do videomaker. Cortamos trechos, tiramos a música e colocamos "Toque e compre" no final. Cada produto tem duas aberturas. Toque na capa para assistir.</p><div class="grid2" style="margin-top:26px">
+    <div class="vid"><button class="play" type="button" data-v="video/semente-de-uva-A-varios-cuidados.mp4" aria-label="Assistir ao vídeo"><img src="img/semente-de-uva-A-varios-cuidados-2.jpg" alt=""><span class="pi"></span><span class="pl">Assistir</span></button>
       <div><div class="meta">Semente de uva 500 ml · 32 s</div><div class="q">"O que eu gosto desse óleo é que ele acompanha vários cuidados"</div><p style="font-size:17px;margin:0">Uso do mesmo óleo em massagem, depois do banho e no cabelo.</p>
       <div class="leg">Legenda: Óleo de semente de uva 500 ml, para pele e cabelo. Textura leve e frasco com válvula.</div></div></div>
-    <div class="vid"><img src="img/semente-de-uva-B-dois-em-um-6.jpg" alt="">
+    <div class="vid"><button class="play" type="button" data-v="video/semente-de-uva-B-dois-em-um.mp4" aria-label="Assistir ao vídeo"><img src="img/semente-de-uva-B-dois-em-um-6.jpg" alt=""><span class="pi"></span><span class="pl">Assistir</span></button>
       <div><div class="meta">Semente de uva 500 ml · 29 s</div><div class="q">"Se você gosta dessa praticidade de dois em um"</div><p style="font-size:17px;margin:0">Uso na pele depois do banho e nas pontas do cabelo.</p>
       <div class="leg">Legenda: Um óleo só para a pele depois do banho e para as pontas do cabelo. Semente de uva 500 ml.</div></div></div>
-    <div class="vid"><img src="img/kit-3-oleos-A-cabelo-ressecado-6.jpg" alt="">
+    <div class="vid"><button class="play" type="button" data-v="video/kit-3-oleos-A-cabelo-ressecado.mp4" aria-label="Assistir ao vídeo"><img src="img/kit-3-oleos-A-cabelo-ressecado-6.jpg" alt=""><span class="pi"></span><span class="pl">Assistir</span></button>
       <div><div class="meta">Kit de 3 óleos, 30 ml cada · 42 s</div><div class="q">"Se o seu cabelo está ressecado, sem brilho, áspero"</div><p style="font-size:17px;margin:0">Começa pelo cabelo ressecado e apresenta os três óleos.</p>
       <div class="leg">Legenda: Kit com ojon, alecrim e rícino, 30 ml cada, para a rotina do cabelo.</div></div></div>
-    <div class="vid"><img src="img/kit-3-oleos-B-como-usar-2.jpg" alt="">
+    <div class="vid"><button class="play" type="button" data-v="video/kit-3-oleos-B-como-usar.mp4" aria-label="Assistir ao vídeo"><img src="img/kit-3-oleos-B-como-usar-2.jpg" alt=""><span class="pi"></span><span class="pl">Assistir</span></button>
       <div><div class="meta">Kit de 3 óleos, 30 ml cada · 32 s</div><div class="q">"Cada óleo entra na sua rotina de um jeito diferente"</div><p style="font-size:17px;margin:0">Onde usar cada óleo do kit.</p>
       <div class="leg">Legenda: Ojon no comprimento e nas pontas, alecrim no couro cabeludo e rícino em pouca quantidade.</div></div></div>
   </div><div class="note" style="margin-top:20px">Os vídeos falam de hidratação, brilho, maciez, textura e modo de uso.</div></section><section class="sec" id="gravacao"><div class="kicker">06 · Gravação</div><h2 class="t">Roteiros da gravação de 28/12</h2><p class="lead">Seis vídeos de rosa mosqueta e rícino e um de alecrim. Cada um tem uma abertura diferente. Depois de publicados, comparamos os pedidos de cada abertura.</p><div class="tw"><table style="margin-top:24px">
@@ -364,6 +374,14 @@ a { color: #C06018; }
 </table></div>
 <p class="src">Fonte de todos os números: Central do Vendedor do TikTok Shop.</p></section>
 </main>
+<div class="vmodal" id="vm" role="dialog" aria-label="Vídeo"><button class="x" type="button" aria-label="Fechar">×</button><video id="vv" controls playsinline preload="none"></video></div>
+<script>
+(function(){var m=document.getElementById('vm'),v=document.getElementById('vv');
+document.querySelectorAll('.play').forEach(function(b){b.addEventListener('click',function(){v.src=b.dataset.v;m.classList.add('on');v.play();});});
+function f(){v.pause();v.removeAttribute('src');v.load();m.classList.remove('on');}
+m.querySelector('.x').addEventListener('click',f);m.addEventListener('click',function(e){if(e.target===m)f();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))f();});})();
+</script>
 <footer class="wrap foot2">Hurtz Company · Planejamento de dezembro da Verdenza Aromas · 19/12/2026</footer>
 </body>
 </html>
