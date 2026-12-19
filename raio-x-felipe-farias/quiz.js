@@ -36,16 +36,38 @@ const logo = tam => `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fil
 
 /* ---------- Textos e opções ---------- */
 const TITULOS = {
-  1: ["Descubra o que o banco vê", "quando digita o seu CNPJ."],
+  1: ["Descubra o que o banco vê", "quando consulta o seu CPF ou CNPJ."],
   2: ["Descubra quanto crédito seu CNPJ sustenta", "antes de levar um não."],
-  3: ["Seu CNPJ pode estar sendo negado automaticamente,", "e ninguém te avisou."],
-  4: ["CNPJ sem restrição e crédito negado.", "O motivo costuma estar no SCR, no rating ou nos documentos."]
+  3: ["Seu CPF ou CNPJ pode estar sendo negado automaticamente,", "e ninguém te avisou."],
+  4: ["CNPJ sem restrição e crédito negado.", "O motivo costuma estar no SCR, no rating ou nos documentos."],
+  5: ["Nome limpo e crédito negado.", "O motivo costuma estar no score, no SCR ou na renda comprometida."]
 };
+const CHIPS_ABERTURA = ["Empréstimo pessoal", "Financiamento", "Cartão", "Pronampe", "BNDES", "Capital de giro"];
 const CHIPS = ["Pronampe", "FGI", "FINAME/BNDES", "FNE", "Fomento estadual", "Linhas cooperativas"];
 const FATURAMENTOS = ["Até R$ 10 mil/mês", "R$ 10 mil a R$ 30 mil/mês", "R$ 30 mil a R$ 80 mil/mês", "R$ 80 mil a R$ 200 mil/mês", "R$ 200 mil a R$ 400 mil/mês", "Acima de R$ 400 mil/mês"];
 const FAIXAS = ["ate_10k", "10_30k", "30_80k", "80_200k", "200_400k", "acima_400k"];
 
 const PERGUNTAS = {
+  perfil: { titulo: "O crédito é para você ou para a sua empresa?", nota: "✔ O banco analisa CPF e CNPJ de formas diferentes. As próximas perguntas mudam conforme a sua resposta.",
+    opcoes: ["Para a minha empresa, no CNPJ", "Para mim, no meu CPF"] },
+  objetivo_pf: { titulo: "O que você quer fazer com esse crédito?", nota: "✔ Carro, casa e empréstimo têm juros, prazos e documentos diferentes.",
+    opcoes: ["Financiar um veículo", "Financiar um imóvel", "Empréstimo pessoal", "Trocar uma dívida cara por uma mais barata", "Cartão ou aumento de limite", "Ainda estou avaliando"] },
+  valor_pf: { titulo: "De quanto você precisa?", nota: "✔ Pode ser aproximado. O banco compara esse valor com a sua renda.",
+    opcoes: ["Até R$ 20 mil", "R$ 20 a 50 mil", "R$ 50 a 150 mil", "R$ 150 a 300 mil", "Acima de R$ 300 mil", "Ainda não sei"] },
+  renda: { titulo: "Quanto você ganha por mês?", nota: "✔ Some salário, benefício e o que você ganha por conta própria.",
+    opcoes: ["Até R$ 2 mil", "R$ 2 a 5 mil", "R$ 5 a 10 mil", "Acima de R$ 10 mil"] },
+  comprovacao: { titulo: "Se o banco pedir hoje, como você comprova essa renda?", nota: "✔ Renda que não aparece em documento não entra na conta do banco.",
+    opcoes: ["Contracheque", "Aposentadoria ou benefício", "Extrato bancário ou Imposto de Renda", "Hoje não consigo comprovar"] },
+  historico_pf: { titulo: "O que o banco respondeu no seu último pedido de crédito?", nota: "✔ Vale banco, financeira ou cooperativa. Cartão e financiamento também contam.",
+    opcoes: ["Aprovou", "Negou, há menos de 6 meses", "Negou, há mais de 6 meses", "Nunca pedi crédito"] },
+  restricao_pf: { titulo: "Seu nome está negativado hoje?", nota: "💡 Vale cartão, empréstimo, boleto ou cheque atrasado, e protesto em cartório.",
+    opcoes: ["Não, meu nome está limpo", "Sim, tenho dívida em atraso", "Já esteve, mas regularizei", "Não sei"] },
+  score: { titulo: "Você sabe o seu score de crédito?", nota: "💡 Score é a nota que Serasa, SPC e outros birôs dão ao seu CPF. Nome limpo com score baixo também é negado.",
+    opcoes: ["Não sei / nunca consultei", "Acima de 700", "Entre 400 e 700", "Abaixo de 400"] },
+  scr_pf: { titulo: "Você já viu o que o Banco Central mostra sobre o seu CPF? (Registrato / SCR)", nota: "💡 O SCR mostra empréstimos, financiamentos e atrasos no seu nome. É o que o banco consulta antes de aprovar.",
+    opcoes: ["Nunca consultei", "Consultei e está tudo em dia", "Consultei e aparece atraso ou prejuízo", "Não sei o que é"] },
+  parcelas: { titulo: "Quanto da sua renda já vai para parcelas?", nota: "💡 Some empréstimo, financiamento e fatura parcelada. Aluguel não entra.",
+    opcoes: ["Não tenho parcelas", "Até 30% da renda", "De 30% a 50% da renda", "Mais de 50% da renda", "Não sei"] },
   objetivo: { titulo: "Pra que sua empresa precisa de crédito agora?", nota: "✔ O objetivo define quais linhas fazem sentido. Cada uma tem regra própria.",
     opcoes: ["Capital de giro (fôlego no caixa)", "Expansão (estoque, filial, contratação)", "Máquinas e equipamentos", "Trocar dívida cara por crédito barato", "Comprar imóvel ou ponto comercial", "Ainda estou avaliando"] },
   valor_buscado: { titulo: "Quanto sua empresa busca captar?", nota: "✔ Vamos comparar o que você busca com a faixa que seu CNPJ sustenta hoje.",
@@ -75,7 +97,10 @@ const PERGUNTAS = {
     opcoes: ["Não sei / nunca consultei", "Não, cadastro limpo", "Sim, tenho protestos/dívidas", "Tive no passado mas já regularizei"] }
 };
 const [PONTO, IMOVEL, VEICULO, NENHUM] = PERGUNTAS.garantias.opcoes;
-const ROTA = ["objetivo", "valor_buscado", "faturamento", "tempo_cnpj", "historico_credito", "funcionarios", "segmento", "garantias", "banco", "@pausa", "scr", "ecf", "documentos", "rating", "protestos", "@cnpj", "@contato", "@gerando", "@resultado"];
+const ROTA_PJ = ["perfil", "objetivo", "valor_buscado", "faturamento", "tempo_cnpj", "historico_credito", "funcionarios", "segmento", "garantias", "banco", "@pausa", "scr", "ecf", "documentos", "rating", "protestos", "@cnpj", "@contato", "@gerando", "@resultado"];
+const ROTA_PF = ["perfil", "objetivo_pf", "valor_pf", "renda", "comprovacao", "@pausa", "historico_pf", "restricao_pf", "score", "scr_pf", "parcelas", "@contato", "@resultado"];
+let ROTA = ROTA_PJ;
+const pf = () => estado.r.perfil === PERGUNTAS.perfil.opcoes[1];
 
 /* ---------- Estado ---------- */
 const novoEstado = () => ({ r: {}, cnpj: "", empresa: null, semCnpj: false, lido: "preenchimento", nome: "", telefone: "", email: "", desenquadrou: false, uf: "", avisar: false, tocou: false });
@@ -92,28 +117,28 @@ function abertura() {
   const botao = (cls = "") => `<button data-iniciar class="fx-botao ${cls}">INICIAR MINHA PRÉ-ANÁLISE GRATUITA${icone("seta", 20)}</button>`;
   const video = CONFIG.video ? `<div class="fx-video"><iframe src="${esc(CONFIG.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo do especialista"></iframe></div>` : "";
   const PARA = [
-    ["CNPJ ativo", "O Pronampe exige 12 meses de CNPJ. Com menos tempo, a análise mostra o que já dá para pedir."],
-    ["Faturamento acima de R$ 10 mil por mês", "Abaixo disso, você recebe uma orientação separada no final."],
-    ["Microempresa, pequena ou média empresa", "MEI recebe uma orientação separada no final."],
-    ["Precisa de crédito agora", "Para capital de giro, expansão, máquinas ou para trocar uma dívida cara."]
+    ["Pessoa física", "Quer empréstimo, financiamento, cartão ou aumento de limite, com nome limpo ou não."],
+    ["Empresa com CNPJ ativo", "Precisa de capital de giro, expansão, máquinas ou trocar uma dívida cara. MEI recebe orientação separada."],
+    ["Já teve crédito negado", "Sem saber o motivo, o próximo pedido tende a parar no mesmo ponto."],
+    ["Vai pedir crédito nos próximos meses", "Para chegar ao banco com o pedido pronto, sem gastar uma negativa."]
   ];
   const DESCOBRE = [
-    ["O que o registro público mostra do seu CNPJ", "Situação, data de abertura e porte, lidos na hora."],
-    ["Quais linhas combinam com o seu perfil", "Pronampe, FGI, BNDES, FNE e linhas do seu estado, cruzadas com as suas respostas."],
-    ["O que pode travar a aprovação", "SCR, rating bancário, documentos e protestos."],
-    ["O que resolver antes do pedido", "Para chegar ao banco com o pedido pronto, sem gastar uma negativa."]
+    ["Como o banco lê o seu perfil", "No CPF: renda, comprovação e parcelas. No CNPJ: situação, abertura e porte no registro público."],
+    ["O que pode travar a aprovação", "Score, SCR, nome negativado, rating, documentos e protestos."],
+    ["Quais linhas combinam com a sua empresa", "No CNPJ: Pronampe, FGI, BNDES, FNE e linhas do seu estado, cruzadas com as suas respostas."],
+    ["O que resolver antes do pedido", "Para escolher o crédito certo e o banco certo antes de pedir."]
   ];
   app.innerHTML = `<div class="fx">
-    <header class="fx-topo"><div class="fx-marca"><span class="fx-logo">${logo(18)}</span><span>Felipe Farias<small>Análise de crédito empresarial</small></span></div></header>
+    <header class="fx-topo"><div class="fx-marca"><span class="fx-logo">${logo(18)}</span><span>Felipe Farias<small>Análise de crédito para CPF e CNPJ</small></span></div></header>
     <section class="fx-hero">
-      <div class="fx-selo"><span class="fx-ponto"></span>PRÉ-ANÁLISE GRATUITA DE CRÉDITO PJ</div>
-      <div class="fx-chips">${CHIPS.map(c => `<span>${c}</span>`).join("")}</div>
+      <div class="fx-selo"><span class="fx-ponto"></span>PRÉ-ANÁLISE GRATUITA · CPF E CNPJ</div>
+      <div class="fx-chips">${CHIPS_ABERTURA.map(c => `<span>${c}</span>`).join("")}</div>
       <h1 class="fx-titulo${(t1 + t2).length > 80 ? " fx-longo" : ""}">${t1} <em>${t2}</em></h1>
-      <p class="fx-sub">Antes do faturamento, o banco lê o SCR, o rating bancário e os documentos da empresa. Em 2 minutos você vê o que pode travar o seu pedido nesses pontos.</p>
+      <p class="fx-sub">Antes de aprovar, o banco consulta o seu histórico no Banco Central (SCR), o score do CPF ou o rating da empresa, e os documentos. Em 2 minutos você vê o que pode travar o seu pedido.</p>
       ${video}
       ${botao()}
       <div class="fx-garantias"><span>${icone("relogio", 16)} Leva 2 minutos</span><span>${icone("certo", 16)} Resultado na hora</span><span>${icone("cadeado", 16)} Sem custo</span></div>
-      <div class="fx-numeros"><div><b>13</b><span>pontos verificados</span></div><div><b>2 min</b><span>para responder</span></div><div><b>R$ 0</b><span>custo da pré-análise</span></div></div>
+      <div class="fx-numeros"><div><b>2 min</b><span>para responder</span></div><div><b>CPF</b><span>ou CNPJ</span></div><div><b>R$ 0</b><span>sem custo</span></div></div>
     </section>
     <section class="fx-faixa"><div class="fx-bloco">
       <div class="fx-rotulo">Para quem é</div>
@@ -129,10 +154,10 @@ function abertura() {
     <section class="fx-final"><div class="fx-bloco">
       <div class="fx-rotulo fx-rotulo-claro">Próximo passo</div>
       <h2 class="fx-h2">Análise primeiro. Pedido depois.</h2>
-      <p>Quem chega ao banco sabendo o que está no SCR e no rating escolhe a linha certa e corrige o que trava antes de pedir.</p>
+      <p>Quem chega ao banco sabendo o que está no SCR, no score e no rating escolhe o crédito certo e corrige o que trava antes de pedir.</p>
       ${botao("fx-botao-branco")}
     </div></section>
-    <footer class="fx-rodape">Felipe Farias · Análise de crédito<br>Pré-análise informativa. Não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.<br><a href="${BASE}/privacidade">Política de privacidade</a></footer>
+    <footer class="fx-rodape">Felipe Farias · Análise de crédito para CPF e CNPJ<br>Pré-análise informativa. Não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.<br><a href="${BASE}/privacidade">Política de privacidade</a></footer>
   </div>`;
   app.querySelectorAll("[data-iniciar]").forEach(b => b.onclick = () => { guarda("pa_iniciada", "1"); navegar("/pre-analise"); });
 }
@@ -140,7 +165,7 @@ function abertura() {
 function privacidade() {
   app.innerHTML = `<div class="min-h-screen bg-background"><main class="max-w-2xl mx-auto px-4 py-10 space-y-4">
     <div class="label-caps">Felipe Farias</div><h1 class="text-2xl font-semibold text-foreground">Política de Privacidade</h1>
-    <p class="text-[15px] text-muted-foreground leading-relaxed">Coletamos apenas os dados necessários para gerar sua Pré-Análise de Aprovação gratuita: respostas do questionário, CNPJ, nome, WhatsApp e e-mail. O CNPJ é consultado em bases públicas do registro público do CNPJ exclusivamente para leitura cadastral. Não compartilhamos dados com terceiros e você pode solicitar a exclusão a qualquer momento.</p>
+    <p class="text-[15px] text-muted-foreground leading-relaxed">Coletamos apenas os dados necessários para gerar sua Pré-Análise de Aprovação gratuita: respostas do questionário, CNPJ (só no caminho de empresa), nome, WhatsApp e e-mail. No caminho de pessoa física não pedimos CPF. O CNPJ é consultado em bases públicas do registro público do CNPJ exclusivamente para leitura cadastral. Não compartilhamos dados com terceiros e você pode solicitar a exclusão a qualquer momento.</p>
     <p class="text-[13px] text-muted-foreground">Contato: <a class="underline underline-offset-2" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></p></main></div>`;
 }
 
@@ -155,6 +180,22 @@ const CURTO = {
   documentos: ["em dia (declarado)", "a verificar", "pendências declaradas", "sem contador"]
 };
 function campos() {
+  if (!estado.r.perfil) return [];
+  if (pf()) {
+    const r = estado.r;
+    return [
+      ["p0", "Perfil: pessoa física (CPF)"],
+      r.objetivo_pf && ["p1", `Finalidade: ${r.objetivo_pf}`],
+      r.valor_pf && ["p2", `Crédito pretendido: ${r.valor_pf}`],
+      r.renda && ["p3", `Renda declarada: ${r.renda}/mês`],
+      r.comprovacao && ["p4", `Comprovação: ${r.comprovacao}`],
+      r.historico_pf && ["p5", `Último pedido: ${r.historico_pf}`],
+      r.restricao_pf && ["p6", `Nome: ${r.restricao_pf}`],
+      r.score && ["p7", `Score: ${r.score} (não auditado)`, true],
+      r.scr_pf && ["p8", `SCR: ${r.scr_pf}`, true],
+      r.parcelas && ["p9", `Renda em parcelas: ${r.parcelas}`]
+    ].filter(Boolean);
+  }
   const r = estado.r, curto = k => CURTO[k][PERGUNTAS[k].opcoes.indexOf(r[k])];
   const bens = [[PONTO, "ponto físico"], [IMOVEL, "imóvel próprio"], [VEICULO, "veículo quitado"]].filter(b => r.garantias?.includes(b[0])).map(b => b[1]);
   return [
@@ -177,20 +218,21 @@ function campos() {
 function painel() {
   const alvo = app.querySelector("[data-painel]");
   if (!alvo) return;
-  const lista = campos(), n = estado.lido, processando = (ROTA[passo] === "segmento" || ROTA.indexOf("@cnpj") <= passo) && !estado.empresa && !estado.semCnpj;
+  const lista = campos(), n = estado.lido, processando = !pf() && (ROTA[passo] === "segmento" || ROTA.indexOf("@cnpj") <= passo) && !estado.empresa && !estado.semCnpj;
   const selo = { autenticado: ["DOCUMENTO AUTENTICADO", "var(--sem-green)", "white"], congelado: ["DOCUMENTO SALVO", "var(--muted)", "var(--foreground)"] }[n] || ["EM PREENCHIMENTO", "var(--sem-yellow)", "var(--navy-deep)"];
   const empresa = n === "congelado" ? "Documento salvo. Retome pelo link no seu WhatsApp" : n === "autenticado" && estado.empresa?.razao ? estado.empresa.razao : processando ? "leitura oficial em processamento 🕐" : "aguardando leitura do CNPJ";
+  const titular = !estado.r.perfil ? "Perfil: a definir" : pf() ? "Titular: pessoa física (não pedimos CPF)" : `Empresa: ${empresa}`;
   const novo = chave => { const n = !vistos.has(chave); vistos.add(chave); return n; };
   const primeira = !vistos.size;
   const linha = (chave, dentro, extra = "") => `<div class="flex items-center gap-1.5 text-[11.5px] ${extra} ${novo(chave) && !primeira ? "entra-lado" : ""}" style="font-variant-caps:small-caps;letter-spacing:.2px">${dentro}</div>`;
   const visto = icone("visto", 11, "color:var(--sem-green)", "flex-none");
-  const chips = ROTA[passo] === "@pausa";
+  const chips = ROTA[passo] === "@pausa" && !pf();
   alvo.innerHTML = `<div class="relative overflow-hidden rounded-b-xl shadow-md" style="background:var(--navy-deep);color:white;max-height:34dvh">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06] select-none" style="font-size:44px;font-weight:800;letter-spacing:2px;transform:rotate(-14deg)">PRÉ-ANÁLISE</div>
     <div class="relative p-3.5 md:p-4">
       <div class="flex items-start justify-between gap-2"><div class="min-w-0">
         <div class="tabular-nums" style="font-size:10px;letter-spacing:1.6px;opacity:.75;text-transform:uppercase">Pré-Análise Nº ${protocolo()}</div>
-        <div class="mt-0.5 flex items-center gap-1.5 text-[13px] font-semibold leading-tight truncate ${novo("e:" + empresa) ? "autentica" : ""}">${icone("escudo", 13, "opacity:.85")}<span class="truncate">Empresa: ${esc(empresa)}</span>${n === "autenticado" ? icone("visto", 13, "color:var(--sem-green)") : ""}</div>
+        <div class="mt-0.5 flex items-center gap-1.5 text-[13px] font-semibold leading-tight truncate ${novo("e:" + empresa) ? "autentica" : ""}">${icone("escudo", 13, "opacity:.85")}<span class="truncate">${esc(titular)}</span>${n === "autenticado" ? icone("visto", 13, "color:var(--sem-green)") : ""}</div>
         ${n === "autenticado" && estado.empresa?.situacao ? `<div class="text-[10.5px] opacity-80 mt-0.5">Situação ${esc(estado.empresa.situacao)} · Fonte: dados públicos do CNPJ · base de atualização mensal</div>` : ""}
       </div><span class="flex-none tabular-nums" style="background:${selo[1]};color:${selo[2]};font-size:9.5px;letter-spacing:1.4px;padding:3px 7px;border-radius:4px;font-weight:700;text-transform:uppercase">${selo[0]}</span></div>
       <div data-lista class="mt-2.5 space-y-1 overflow-y-auto pr-1" style="max-height:16dvh">
@@ -198,7 +240,7 @@ function painel() {
         ${verificacoes.map(v => linha("v-" + v.id, `${v.pronto ? visto : icone("girando", 11, "", "animate-spin flex-none opacity-80")}<span class="truncate opacity-90">${v.pronto ? "registrado" : v.texto}</span>`)).join("")}
       </div>
       ${chips ? `<div class="mt-2 ${novo("chips") ? "abre-faixa" : ""}"><div class="text-[10.5px] opacity-80 mb-1">As próximas respostas alimentam a verificação destes critérios:</div><div class="flex flex-wrap gap-1">${CHIPS.map(c => `<span class="text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(255,255,255,0.08)">${c}</span>`).join("")}</div></div>` : ""}
-      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de 13 campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
+      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de ${pf() ? 10 : 13} campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
     </div></div>`;
   const rola = alvo.querySelector("[data-lista]");
   rola.scrollTop = rola.scrollHeight;
@@ -248,6 +290,9 @@ function pergunta(main, chave) {
     if (p.varias) {
       const tem = escolhas.includes(o);
       estado.r[chave] = o === NENHUM ? (tem ? [] : [o]) : tem ? escolhas.filter(x => x !== o) : escolhas.filter(x => x !== NENHUM).concat(o);
+    } else if (chave === "perfil") {
+      if (estado.r.perfil !== o) estado.r = { perfil: o };
+      ROTA = o === PERGUNTAS.perfil.opcoes[1] ? ROTA_PF : ROTA_PJ;
     } else estado.r[chave] = o;
     pergunta(main, chave); painel();
     main.querySelector(`[data-op="${b.dataset.op}"]`).focus({ preventScroll: true });
@@ -257,6 +302,11 @@ function pergunta(main, chave) {
 }
 
 function pausa(main) {
+  if (pf()) {
+    main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são sobre o que o banco lê no seu CPF.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Antes de aprovar, o banco consulta o seu histórico no Banco Central (SCR), o score dos birôs e quanto da sua renda já está em parcelas. Nome limpo não basta: score baixo ou renda comprometida também reprovam o pedido.</p><p class="text-[15px] text-foreground leading-relaxed">Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
+    main.querySelector("[data-continuar]").onclick = () => ir(passo + 1);
+    return;
+  }
   main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são mais técnicas.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Quando você pede crédito, o banco não começa pelo faturamento. Ele lê o SCR da empresa (o histórico de crédito no Banco Central), o rating bancário (a nota que o banco dá ao CNPJ) e os documentos: balanço, ECF e certidões. Um desses pontos fora do lugar reprova o pedido mesmo com faturamento bom.</p><p class="text-[15px] text-foreground leading-relaxed">As próximas perguntas verificam esses pontos no seu caso. Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
   main.querySelector("[data-continuar]").onclick = () => ir(passo + 1);
 }
@@ -332,7 +382,7 @@ function mascaraFone(v) {
 function telaContato(main) {
   const campo = (idc, rotulo, extra) => `<div><label for="${idc}" class="label-caps mb-1.5 block">${rotulo}</label><input id="${idc}" ${extra} class="w-full px-4 py-3 rounded-lg border bg-card text-[15px] ${idc === "fone" ? "tabular-nums " : ""}focus:outline-none focus-visible:ring-2 focus-visible:ring-ring border-input"></div>`;
   const botao = estado.semCnpj ? "RECEBER MEU LINK NO WHATSAPP" : "VER MEU RESULTADO";
-  main.innerHTML = `<div class="space-y-5"><div><h1 class="text-xl md:text-2xl font-semibold text-foreground leading-snug">Sua Pré-Análise está sendo gerada.</h1><p class="mt-2 text-[15px] text-muted-foreground">Enquanto lemos seu CNPJ, diga pra quem enviamos o resultado:</p></div>
+  main.innerHTML = `<div class="space-y-5"><div><h1 class="text-xl md:text-2xl font-semibold text-foreground leading-snug">Sua Pré-Análise está sendo gerada.</h1><p class="mt-2 text-[15px] text-muted-foreground">${pf() ? "Diga pra quem enviamos o resultado:" : "Enquanto lemos seu CNPJ, diga pra quem enviamos o resultado:"}</p></div>
     <div class="space-y-4">${campo("nome", "Nome", `autocomplete="name" maxlength="60" placeholder="Seu nome" value="${esc(estado.nome)}"`)}${campo("fone", "WhatsApp (com DDD)", `type="tel" inputmode="tel" autocomplete="tel" placeholder="+55 (11) 90000-0000" value="${esc(mascaraFone(estado.telefone || "55"))}"`)}${campo("email", "E-mail", `type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="voce@email.com" value="${esc(estado.email)}"`)}</div>
     <button type="button" data-enviar disabled class="${BOTAO}" style="background:var(--navy)">${botao}${icone("seta", 18)}</button></div>`;
   const [nome, fone, email] = ["nome", "fone", "email"].map(i => main.querySelector("#" + i)), enviar = main.querySelector("[data-enviar]");
@@ -352,7 +402,7 @@ function telaContato(main) {
   enviar.onclick = () => {
     Object.assign(estado, { nome: nome.value.trim(), telefone: soFone(fone.value), email: email.value.trim() });
     enviarContato();
-    ir(ROTA.indexOf(estado.semCnpj ? "@resultado" : "@gerando"));
+    ir(ROTA.indexOf(pf() || estado.semCnpj ? "@resultado" : "@gerando"));
   };
 }
 
@@ -369,6 +419,14 @@ const origem = ["utm_source", "utm_campaign", "utm_content"].map(k => new URLSea
 if (origem) guarda("pa_origem", origem);
 async function enviarContato() {
   const r = estado.r, e = estado.empresa;
+  if (pf()) {
+    const pts = avaliarPF(), extraPF = [["E-mail", estado.email], ["Score", r.score], ["SCR", r.scr_pf], ["Parcelas", r.parcelas]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
+    return postar(JSON.stringify({
+      id, nome: estado.nome, telefone: estado.telefone.slice(2), tocou: estado.tocou, origem: ["Página ficha", guarda("pa_origem")].filter(Boolean).join(" / "),
+      perfil: "Pessoa física", objetivo: r.objetivo_pf, valor: r.valor_pf, renda: r.renda, base: r.comprovacao, historico: r.historico_pf, restricoes: r.restricao_pf,
+      organizacao: extraPF, empresa: "", cnpj: "", pendentes: `CPF; nível ${nivel()}; ${pts.filter(p => p.s !== "ok").length} pontos de trava`
+    }));
+  }
   // A planilha não tem coluna para estas respostas: vão juntas em "organizacao".
   const extra = [["E-mail", estado.email], ["SCR", r.scr], ["ECF", r.ecf], ["Contabilidade", r.documentos], ["Conta", r.banco], ["Rating", r.rating], ["Funcionários", r.funcionarios], ["Segmento", r.segmento], ["Garantias", (r.garantias || []).join("; ")], ["Pediu aviso futuro", estado.avisar ? "Sim" : ""], ["Pediu o link", estado.semCnpj ? "Sim, sem CNPJ na hora" : ""]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
   const corpo = JSON.stringify({
@@ -376,6 +434,9 @@ async function enviarContato() {
     perfil: "Empresa", objetivo: r.objetivo, valor: r.valor_buscado, renda: r.faturamento, base: r.tempo_cnpj, historico: r.historico_credito, restricoes: r.protestos,
     organizacao: extra, empresa: e?.razao || "", cnpj: mascaraCnpj(estado.cnpj), pendentes: faixa() === "ate_10k" ? "Faturamento até R$ 10 mil" : mei() ? "MEI" : `Nível ${nivel()}; ${travas().length} pontos de trava`
   });
+  return postar(corpo);
+}
+async function postar(corpo) {
   for (let i = 0; i < 3; i++) {
     try {
       const resp = await fetch(CONFIG.envio, { method: "POST", headers: { "Content-Type": "application/json" }, body: corpo, keepalive: true });
@@ -414,6 +475,10 @@ function calcular() {
   return { ok, travadas };
 }
 function nivel() {
+  if (pf()) {
+    const pts = avaliarPF(), ruim = pts.filter(p => p.s === "resolver").length, atencao = pts.filter(p => p.s === "atencao").length;
+    return ruim >= 2 ? "inicial" : ruim || atencao >= 2 ? "em construção" : "estruturado";
+  }
   const r = estado.r;
   const naoSabe = [r.scr === "Não sei o que é SCR", /^Não sei/.test(r.ecf), r.documentos === "Tenho contador, mas não sei se está tudo em dia", r.rating === "Não sei / nunca consultei", r.protestos === "Não sei / nunca consultei"].filter(Boolean).length;
   if (naoSabe >= 2) return "inicial";
@@ -439,7 +504,7 @@ function blocoLeitura({ ok, travadas }) {
 function blocoNivel() {
   const n = nivel(), [cor, q] = { estruturado: ["var(--sem-green)", .9], "em construção": ["var(--sem-yellow)", .6], inicial: ["var(--navy)", .3] }[n];
   const volta = Math.PI * 70, ang = -Math.PI + q * Math.PI, letra = "font-size:9px;letter-spacing:1px;fill:var(--muted-foreground)";
-  return `<section class="${CARTAO}">${titulo("medidor", "Prontidão do CNPJ")}<div class="fx-nivel flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--foreground)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô.</p></div></div></section>`;
+  return `<section class="${CARTAO}">${titulo("medidor", pf() ? "Prontidão do CPF" : "Prontidão do CNPJ")}<div class="fx-nivel flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--foreground)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">${pf() ? "Nível derivado das suas respostas (nome, score, SCR, renda e parcelas). Não é o seu score e não substitui a consulta oficial." : "Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô."}</p></div></div></section>`;
 }
 
 function blocoPorte() {
@@ -494,7 +559,50 @@ function linkWhats() {
   return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.filter(Boolean).join("\n"))}`;
 }
 
+/* Pontos do CPF tirados das respostas. s: resolver, atencao ou ok. */
+function avaliarPF() {
+  const r = estado.r, pts = [], add = (s, txt) => pts.push({ s, txt });
+  ({ "Sim, tenho dívida em atraso": () => add("resolver", "Nome negativado: a maioria dos bancos recusa o pedido até a dívida ser negociada."),
+     "Não sei": () => add("atencao", "Situação do nome não confirmada: consulte no Serasa e no SPC antes de pedir."),
+     "Já esteve, mas regularizei": () => add("atencao", "Nome regularizado: confira se a baixa já aparece no Serasa, no SPC e no SCR."),
+     "Não, meu nome está limpo": () => add("ok", "Nome limpo, pelo que você declarou.") })[r.restricao_pf]?.();
+  ({ "Não sei / nunca consultei": () => add("atencao", "Score nunca consultado: é a primeira nota que o banco vê no seu CPF."),
+     "Abaixo de 400": () => add("resolver", "Score abaixo de 400: nessa faixa o pedido costuma ser negado na análise automática."),
+     "Entre 400 e 700": () => add("atencao", "Score entre 400 e 700: taxa e limite variam muito de banco para banco. Vale saber o que puxa a nota para baixo."),
+     "Acima de 700": () => add("ok", "Score acima de 700, pelo que você declarou.") })[r.score]?.();
+  ({ "Consultei e aparece atraso ou prejuízo": () => add("resolver", "SCR com atraso ou prejuízo: aparece para qualquer banco que consultar e precisa ser resolvido antes do pedido."),
+     "Consultei e está tudo em dia": () => add("ok", "SCR em dia, pelo que você declarou.") })[r.scr_pf]?.() ?? (r.scr_pf && add("atencao", "SCR nunca consultado: o banco vê o seu histórico no Banco Central e você ainda não sabe o que está lá. A consulta é grátis no Registrato."));
+  ({ "Mais de 50% da renda": () => add("resolver", "Mais de 50% da renda em parcelas: a maioria dos bancos limita as parcelas a cerca de 30% da renda."),
+     "De 30% a 50% da renda": () => add("atencao", "Entre 30% e 50% da renda em parcelas: acima do limite de cerca de 30% que a maioria dos bancos usa."),
+     "Não sei": () => add("atencao", "Parcelas não somadas: o banco faz essa conta antes de aprovar. Faça antes dele.") })[r.parcelas]?.() ?? (r.parcelas && add("ok", "Parcelas dentro de 30% da renda."));
+  ({ "Hoje não consigo comprovar": () => add("resolver", "Renda sem comprovação: o banco só considera a renda que consegue ler em documento."),
+     "Extrato bancário ou Imposto de Renda": () => add("atencao", "Renda por extrato ou Imposto de Renda: separe os últimos extratos e a declaração antes do pedido.") })[r.comprovacao]?.() ?? (r.comprovacao && add("ok", `Renda comprovada por ${r.comprovacao.toLowerCase()}.`));
+  ({ "Negou, há menos de 6 meses": () => add("resolver", "Pedido negado há menos de 6 meses: um pedido novo agora tende a parar no mesmo ponto. Descubra o motivo antes."),
+     "Negou, há mais de 6 meses": () => add("atencao", "Pedido negado antes: sem saber o motivo, o próximo pedido tende a parar no mesmo ponto.") })[r.historico_pf]?.();
+  const ordem = { resolver: 0, atencao: 1, ok: 2 };
+  return pts.sort((a, b) => ordem[a.s] - ordem[b.s]);
+}
+function linkWhatsPF() {
+  const r = estado.r, n = avaliarPF().filter(p => p.s !== "ok").length;
+  const linhas = ["Olá, Felipe. Fiz a Pré-Análise do meu CPF e quero a análise completa.", `Nome: ${estado.nome}`, `Objetivo: ${r.objetivo_pf}`, `Valor: ${r.valor_pf}`, n ? `Pontos de trava: ${n}` : "", `Protocolo: ${protocolo()}`];
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.filter(Boolean).join("\n"))}`;
+}
+function resultadoPF(main) {
+  const pts = avaliarPF(), trava = pts.filter(p => p.s !== "ok"), ok = pts.filter(p => p.s === "ok");
+  const item = p => `<li class="flex items-start gap-2">${p.s === "ok" ? icone("certo", 14, "color:var(--sem-green)", "mt-0.5 flex-none") : icone("triangulo", 14, p.s === "resolver" ? "color:var(--sem-red)" : "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${p.txt}</span></li>`;
+  const blocoTrava = `<section class="${CARTAO}">${titulo("alerta", trava.length ? `${trava.length} ${trava.length === 1 ? "ponto pode" : "pontos podem"} travar o seu crédito hoje` : "Nenhum ponto de trava nas suas respostas")}${trava.length ? `<ul class="mt-1 space-y-2 text-[15px] text-foreground">${trava.map(item).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A análise completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A análise completa confirma score, SCR e restrições antes do pedido.</p>`}</section>`;
+  const blocoOk = ok.length ? `<section class="${CARTAO}">${titulo("certo", "O que está a seu favor")}<ul class="mt-1 space-y-2 text-[15px] text-foreground">${ok.map(item).join("")}</ul></section>` : "";
+  const proximo = `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a análise completa do seu CPF com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do score e das restrições do seu CPF.</li><li>Quais créditos fazem sentido para a sua renda e qual parcela cabe no mês.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
+  main.innerHTML = `<div class="max-w-2xl mx-auto pb-32 space-y-4">
+    ${cabecalho(estado.nome ? `CPF de ${estado.nome.split(" ")[0]}` : "Seu CPF", "Pessoa física · baseado nas suas respostas")}
+    <template data-blocos></template>
+    <div class="fixed bottom-0 left-0 right-0 z-40 border-t border-hairline bg-card/95 backdrop-blur"><div class="max-w-2xl mx-auto p-3"><a data-whats href="${linkWhatsPF()}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--gold)">Quero a análise completa do meu CPF${icone("seta", 16)}</a></div></div></div>`;
+  main.querySelector("[data-whats]").onclick = () => { estado.tocou = true; enviarContato(); };
+  revelar(main.querySelector("[data-blocos]"), [blocoTrava, blocoNivel(), blocoOk, proximo].filter(Boolean));
+}
+
 function resultado(main) {
+  if (pf()) return resultadoPF(main);
   if (faixa() === "ate_10k" || mei() && !estado.desenquadrou) return alternativa(main);
   const e = estado.empresa, pede = e && !e.uf && !estado.uf, conta = calcular();
   main.innerHTML = `<div class="max-w-2xl mx-auto pb-32 space-y-4">
@@ -551,11 +659,11 @@ function rotear() {
   window.scrollTo(0, 0);
   if (caminho === "/pre-analise") {
     if (guarda("pa_iniciada") !== "1") return navegar("/", true);
-    estado = novoEstado(); passo = 0; verificacoes = []; vistos = new Set(); ocupado = false;
+    estado = novoEstado(); ROTA = ROTA_PJ; passo = 0; verificacoes = []; vistos = new Set(); ocupado = false;
     document.title = "Pré-Análise · Felipe Farias";
     app.innerHTML = ""; desenhar();
   } else if (caminho === "/privacidade") { document.title = "Política de Privacidade · Felipe Farias"; privacidade(); }
-  else { document.title = "Pré-Análise de Aprovação de Crédito PJ · Felipe Farias"; abertura(); }
+  else { document.title = "Pré-Análise de Crédito CPF e CNPJ · Felipe Farias"; abertura(); }
 }
 addEventListener("popstate", rotear);
 rotear();
