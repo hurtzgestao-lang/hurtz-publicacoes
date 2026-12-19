@@ -40,7 +40,7 @@ const TITULOS = {
   2: ["Descubra quanto crédito seu CNPJ sustenta", "antes de levar um não."],
   3: ["Seu CPF ou CNPJ pode estar sendo negado automaticamente,", "e ninguém te avisou."],
   4: ["CNPJ sem restrição e crédito negado.", "O motivo costuma estar no SCR, no rating ou nos documentos."],
-  5: ["Nome limpo e crédito negado.", "O motivo costuma estar no score, no SCR ou na renda comprometida."]
+  5: ["Nome limpo e crédito negado.", "O motivo costuma estar no SCR, num acordo antigo ou na renda desatualizada no banco."]
 };
 const CHIPS_ABERTURA = ["Empréstimo pessoal", "Financiamento", "Cartão", "Pronampe", "BNDES", "Capital de giro"];
 const CHIPS = ["Pronampe", "FGI", "FINAME/BNDES", "FNE", "Fomento estadual", "Linhas cooperativas"];
@@ -48,57 +48,63 @@ const FATURAMENTOS = ["Até R$ 10 mil/mês", "R$ 10 mil a R$ 30 mil/mês", "R$ 3
 const FAIXAS = ["ate_10k", "10_30k", "30_80k", "80_200k", "200_400k", "acima_400k"];
 
 const PERGUNTAS = {
-  perfil: { titulo: "O crédito é para você ou para a sua empresa?", nota: "✔ O banco analisa CPF e CNPJ de formas diferentes. As próximas perguntas mudam conforme a sua resposta.",
+  perfil: { titulo: "O crédito é para você ou para a sua empresa?", nota: "O banco analisa CPF e CNPJ de formas diferentes. As próximas perguntas mudam conforme a sua resposta.",
     opcoes: ["Para a minha empresa, no CNPJ", "Para mim, no meu CPF"] },
-  objetivo_pf: { titulo: "O que você quer fazer com esse crédito?", nota: "✔ Carro, casa e empréstimo têm juros, prazos e documentos diferentes.",
+  objetivo_pf: { titulo: "O que você quer fazer com esse crédito?", nota: "Carro, casa e empréstimo têm juros, prazos e documentos diferentes.",
     opcoes: ["Financiar um veículo", "Financiar um imóvel", "Empréstimo pessoal", "Trocar uma dívida cara por uma mais barata", "Cartão ou aumento de limite", "Ainda estou avaliando"] },
-  valor_pf: { titulo: "De quanto você precisa?", nota: "✔ Pode ser aproximado. O banco compara esse valor com a sua renda.",
+  valor_pf: { titulo: "De quanto você precisa?", nota: "Pode ser aproximado. O banco compara esse valor com a sua renda.",
     opcoes: ["Até R$ 20 mil", "R$ 20 a 50 mil", "R$ 50 a 150 mil", "R$ 150 a 300 mil", "Acima de R$ 300 mil", "Ainda não sei"] },
-  renda: { titulo: "Quanto você ganha por mês?", nota: "✔ Some salário, benefício e o que você ganha por conta própria.",
+  renda: { titulo: "Quanto você ganha por mês?", nota: "Some salário, benefício e o que você ganha por conta própria.",
     opcoes: ["Até R$ 2 mil", "R$ 2 a 5 mil", "R$ 5 a 10 mil", "Acima de R$ 10 mil"] },
-  comprovacao: { titulo: "Se o banco pedir hoje, como você comprova essa renda?", nota: "✔ Renda que não aparece em documento não entra na conta do banco.",
+  comprovacao: { titulo: "Se o banco pedir hoje, como você comprova essa renda?", nota: "Renda que não aparece em documento não entra na conta do banco.",
     opcoes: ["Contracheque", "Aposentadoria ou benefício", "Extrato bancário ou Imposto de Renda", "Hoje não consigo comprovar"] },
-  historico_pf: { titulo: "O que o banco respondeu no seu último pedido de crédito?", nota: "✔ Vale banco, financeira ou cooperativa. Cartão e financiamento também contam.",
+  renda_banco: { titulo: "A renda que está no cadastro do seu banco é a que você ganha hoje?", nota: "O limite do cartão e do empréstimo é calculado com a renda do cadastro. Se o cadastro tem uma renda antiga, o limite fica baixo mesmo que hoje entre mais dinheiro na sua conta.",
+    opcoes: ["Sim, atualizei este ano", "Não, está menor do que ganho hoje", "Não sei o que está no cadastro"] },
+  consultas: { titulo: "Quantas vezes você pediu crédito nos últimos 6 meses?", nota: "Conta cartão, empréstimo, financiamento e aumento de limite. Cada pedido fica registrado no seu CPF.",
+    opcoes: ["Nenhuma", "1 ou 2 vezes", "3 ou mais vezes", "Não lembro"] },
+  acordo: { titulo: "Você já quitou alguma dívida com banco ou financeira por acordo com desconto?", nota: "Quando o banco aceita receber menos do que você devia, ele registra o prejuízo. O nome fica limpo, mas esse banco pode continuar recusando crédito.",
+    opcoes: ["Não", "Sim, quitei com desconto", "Sim, ainda estou pagando o acordo", "Não lembro"] },
+  historico_pf: { titulo: "O que o banco respondeu no seu último pedido de crédito?", nota: "Vale banco, financeira ou cooperativa. Cartão e financiamento também contam.",
     opcoes: ["Aprovou", "Negou, há menos de 6 meses", "Negou, há mais de 6 meses", "Nunca pedi crédito"] },
-  restricao_pf: { titulo: "Seu nome está negativado hoje?", nota: "💡 Vale cartão, empréstimo, boleto ou cheque atrasado, e protesto em cartório.",
+  restricao_pf: { titulo: "Seu nome está negativado hoje?", nota: "Vale cartão, empréstimo, boleto ou cheque atrasado, e protesto em cartório.",
     opcoes: ["Não, meu nome está limpo", "Sim, tenho dívida em atraso", "Já esteve, mas regularizei", "Não sei"] },
-  score: { titulo: "Você sabe o seu score de crédito?", nota: "💡 Score é a nota que Serasa, SPC e outros birôs dão ao seu CPF. Nome limpo com score baixo também é negado.",
+  score: { titulo: "Você sabe o seu score de crédito?", nota: "Score é a nota que Serasa, SPC e outros birôs dão ao seu CPF. Nome limpo com score baixo também é negado.",
     opcoes: ["Não sei / nunca consultei", "Acima de 700", "Entre 400 e 700", "Abaixo de 400"] },
-  scr_pf: { titulo: "Você já viu o que o Banco Central mostra sobre o seu CPF? (Registrato / SCR)", nota: "💡 O SCR mostra empréstimos, financiamentos e atrasos no seu nome. É o que o banco consulta antes de aprovar.",
+  scr_pf: { titulo: "Você já viu o que o Banco Central mostra sobre o seu CPF? (Registrato / SCR)", nota: "O SCR mostra empréstimos, financiamentos e atrasos no seu nome. É o que o banco consulta antes de aprovar.",
     opcoes: ["Nunca consultei", "Consultei e está tudo em dia", "Consultei e aparece atraso ou prejuízo", "Não sei o que é"] },
-  parcelas: { titulo: "Quanto da sua renda já vai para parcelas?", nota: "💡 Some empréstimo, financiamento e fatura parcelada. Aluguel não entra.",
+  parcelas: { titulo: "Quanto da sua renda já vai para parcelas?", nota: "Some empréstimo, financiamento e fatura parcelada. Aluguel não entra.",
     opcoes: ["Não tenho parcelas", "Até 30% da renda", "De 30% a 50% da renda", "Mais de 50% da renda", "Não sei"] },
-  objetivo: { titulo: "Pra que sua empresa precisa de crédito agora?", nota: "✔ O objetivo define quais linhas fazem sentido. Cada uma tem regra própria.",
-    opcoes: ["Capital de giro (fôlego no caixa)", "Expansão (estoque, filial, contratação)", "Máquinas e equipamentos", "Trocar dívida cara por crédito barato", "Comprar imóvel ou ponto comercial", "Ainda estou avaliando"] },
-  valor_buscado: { titulo: "Quanto sua empresa busca captar?", nota: "✔ Vamos comparar o que você busca com a faixa que seu CNPJ sustenta hoje.",
+  objetivo: { titulo: "Pra que sua empresa precisa de crédito agora?", nota: "O objetivo define quais linhas fazem sentido. Cada uma tem regra própria.",
+    opcoes: ["Capital de giro (dinheiro para o dia a dia)", "Expansão (estoque, filial, contratação)", "Máquinas e equipamentos", "Trocar dívida cara por crédito barato", "Comprar imóvel ou ponto comercial", "Ainda estou avaliando"] },
+  valor_buscado: { titulo: "Quanto sua empresa busca captar?", nota: "Vamos comparar o que você busca com a faixa que seu CNPJ sustenta hoje.",
     opcoes: ["Até R$ 50 mil", "R$ 50 a 150 mil", "R$ 150 a 300 mil", "R$ 300 a 500 mil", "R$ 500 mil a 1 milhão", "Acima de R$ 1 milhão", "Ainda não sei"] },
-  faturamento: { titulo: "Qual o faturamento mensal médio da sua empresa? (aproximado)", nota: "✔ Essa informação define a faixa máxima que você pode captar.", opcoes: FATURAMENTOS },
-  tempo_cnpj: { titulo: "Há quanto tempo seu CNPJ está ativo?", nota: "✔ O Pronampe, por exemplo, exige no mínimo 12 meses de CNPJ ativo.",
+  faturamento: { titulo: "Qual o faturamento mensal médio da sua empresa? (aproximado)", nota: "Essa informação define a faixa máxima que você pode captar.", opcoes: FATURAMENTOS },
+  tempo_cnpj: { titulo: "Há quanto tempo seu CNPJ está ativo?", nota: "O Pronampe, por exemplo, exige no mínimo 12 meses de CNPJ ativo.",
     opcoes: ["Menos de 1 ano", "1 a 2 anos", "2 a 5 anos", "Mais de 5 anos"], verifica: "cruzando com critérios de tempo das linhas incentivadas…" },
-  historico_credito: { titulo: "Sua empresa já pegou crédito antes?", nota: "✔ Cada situação tem um caminho diferente. Sua análise vai considerar a sua.",
+  historico_credito: { titulo: "Sua empresa já pegou crédito antes?", nota: "Quem já teve pedido negado precisa saber o motivo antes de pedir de novo.",
     opcoes: ["Nunca pedi crédito", "Já pedi e foi negado", "Já peguei, mas pouco ou caro", "Já capto bem, quero melhorar condições"] },
-  funcionarios: { titulo: "Quantos funcionários CLT sua empresa possui atualmente?", nota: "✔ Algumas linhas dão preferência a empresas que geram mais empregos.",
+  funcionarios: { titulo: "Quantos funcionários CLT sua empresa possui atualmente?", nota: "Algumas linhas dão preferência a empresas que geram mais empregos.",
     opcoes: ["Nenhum (só sócios)", "1 a 5", "6 a 10", "11 a 20", "21 a 50", "Mais de 50"] },
-  segmento: { titulo: "Qual o segmento da sua empresa?", nota: "✔ Algumas linhas são exclusivas de certos setores, como turismo, agro e indústria.",
+  segmento: { titulo: "Qual o segmento da sua empresa?", nota: "Algumas linhas são exclusivas de certos setores, como turismo, agro e indústria.",
     opcoes: ["Comércio/varejo", "Indústria", "Serviços", "Alimentação (bares/restaurantes)", "Construção civil", "Saúde", "Transporte/logística", "Agronegócio", "Tecnologia", "Outro"] },
-  garantias: { titulo: "Sua empresa possui algum desses?", nota: "✔ Garantias e estrutura abrem linhas com taxas menores, mas não são obrigatórias.", varias: true,
+  garantias: { titulo: "Sua empresa possui algum desses?", nota: "Com garantia, algumas linhas cobram taxa menor. Garantia não é obrigatória.", varias: true,
     opcoes: ["Ponto físico (loja, escritório, galpão)", "Imóvel próprio (residencial, comercial ou terreno)", "Veículo quitado", "Nenhum desses"], verifica: "verificando requisitos de garantia (FGI / CGI)…" },
-  banco: { titulo: "Onde entra o dinheiro das vendas da sua empresa?", nota: "✔ O banco só considera o faturamento que passa pela conta da empresa.",
+  banco: { titulo: "Onde entra o dinheiro das vendas da sua empresa?", nota: "O banco só considera o faturamento que passa pela conta da empresa.",
     opcoes: ["Conta PJ em banco com agência", "Conta PJ só em banco digital", "Parte na conta PJ, parte na minha conta pessoal", "Na minha conta pessoal"] },
-  scr: { titulo: "Você sabe qual é o seu SCR? (Sistema de Informações de Crédito do Banco Central)", nota: "💡 O SCR registra todas as suas operações de crédito. É a primeira coisa que o banco consulta.",
+  scr: { titulo: "Você sabe qual é o seu SCR? (Sistema de Informações de Crédito do Banco Central)", nota: "O SCR registra todas as suas operações de crédito. É a primeira coisa que o banco consulta.",
     opcoes: ["Sim, conheço meu SCR e está limpo", "Sim, conheço e tenho algumas restrições", "Já ouvi falar mas nunca consultei", "Não sei o que é SCR"] },
-  ecf: { titulo: "Sua empresa entrega ECF (Escrituração Contábil Fiscal) ao Governo?", nota: "💡 ECF atrasada ou incorreta trava a análise na maioria das linhas governamentais. Se não souber, o Gerente verifica pra você.",
+  ecf: { titulo: "Sua empresa entrega ECF (Escrituração Contábil Fiscal) ao Governo?", nota: "ECF atrasada ou incorreta trava a análise na maioria das linhas governamentais. Se não souber, pergunte ao seu contador.",
     opcoes: ["Sim, entregamos em dia", "Sim, mas com atrasos", "Não sei se entregamos", "Não sei o que é ECF"] },
-  documentos: { titulo: "Como está a contabilidade da empresa?", nota: "💡 Documento faltando, balanço desatualizado ou certidão vencida reprovam o pedido mesmo com faturamento bom.",
+  documentos: { titulo: "Como está a contabilidade da empresa?", nota: "Documento faltando, balanço desatualizado ou certidão vencida reprovam o pedido mesmo com faturamento bom.",
     opcoes: ["Balanço, DRE e certidões em dia", "Tenho contador, mas não sei se está tudo em dia", "Balanço atrasado ou certidão vencida", "Não tenho contador"] },
-  rating: { titulo: "Você sabe o rating bancário da sua empresa? (score de crédito empresarial)", nota: "💡 Quem não conhece o próprio rating pede crédito no escuro. Cada pedido negado piora a leitura seguinte.",
+  rating: { titulo: "Você sabe o rating bancário da sua empresa? (score de crédito empresarial)", nota: "Rating é a nota que o banco dá ao CNPJ. Cada pedido negado fica registrado e pesa no próximo.",
     opcoes: ["Não sei / nunca consultei", "Sim, é A ou B (excelente)", "Sim, é C (médio)", "Sim, é D, E ou F (ruim)"] },
-  protestos: { titulo: "Sua empresa tem protestos ou dívidas ativas registradas?", nota: "💡 Boa parte das pendências pode ser negociada ou removida, quando se sabe que existem.",
+  protestos: { titulo: "Sua empresa tem protestos ou dívidas ativas registradas?", nota: "Boa parte das pendências pode ser negociada ou removida, quando se sabe que existem.",
     opcoes: ["Não sei / nunca consultei", "Não, cadastro limpo", "Sim, tenho protestos/dívidas", "Tive no passado mas já regularizei"] }
 };
 const [PONTO, IMOVEL, VEICULO, NENHUM] = PERGUNTAS.garantias.opcoes;
 const ROTA_PJ = ["perfil", "objetivo", "valor_buscado", "faturamento", "tempo_cnpj", "historico_credito", "funcionarios", "segmento", "garantias", "banco", "@pausa", "scr", "ecf", "documentos", "rating", "protestos", "@cnpj", "@contato", "@gerando", "@resultado"];
-const ROTA_PF = ["perfil", "objetivo_pf", "valor_pf", "renda", "comprovacao", "@pausa", "historico_pf", "restricao_pf", "score", "scr_pf", "parcelas", "@contato", "@resultado"];
+const ROTA_PF = ["perfil", "objetivo_pf", "valor_pf", "renda", "comprovacao", "renda_banco", "@pausa", "historico_pf", "consultas", "restricao_pf", "acordo", "score", "scr_pf", "parcelas", "@contato", "@resultado"];
 let ROTA = ROTA_PJ;
 const pf = () => estado.r.perfil === PERGUNTAS.perfil.opcoes[1];
 
@@ -118,13 +124,13 @@ function abertura() {
   const video = CONFIG.video ? `<div class="fx-video"><iframe src="${esc(CONFIG.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo do especialista"></iframe></div>` : "";
   const PARA = [
     ["Pessoa física", "Quer empréstimo, financiamento, cartão ou aumento de limite, com nome limpo ou não."],
-    ["Empresa com CNPJ ativo", "Precisa de capital de giro, expansão, máquinas ou trocar uma dívida cara. MEI recebe orientação separada."],
+    ["Empresa com CNPJ ativo", "Precisa de capital de giro, expansão, máquinas ou trocar uma dívida cara. Empresa enquadrada como MEI não entra nesta análise."],
     ["Já teve crédito negado", "Sem saber o motivo, o próximo pedido tende a parar no mesmo ponto."],
-    ["Vai pedir crédito nos próximos meses", "Para chegar ao banco com o pedido pronto, sem gastar uma negativa."]
+    ["Vai pedir crédito nos próximos meses", "Para chegar ao banco com o pedido pronto e não somar mais um pedido negado."]
   ];
   const DESCOBRE = [
-    ["Como o banco lê o seu perfil", "No CPF: renda, comprovação e parcelas. No CNPJ: situação, abertura e porte no registro público."],
-    ["O que pode travar a aprovação", "Score, SCR, nome negativado, rating, documentos e protestos."],
+    ["Como o banco lê o seu perfil", "No CPF: renda, renda no cadastro do banco e parcelas. No CNPJ: situação, abertura e porte no registro público."],
+    ["O que pode travar a aprovação", "No CPF: score, SCR, nome negativado e acordos antigos. No CNPJ: rating, documentos e protestos."],
     ["Quais linhas combinam com a sua empresa", "No CNPJ: Pronampe, FGI, BNDES, FNE e linhas do seu estado, cruzadas com as suas respostas."],
     ["O que resolver antes do pedido", "Para escolher o crédito certo e o banco certo antes de pedir."]
   ];
@@ -153,7 +159,7 @@ function abertura() {
     </section>
     <section class="fx-final"><div class="fx-bloco">
       <div class="fx-rotulo fx-rotulo-claro">Próximo passo</div>
-      <h2 class="fx-h2">Análise primeiro. Pedido depois.</h2>
+      <h2 class="fx-h2">Faça a pré-análise antes de pedir crédito.</h2>
       <p>Quem chega ao banco sabendo o que está no SCR, no score e no rating escolhe o crédito certo e corrige o que trava antes de pedir.</p>
       ${botao("fx-botao-branco")}
     </div></section>
@@ -189,11 +195,14 @@ function campos() {
       r.valor_pf && ["p2", `Crédito pretendido: ${r.valor_pf}`],
       r.renda && ["p3", `Renda declarada: ${r.renda}/mês`],
       r.comprovacao && ["p4", `Comprovação: ${r.comprovacao}`],
-      r.historico_pf && ["p5", `Último pedido: ${r.historico_pf}`],
-      r.restricao_pf && ["p6", `Nome: ${r.restricao_pf}`],
-      r.score && ["p7", `Score: ${r.score} (não auditado)`, true],
-      r.scr_pf && ["p8", `SCR: ${r.scr_pf}`, true],
-      r.parcelas && ["p9", `Renda em parcelas: ${r.parcelas}`]
+      r.renda_banco && ["p5", `Renda no cadastro do banco: ${r.renda_banco}`],
+      r.historico_pf && ["p6", `Último pedido: ${r.historico_pf}`],
+      r.consultas && ["p7", `Pedidos em 6 meses: ${r.consultas}`],
+      r.restricao_pf && ["p8", `Nome: ${r.restricao_pf}`],
+      r.acordo && ["p9", `Acordo com desconto: ${r.acordo}`],
+      r.score && ["p10", `Score: ${r.score} (não auditado)`, true],
+      r.scr_pf && ["p11", `SCR: ${r.scr_pf}`, true],
+      r.parcelas && ["p12", `Renda em parcelas: ${r.parcelas}`]
     ].filter(Boolean);
   }
   const r = estado.r, curto = k => CURTO[k][PERGUNTAS[k].opcoes.indexOf(r[k])];
@@ -220,7 +229,7 @@ function painel() {
   if (!alvo) return;
   const lista = campos(), n = estado.lido, processando = !pf() && (ROTA[passo] === "segmento" || ROTA.indexOf("@cnpj") <= passo) && !estado.empresa && !estado.semCnpj;
   const selo = { autenticado: ["DOCUMENTO AUTENTICADO", "var(--sem-green)", "white"], congelado: ["DOCUMENTO SALVO", "var(--muted)", "var(--foreground)"] }[n] || ["EM PREENCHIMENTO", "var(--sem-yellow)", "var(--navy-deep)"];
-  const empresa = n === "congelado" ? "Documento salvo. Retome pelo link no seu WhatsApp" : n === "autenticado" && estado.empresa?.razao ? estado.empresa.razao : processando ? "leitura oficial em processamento 🕐" : "aguardando leitura do CNPJ";
+  const empresa = n === "congelado" ? "Documento salvo. Retome pelo link no seu WhatsApp" : n === "autenticado" && estado.empresa?.razao ? estado.empresa.razao : processando ? "leitura oficial em processamento" : "aguardando leitura do CNPJ";
   const titular = !estado.r.perfil ? "Perfil: a definir" : pf() ? "Titular: pessoa física (não pedimos CPF)" : `Empresa: ${empresa}`;
   const novo = chave => { const n = !vistos.has(chave); vistos.add(chave); return n; };
   const primeira = !vistos.size;
@@ -239,8 +248,8 @@ function painel() {
         ${lista.map(([chave, texto, cad]) => linha(chave, `${visto}<span class="truncate opacity-95">${esc(texto)}</span>${cad ? icone("cadeado", 10, "", "flex-none opacity-75") : ""}`, "tabular-nums")).join("")}
         ${verificacoes.map(v => linha("v-" + v.id, `${v.pronto ? visto : icone("girando", 11, "", "animate-spin flex-none opacity-80")}<span class="truncate opacity-90">${v.pronto ? "registrado" : v.texto}</span>`)).join("")}
       </div>
-      ${chips ? `<div class="mt-2 ${novo("chips") ? "abre-faixa" : ""}"><div class="text-[10.5px] opacity-80 mb-1">As próximas respostas alimentam a verificação destes critérios:</div><div class="flex flex-wrap gap-1">${CHIPS.map(c => `<span class="text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(255,255,255,0.08)">${c}</span>`).join("")}</div></div>` : ""}
-      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de ${pf() ? 10 : 13} campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
+      ${chips ? `<div class="mt-2 ${novo("chips") ? "abre-faixa" : ""}"><div class="text-[10.5px] opacity-80 mb-1">As próximas respostas são usadas para verificar estes critérios:</div><div class="flex flex-wrap gap-1">${CHIPS.map(c => `<span class="text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(255,255,255,0.08)">${c}</span>`).join("")}</div></div>` : ""}
+      <div class="mt-2 flex items-center justify-between text-[10px] opacity-80 tabular-nums"><span>${lista.length} de 13 campos registrados</span>${n === "autenticando" ? `<span class="flex items-center gap-1">${icone("girando", 10, "", "animate-spin")} autenticando…</span>` : ""}</div>
     </div></div>`;
   const rola = alvo.querySelector("[data-lista]");
   rola.scrollTop = rola.scrollHeight;
@@ -303,11 +312,11 @@ function pergunta(main, chave) {
 
 function pausa(main) {
   if (pf()) {
-    main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são sobre o que o banco lê no seu CPF.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Antes de aprovar, o banco consulta o seu histórico no Banco Central (SCR), o score dos birôs e quanto da sua renda já está em parcelas. Nome limpo não basta: score baixo ou renda comprometida também reprovam o pedido.</p><p class="text-[15px] text-foreground leading-relaxed">Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
+    main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 7 perguntas são sobre o que o banco consulta no seu CPF.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Antes de aprovar, o banco consulta o seu histórico no Banco Central (SCR), o score dos birôs, os pedidos de crédito recentes e quanto da sua renda já está em parcelas. Com o nome limpo, o pedido ainda pode ser negado por score baixo, acordo antigo ou renda comprometida.</p><p class="text-[15px] text-foreground leading-relaxed">Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
     main.querySelector("[data-continuar]").onclick = () => ir(passo + 1);
     return;
   }
-  main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são mais técnicas.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Quando você pede crédito, o banco não começa pelo faturamento. Ele lê o SCR da empresa (o histórico de crédito no Banco Central), o rating bancário (a nota que o banco dá ao CNPJ) e os documentos: balanço, ECF e certidões. Um desses pontos fora do lugar reprova o pedido mesmo com faturamento bom.</p><p class="text-[15px] text-foreground leading-relaxed">As próximas perguntas verificam esses pontos no seu caso. Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
+  main.innerHTML = `<div class="space-y-5"><div class="rounded-xl border border-hairline bg-card p-5 md:p-6 space-y-4"><div class="flex items-start gap-2">${icone("triangulo", 20, "color:var(--sem-yellow)")}<h1 class="text-lg md:text-xl font-semibold text-foreground">As próximas 5 perguntas são mais técnicas.</h1></div><p class="text-[15px] text-foreground leading-relaxed">Antes de olhar o faturamento, o banco consulta o SCR da empresa (o histórico de crédito no Banco Central), o rating bancário (a nota que o banco dá ao CNPJ) e os documentos: balanço, ECF e certidões. Um problema em qualquer um desses pontos reprova o pedido, mesmo com faturamento bom.</p><p class="text-[15px] text-foreground leading-relaxed">As próximas perguntas verificam esses pontos no seu caso. Se não souber alguma resposta, marque "não sei": isso também entra na análise.</p><button data-continuar class="w-full py-3.5 rounded-lg font-semibold text-primary-foreground" style="background:var(--navy)">Continuar</button></div></div>`;
   main.querySelector("[data-continuar]").onclick = () => ir(passo + 1);
 }
 
@@ -330,7 +339,7 @@ function aplicarMascara(campo, f) {
 }
 
 function telaCnpj(main) {
-  main.innerHTML = `<div class="space-y-5"><div><h1 class="text-xl md:text-2xl font-semibold text-foreground leading-snug">Agora, a parte que nenhum questionário faz: vamos ler o seu CNPJ no registro público do CNPJ.</h1><p class="mt-2 text-[15px] text-muted-foreground">Digite o CNPJ e nós consultamos, na hora, o registro oficial da sua empresa. O ponto de partida de toda análise bancária.</p></div>
+  main.innerHTML = `<div class="space-y-5"><div><h1 class="text-xl md:text-2xl font-semibold text-foreground leading-snug">Agora digite o CNPJ da empresa.</h1><p class="mt-2 text-[15px] text-muted-foreground">Consultamos na hora os dados públicos do CNPJ: situação, data de abertura e porte. O banco começa a análise por esses dados.</p></div>
     <div><label for="cnpj" class="label-caps mb-1.5 block">CNPJ</label><input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" value="${mascaraCnpj(estado.cnpj)}" class="w-full text-lg tabular-nums px-4 py-3.5 rounded-lg border bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-ring border-input"><p data-erro hidden class="mt-1.5 text-[13px] text-destructive">CNPJ inválido. Confira os números.</p></div>
     <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" id="aceite" class="mt-1 w-4 h-4 accent-primary flex-none"><span class="text-[13px] text-foreground leading-relaxed">Autorizo a consulta dos dados cadastrais públicos do CNPJ informado para geração da minha Pré-Análise, conforme a <a href="/privacidade" target="_blank" class="underline underline-offset-2" style="color:var(--navy)">Política de Privacidade</a>.</span></label>
     <button type="button" data-ler disabled class="${BOTAO}" style="background:var(--navy)">LER MEU CNPJ AGORA${icone("seta", 18)}</button>
@@ -408,7 +417,7 @@ function telaContato(main) {
 
 async function gerando(main) {
   main.innerHTML = `<div class="min-h-[40vh] flex items-center justify-center label-caps text-muted-foreground" role="status">Gerando sua pré-análise…</div>`;
-  await verificar("p1", "consultando o registro oficial do CNPJ no registro público do CNPJ…", 1200);
+  await verificar("p1", "consultando os dados públicos do CNPJ…", 1200);
   await verificar("p2", "cruzando suas respostas com os dados oficiais…", 1200);
   await verificar("p3", "calculando sua rota de crédito preliminar…", 1400);
   if (main.isConnected && ROTA[passo] === "@gerando") ir(passo + 1);
@@ -420,7 +429,7 @@ if (origem) guarda("pa_origem", origem);
 async function enviarContato() {
   const r = estado.r, e = estado.empresa;
   if (pf()) {
-    const pts = avaliarPF(), extraPF = [["E-mail", estado.email], ["Score", r.score], ["SCR", r.scr_pf], ["Parcelas", r.parcelas]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
+    const pts = avaliarPF(), extraPF = [["E-mail", estado.email], ["Renda no banco", r.renda_banco], ["Pedidos 6m", r.consultas], ["Acordo", r.acordo], ["Score", r.score], ["SCR", r.scr_pf], ["Parcelas", r.parcelas]].filter(x => x[1]).map(x => x.join(": ")).join(" | ");
     return postar(JSON.stringify({
       id, nome: estado.nome, telefone: estado.telefone.slice(2), tocou: estado.tocou, origem: ["Página ficha", guarda("pa_origem")].filter(Boolean).join(" / "),
       perfil: "Pessoa física", objetivo: r.objetivo_pf, valor: r.valor_pf, renda: r.renda, base: r.comprovacao, historico: r.historico_pf, restricoes: r.restricao_pf,
@@ -498,13 +507,13 @@ const faixaAviso = t => `<div class="rounded-lg border border-hairline p-3 text-
 function blocoLeitura({ ok, travadas }) {
   const n = ok.length, um = n === 1;
   const selo = (ic, cor, q, t) => `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-hairline bg-card">${icone(ic, 12, `color:var(${cor})`)}<span class="tabular-nums">${q}</span> ${t}</span>`;
-  return `<section class="rounded-xl border p-5" style="border-color:var(--navy-soft);background:var(--navy-soft)"><div class="flex items-center gap-2 mb-2">${icone("escudo", 16, "color:var(--navy)")}<h2 class="label-caps" style="color:var(--navy-ink)">Leitura preliminar da sua rota</h2></div><h3 class="text-[17px] md:text-[18px] font-semibold leading-snug" style="color:var(--navy-ink)"><span style="color:var(--sem-green)">✔</span> Identificamos <span class="tabular-nums">${n}</span> ${um ? "linha" : "linhas"} de crédito ${um ? "compatível" : "compatíveis"} com o seu perfil declarado</h3><p class="mt-2 text-[13px] text-foreground/80">A probabilidade existe. Os pontos marcados abaixo precisam ser confirmados na leitura completa antes de qualquer pedido.</p>${n || travadas.length ? `<div class="mt-3 flex flex-wrap gap-2 text-[12px]">${n ? selo("info", "--sem-yellow", n, "a confirmar em birô") : ""}${travadas.length ? selo("alerta", "--navy", travadas.length, "destravável(is) no seu perfil") : ""}</div>` : ""}</section>`;
+  return `<section class="rounded-xl border p-5" style="border-color:var(--navy-soft);background:var(--navy-soft)"><div class="flex items-center gap-2 mb-2">${icone("escudo", 16, "color:var(--navy)")}<h2 class="label-caps" style="color:var(--navy-ink)">Leitura preliminar da sua rota</h2></div><h3 class="text-[17px] md:text-[18px] font-semibold leading-snug" style="color:var(--navy-ink)"><span style="color:var(--sem-green)">✔</span> Identificamos <span class="tabular-nums">${n}</span> ${um ? "linha" : "linhas"} de crédito ${um ? "compatível" : "compatíveis"} com o seu perfil declarado</h3><p class="mt-2 text-[13px] text-foreground/80">Os pontos marcados abaixo precisam ser confirmados na leitura completa antes de qualquer pedido.</p>${n || travadas.length ? `<div class="mt-3 flex flex-wrap gap-2 text-[12px]">${n ? selo("info", "--sem-yellow", n, "a confirmar em birô") : ""}${travadas.length ? selo("alerta", "--navy", travadas.length, "destravável(is) no seu perfil") : ""}</div>` : ""}</section>`;
 }
 
 function blocoNivel() {
   const n = nivel(), [cor, q] = { estruturado: ["var(--sem-green)", .9], "em construção": ["var(--sem-yellow)", .6], inicial: ["var(--navy)", .3] }[n];
   const volta = Math.PI * 70, ang = -Math.PI + q * Math.PI, letra = "font-size:9px;letter-spacing:1px;fill:var(--muted-foreground)";
-  return `<section class="${CARTAO}">${titulo("medidor", pf() ? "Prontidão do CPF" : "Prontidão do CNPJ")}<div class="fx-nivel flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--foreground)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">${pf() ? "Nível derivado das suas respostas (nome, score, SCR, renda e parcelas). Não é o seu score e não substitui a consulta oficial." : "Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô."}</p></div></div></section>`;
+  return `<section class="${CARTAO}">${titulo("medidor", pf() ? "Prontidão do CPF" : "Prontidão do CNPJ")}<div class="fx-nivel flex items-center gap-5"><svg viewBox="0 0 180 110" width="160" height="100" aria-hidden="true"><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--hairline)" stroke-width="14" stroke-linecap="round"/><path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="${cor}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${q * volta} ${volta}"/><line x1="90" y1="90" x2="${90 + Math.cos(ang) * 66}" y2="${90 + Math.sin(ang) * 66}" stroke="var(--foreground)" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="90" r="4" fill="var(--foreground)"/><text x="24" y="112" text-anchor="start" style="${letra}">INICIAL</text><text x="90" y="112" text-anchor="middle" style="${letra}">EM CONSTRUÇÃO</text><text x="156" y="112" text-anchor="end" style="${letra}">ESTRUTURADO</text></svg><div class="flex-1 min-w-0"><div class="label-caps">Nível</div><div class="text-[15px] font-semibold capitalize" style="color:${cor}">${n}</div><p class="mt-2 text-[12px] text-muted-foreground">${pf() ? "Nível derivado das suas respostas (nome, score, SCR, renda, acordos e parcelas). Não é o seu score e não substitui a consulta oficial." : "Nível derivado das suas respostas técnicas (SCR, ECF, contabilidade, rating, protestos). Não é score de crédito e não substitui a leitura oficial de birô."}</p></div></div></section>`;
 }
 
 function blocoPorte() {
@@ -536,15 +545,15 @@ function blocoTravas() {
   const t = travas();
   return `<section class="${CARTAO}">${titulo("alerta", t.length ? `${t.length} ${t.length === 1 ? "ponto pode" : "pontos podem"} travar sua aprovação hoje` : "Nenhum ponto de trava nas suas respostas")}${t.length ? `<ul class="mt-1 space-y-2 text-[15px] text-foreground">${t.map(x => `<li class="flex items-start gap-2">${icone("triangulo", 14, "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${x}</span></li>`).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A leitura completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A leitura completa confirma SCR, rating e protestos antes do pedido.</p>`}</section>`;
 }
-const blocoProximo = () => `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a leitura completa com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do rating e dos protestos da empresa.</li><li>As linhas cifradas do mapa, com valor e condição de cada uma.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
+const blocoProximo = () => `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a leitura completa com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do rating e dos protestos da empresa.</li><li>As linhas bloqueadas do mapa, com valor e condição de cada uma.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
 
-const blocoParcial = () => `<section class="${CARTAO}">${titulo("subida", "Sua Rota de Crédito (parcial)", "mb-1")}<p class="text-[13px] text-muted-foreground">Uma linha compatível foi liberada abaixo, no Mapa. As demais camadas permanecem cifradas até a leitura completa do CNPJ com birô oficial.</p></section>`;
+const blocoParcial = () => `<section class="${CARTAO}">${titulo("subida", "Sua Rota de Crédito (parcial)", "mb-1")}<p class="text-[13px] text-muted-foreground">Uma linha compatível foi liberada abaixo, no Mapa. As demais camadas ficam bloqueadas até a leitura completa do CNPJ com birô oficial.</p></section>`;
 
 function blocoMapa({ ok, travadas }) {
   const camada = (cor, t, n) => `<div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 rounded-full" style="background:var(${cor})"></span><div class="label-caps">${t} <span class="tabular-nums">(${n})</span></div></div>`;
   const cifrada = `<div class="relative rounded-lg border border-hairline p-4 overflow-hidden bg-card"><div class="pointer-events-none blur-[6px] select-none" aria-hidden="true"><div class="text-[15px] font-semibold text-foreground">██████████ ██████████</div><div class="text-[13px] text-muted-foreground mt-1 tabular-nums">R$ ███.███ – R$ █.███.███ · ██,██% a.a. · ██ meses</div></div><div class="absolute inset-0 flex items-center justify-end pr-4">${icone("cadeado", 14, "color:var(--navy)")}</div></div>`;
   const revelada = l => `<article class="rounded-lg border p-4" style="background:var(--navy-soft);border-color:var(--navy-soft)"><div class="flex items-start justify-between gap-3"><div><div class="text-[15px] font-semibold text-foreground">${l.nome}</div><div class="mt-1"><span class="inline-flex items-center gap-1 label-caps" style="color:var(--sem-green)">${icone("certo", 12)} compatível (declarado)</span></div></div>${icone("escudo", 18, "color:var(--navy)")}</div><dl class="mt-3 grid grid-cols-2 gap-y-1.5 gap-x-4 text-[13px]"></dl><p class="mt-3 text-[12px] text-muted-foreground">Ressalva: valores de referência sujeitos à confirmação na leitura completa do birô.</p></article>`;
-  return `<section class="${CARTAO}">${titulo("mapa", "Mapa de linhas em camadas", "mb-1")}<p class="text-[12px] text-muted-foreground mb-4">Uma linha revelada. As demais permanecem cifradas até a leitura oficial.</p>
+  return `<section class="${CARTAO}">${titulo("mapa", "Mapa de linhas em camadas", "mb-1")}<p class="text-[12px] text-muted-foreground mb-4">Uma linha revelada. As demais ficam bloqueadas até a leitura oficial.</p>
     <div class="mb-4">${camada("--sem-green", "Camada 1 · Compatíveis", ok.length)}${ok.length ? revelada(ok[0]) : `<div class="text-[13px] text-muted-foreground rounded-lg border border-hairline p-3 bg-card">Nenhuma linha classificada como compatível pelas suas declarações. A leitura oficial pode reclassificar as condicionais.</div>`}${ok.length > 1 ? `<div class="mt-2 space-y-2">${cifrada.repeat(ok.length - 1)}</div>` : ""}</div>
     <div class="mb-4">${camada("--sem-yellow", "Camada 2 · A confirmar em birô", ok.length)}${ok.length ? `<p class="text-[12px] text-muted-foreground mb-2">As linhas acima passam por checagem oficial de SCR, protestos e pendências antes do pedido. Muitos empresários acham que têm restrição quando não têm, ou o contrário.</p><div class="space-y-2">${cifrada.repeat(ok.length)}</div>` : `<div class="text-[13px] text-muted-foreground">Nenhuma linha aguardando confirmação de birô.</div>`}</div>
     <div>${camada("--navy", "Camada 3 · Destraváveis no seu perfil", travadas.length)}${travadas.length ? `<ul class="text-[13px] text-foreground space-y-1.5">${travadas.map(l => `<li><button type="button" class="w-full text-left flex flex-col items-start gap-1 rounded-md px-2 py-2 border border-hairline bg-card hover:bg-muted/40 focus:outline-none focus:ring-2" style="--tw-ring-color:var(--navy-ink)"><span class="flex items-start gap-2 min-w-0">${icone("cadeado", 14, "color:var(--navy)", "mt-0.5 flex-none")}<span class="text-foreground">${l.nome}</span></span><span class="label-caps text-muted-foreground flex-none">requisito: ${l.motivo}</span></button></li>`).join("")}</ul>` : `<div class="text-[13px] text-muted-foreground">Nenhum ponto a destravar no seu perfil declarado.</div>`}</div></section>`;
@@ -568,17 +577,23 @@ function avaliarPF() {
      "Não, meu nome está limpo": () => add("ok", "Nome limpo, pelo que você declarou.") })[r.restricao_pf]?.();
   ({ "Não sei / nunca consultei": () => add("atencao", "Score nunca consultado: é a primeira nota que o banco vê no seu CPF."),
      "Abaixo de 400": () => add("resolver", "Score abaixo de 400: nessa faixa o pedido costuma ser negado na análise automática."),
-     "Entre 400 e 700": () => add("atencao", "Score entre 400 e 700: taxa e limite variam muito de banco para banco. Vale saber o que puxa a nota para baixo."),
+     "Entre 400 e 700": () => add("atencao", "Score entre 400 e 700: taxa e limite variam muito de banco para banco. A análise completa mostra o que está baixando a nota."),
      "Acima de 700": () => add("ok", "Score acima de 700, pelo que você declarou.") })[r.score]?.();
   ({ "Consultei e aparece atraso ou prejuízo": () => add("resolver", "SCR com atraso ou prejuízo: aparece para qualquer banco que consultar e precisa ser resolvido antes do pedido."),
      "Consultei e está tudo em dia": () => add("ok", "SCR em dia, pelo que você declarou.") })[r.scr_pf]?.() ?? (r.scr_pf && add("atencao", "SCR nunca consultado: o banco vê o seu histórico no Banco Central e você ainda não sabe o que está lá. A consulta é grátis no Registrato."));
   ({ "Mais de 50% da renda": () => add("resolver", "Mais de 50% da renda em parcelas: a maioria dos bancos limita as parcelas a cerca de 30% da renda."),
      "De 30% a 50% da renda": () => add("atencao", "Entre 30% e 50% da renda em parcelas: acima do limite de cerca de 30% que a maioria dos bancos usa."),
-     "Não sei": () => add("atencao", "Parcelas não somadas: o banco faz essa conta antes de aprovar. Faça antes dele.") })[r.parcelas]?.() ?? (r.parcelas && add("ok", "Parcelas dentro de 30% da renda."));
+     "Não sei": () => add("atencao", "Parcelas não somadas: antes de aprovar, o banco calcula quanto da sua renda já está comprometida.") })[r.parcelas]?.() ?? (r.parcelas && add("ok", "Parcelas dentro de 30% da renda."));
   ({ "Hoje não consigo comprovar": () => add("resolver", "Renda sem comprovação: o banco só considera a renda que consegue ler em documento."),
      "Extrato bancário ou Imposto de Renda": () => add("atencao", "Renda por extrato ou Imposto de Renda: separe os últimos extratos e a declaração antes do pedido.") })[r.comprovacao]?.() ?? (r.comprovacao && add("ok", `Renda comprovada por ${r.comprovacao.toLowerCase()}.`));
   ({ "Negou, há menos de 6 meses": () => add("resolver", "Pedido negado há menos de 6 meses: um pedido novo agora tende a parar no mesmo ponto. Descubra o motivo antes."),
      "Negou, há mais de 6 meses": () => add("atencao", "Pedido negado antes: sem saber o motivo, o próximo pedido tende a parar no mesmo ponto.") })[r.historico_pf]?.();
+  ({ "Não, está menor do que ganho hoje": () => add("atencao", "Renda desatualizada no cadastro do banco: o limite é calculado com a renda antiga. Atualizar o cadastro com comprovante é o primeiro ajuste."),
+     "Não sei o que está no cadastro": () => add("atencao", "Renda do cadastro não conferida: veja no app do banco ou na agência qual renda está registrada. O limite é calculado com ela."),
+     "Sim, atualizei este ano": () => add("ok", "Renda atualizada no cadastro do banco.") })[r.renda_banco]?.();
+  ({ "3 ou mais vezes": () => add("atencao", "3 ou mais pedidos em 6 meses: cada pedido fica registrado no CPF, e muitos pedidos em pouco tempo pesam contra a aprovação.") })[r.consultas]?.();
+  ({ "Sim, quitei com desconto": () => add("atencao", "Acordo com desconto: o banco que deu o desconto registrou prejuízo e pode recusar crédito novo, mesmo com o seu nome limpo."),
+     "Sim, ainda estou pagando o acordo": () => add("atencao", "Acordo em andamento: aparece no seu histórico até a quitação, e as parcelas entram na conta da renda comprometida.") })[r.acordo]?.();
   const ordem = { resolver: 0, atencao: 1, ok: 2 };
   return pts.sort((a, b) => ordem[a.s] - ordem[b.s]);
 }
@@ -592,7 +607,7 @@ function resultadoPF(main) {
   const item = p => `<li class="flex items-start gap-2">${p.s === "ok" ? icone("certo", 14, "color:var(--sem-green)", "mt-0.5 flex-none") : icone("triangulo", 14, p.s === "resolver" ? "color:var(--sem-red)" : "color:var(--sem-yellow)", "mt-0.5 flex-none")}<span>${p.txt}</span></li>`;
   const blocoTrava = `<section class="${CARTAO}">${titulo("alerta", trava.length ? `${trava.length} ${trava.length === 1 ? "ponto pode" : "pontos podem"} travar o seu crédito hoje` : "Nenhum ponto de trava nas suas respostas")}${trava.length ? `<ul class="mt-1 space-y-2 text-[15px] text-foreground">${trava.map(item).join("")}</ul><p class="mt-3 text-[12px] text-muted-foreground">Baseado no que você declarou. A análise completa confirma cada ponto antes do pedido.</p>` : `<p class="text-[13px] text-muted-foreground">A análise completa confirma score, SCR e restrições antes do pedido.</p>`}</section>`;
   const blocoOk = ok.length ? `<section class="${CARTAO}">${titulo("certo", "O que está a seu favor")}<ul class="mt-1 space-y-2 text-[15px] text-foreground">${ok.map(item).join("")}</ul></section>` : "";
-  const proximo = `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a análise completa do seu CPF com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do score e das restrições do seu CPF.</li><li>Quais créditos fazem sentido para a sua renda e qual parcela cabe no mês.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">Análise primeiro, pedido depois. A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
+  const proximo = `<section class="${CARTAO}">${titulo("seta", "Próximo passo: a análise completa do seu CPF com o Felipe")}<ol class="fx-lista-num mt-1 space-y-1.5 text-[15px] text-foreground"><li>Consulta do SCR, do score e das restrições do seu CPF.</li><li>Quais créditos fazem sentido para a sua renda e qual parcela cabe no mês.</li><li>O que resolver antes do pedido e em que banco pedir.</li></ol><p class="mt-3 text-[12px] text-muted-foreground">A pré-análise é informativa e não garante aprovação de crédito. Sem vínculo com Banco Central, SPC ou Serasa.</p></section>`;
   main.innerHTML = `<div class="max-w-2xl mx-auto pb-32 space-y-4">
     ${cabecalho(estado.nome ? `CPF de ${estado.nome.split(" ")[0]}` : "Seu CPF", "Pessoa física · baseado nas suas respostas")}
     <template data-blocos></template>
@@ -631,7 +646,7 @@ function revelar(marca, blocos) {
   poe(true);
 }
 
-const DICAS = ["Mantenha o CNPJ ativo e as declarações em dia. Tempo de atividade limpa é o critério nº 1 das linhas incentivadas.", "Formalize seu faturamento: receita que não passa pela empresa não conta para o banco.", "Evite pedir crédito no escuro agora. Cada negativa piora a leitura do seu CNPJ."];
+const DICAS = ["Mantenha o CNPJ ativo e as declarações em dia. As linhas incentivadas pedem tempo mínimo de CNPJ ativo, como os 12 meses do Pronampe.", "Formalize seu faturamento: receita que não passa pela empresa não conta para o banco.", "Não peça crédito antes de saber o que trava. Cada pedido negado fica registrado no CNPJ."];
 function alternativa(main) {
   const e = estado.empresa, r = estado.r, soMei = mei() && faixa() !== "ate_10k", a = idade(e?.abertura);
   const tempo = a == null ? "" : a < 1 ? `${Math.max(1, Math.round(a * 12))} meses` : Math.floor(a) === 1 ? "1 ano" : `${Math.floor(a)} anos`;
@@ -640,7 +655,7 @@ function alternativa(main) {
     ${e?.razao ? cabecalho(e.razao, `${e.municipio && e.uf ? `${esc(e.municipio)}/${esc(e.uf)}` : esc(e.uf || "—")} · situação ${esc(e.situacao || "—")}${tempo ? ` · CNPJ ativo há ${tempo}` : ""}${e.mei ? " · MEI" : ""}`) : ""}
     ${e ? "" : faixaAviso("A leitura oficial ainda está em processamento.")}
     ${soMei ? `<section class="${CARTAO}"><h2 class="text-lg font-semibold text-foreground leading-snug">Nossa consultoria não atende empresas enquadradas como MEI.</h2><p class="mt-2 text-[14px] text-foreground leading-relaxed">Na leitura oficial do registro público, seu CNPJ consta como optante pelo MEI. As linhas que acompanhamos hoje não atendem esse enquadramento.</p><p class="mt-3 text-[14px] text-foreground leading-relaxed">Se você já se desenquadrou do MEI, a base pública pode estar desatualizada. Confirme abaixo para seguir com a Pré-Análise.</p><button type="button" data-desenquadrei class="mt-4 w-full py-3.5 rounded-lg font-semibold border-2 transition-colors" style="${contorno}">NÃO SOU MAIS MEI, JÁ ME DESENQUADREI</button></section>`
-    : `<section class="${CARTAO}"><h2 class="text-lg font-semibold text-foreground leading-snug">Sua empresa ainda não está no perfil das linhas que trabalhamos.</h2><p class="mt-2 text-[14px] text-foreground leading-relaxed">Você indicou faturamento de ${r.faturamento} e CNPJ com ${r.tempo_cnpj}. Para as linhas que acompanhamos hoje, esse perfil ainda não é o ideal. Mas isso não significa que não há o que fazer agora.</p></section>`}
+    : `<section class="${CARTAO}"><h2 class="text-lg font-semibold text-foreground leading-snug">Sua empresa ainda não está no perfil das linhas que trabalhamos.</h2><p class="mt-2 text-[14px] text-foreground leading-relaxed">Você indicou faturamento de ${r.faturamento} e CNPJ com ${r.tempo_cnpj}. Esse perfil ainda não atende as linhas que acompanhamos hoje. Estes ajustes já ajudam no próximo pedido:</p></section>`}
     <section class="${CARTAO}"><div class="label-caps mb-3">O que fazer agora</div><ul class="space-y-3">${DICAS.map((d, i) => `<li class="flex items-start gap-3 text-[14px] text-foreground"><span class="mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full text-primary-foreground tabular-nums text-[12px] font-semibold shrink-0" style="background:var(--navy)">${i + 1}</span><span class="leading-relaxed">${d}</span></li>`).join("")}</ul></section>
     <section class="${CARTAO}">${estado.avisar ? `<div class="flex items-start gap-3 rounded-lg p-3" style="background:var(--navy-soft)"><div class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0" style="background:var(--sem-green)">${icone("visto", 14, "", "text-primary-foreground")}</div><p class="text-[14px] text-foreground leading-relaxed">Combinado. Quando sua empresa atingir o perfil, é só refazer a Pré-Análise. Guardamos seu contato.</p></div>` : `<button type="button" data-avisar class="w-full py-3.5 rounded-lg font-semibold border-2 flex items-center justify-center gap-2 transition-colors disabled:opacity-60" style="${contorno}">${icone("sino", 16)}QUERO SER AVISADO QUANDO MINHA EMPRESA ESTIVER PRONTA</button>`}</section>
     <p class="text-[12px] text-muted-foreground text-center px-2">Sua Pré-Análise fica salva. Refaça quando seu faturamento ou tempo de CNPJ mudar.</p></div>`;
