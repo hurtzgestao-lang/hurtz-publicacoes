@@ -1,0 +1,14 @@
+# Paginas removidas em 27/12/2026: evita que a copia em cache da Cloudflare continue aparecendo.
+# Pode apagar este bloco depois de 04/01/2027.
+/teste-disc-hurtz /pagina-removida 302
+/teste-disc-hurtz/* /pagina-removida 302
+/analise-credito-reuniao /pagina-removida 302
+/analise-credito-reuniao/* /pagina-removida 302
+/simulador-apr-rino-blefaro /pagina-removida 302
+/simulador-apr-rino-blefaro/* /pagina-removida 302
+/benchmark-wow-document /pagina-removida 302
+/benchmark-wow-document/* /pagina-removida 302
+/painel-disc-hurtz /pagina-removida 302
+/painel-disc-hurtz/* /pagina-removida 302
+/painel-apr-rino-blefaro /pagina-removida 302
+/painel-apr-rino-blefaro/* /pagina-removida 302
