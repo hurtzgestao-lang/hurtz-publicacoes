@@ -4,16 +4,17 @@
 <script>// Roda no <head>, antes da primeira pintura. Decide como a página abre:
 // leitura = aberta num quadro da abertura: só a primeira tela, parada, sem pagina.js
 // amostra = quadro que só serve para o enxame ler os pontos: sem barra, abas e bolinhas
+// apresentando = dentro da moldura do modo apresentação (pagina.js): página inteira, ampliada, sem menu
 // veio = chegou pela abertura: a primeira tela já está à vista lá, então abre pronta e parada
 // entrando = aberta direto: pagina.js faz a entrada da tela pedida no endereço
 (() => {
-  const raiz = document.documentElement, leitura = window.top !== window, primeira = /^#?1?$/.test(location.hash);
-  let veio = false; if (!leitura) try { veio = primeira && sessionStorage.getItem('chegou') === '1'; sessionStorage.removeItem('chegou'); } catch (_) {}
-  raiz.classList.add('js', ...(leitura ? ['leitura', 'semtrans', ...(window.frameElement && frameElement.classList.contains('amostra') ? ['amostra'] : [])] : veio ? ['semtrans'] : ['entrando']));
+  const raiz = document.documentElement, moldura = window.top !== window && !!window.frameElement && frameElement.id === 'moldura', leitura = window.top !== window && !moldura, primeira = /^#?1?$/.test(location.hash);
+  let veio = false; if (window.top === window) try { veio = primeira && sessionStorage.getItem('chegou') === '1'; sessionStorage.removeItem('chegou'); } catch (_) {}
+  raiz.classList.add('js', ...(moldura ? ['apresentando', 'entrando'] : leitura ? ['leitura', 'semtrans', ...(window.frameElement && frameElement.classList.contains('amostra') ? ['amostra'] : [])] : veio ? ['semtrans'] : ['entrando']));
   if (veio) addEventListener('load', () => setTimeout(() => raiz.classList.remove('semtrans'), 400));
 })();
 </script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>/* igual na abertura e nas páginas: cores, fundo e topo. A última imagem da abertura e a primeira da página precisam coincidir */
+<link rel="preload" href="../inter-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(../inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style><style>/* igual na abertura e nas páginas: cores, fundo e topo. A última imagem da abertura e a primeira da página precisam coincidir */
 @property --gx{syntax:'<percentage>';inherits:false;initial-value:70%}
 @property --gy{syntax:'<percentage>';inherits:false;initial-value:30%}
 :root{--carvao:#181614;--carvao2:#211e1b;--grafite:#3D3A36;--pedra:#8C8880;--areia:#E8E4DC;--off:#F5F2EC;--brasa:#C06018;--brasa-clara:#E2A87A;--brasa-escura:#974A12;--min:#F9EDE3;--ease:cubic-bezier(.7,0,.2,1);--dur:1.15s;}
@@ -25,50 +26,102 @@
 @media (max-width:860px){.top{padding:18px 22px}}
 html,body{height:100%;overflow:hidden;background:var(--carvao);color:var(--off);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body{touch-action:none}
-/* fundo vivo */
+/* fundo: a luz muda de lugar a cada tela (transform) e acompanha o mouse (translate) */
+.bg{will-change:transform;transition:transform 1.1s cubic-bezier(.4,0,.2,1),translate .9s ease-out}
 /* topo e navegação */
 .top .count{will-change:transform;font-size:13px;letter-spacing:.2em;color:var(--pedra);font-weight:700}
 .top .count b{color:var(--off)}
-.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--brasa);width:0;z-index:20;transition:width var(--dur) var(--ease)}
+/* camada própria: a letra sai com a mesma suavização no quadro da abertura e na página */
+.top{will-change:opacity;height:66px;padding-block:0}
+.dir{display:flex;align-items:center;gap:20px}
+#apresentar{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(232,228,220,.16);background:rgba(24,22,20,.6);color:var(--areia);font-size:12px;font-weight:700;cursor:pointer;pointer-events:auto;transition:border-color .2s,color .2s}
+#apresentar:hover{border-color:var(--brasa-clara);color:var(--off)}
+#apresentar svg{width:16px;height:16px;fill:var(--brasa-clara)}
+html:not(.js) #apresentar{display:none}
+@media (max-width:1180px){#apresentar span{display:none}#apresentar{padding:0 9px}}
+@media (max-width:860px){#apresentar{display:none}.top{height:58px}}
+.progress{position:fixed;left:0;bottom:0;height:3px;right:0;background:var(--brasa);transform-origin:left;z-index:20;transition:transform var(--dur) var(--ease)}
 .dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:20}
 .dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--pedra);background:transparent;cursor:pointer;position:relative;transition:all .35s}
 .dots button.on{background:var(--brasa);border-color:var(--brasa);transform:scale(1.35)}
 .dots button span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:12px;color:var(--areia);opacity:0;pointer-events:none;transition:.25s;background:var(--carvao2);padding:4px 9px;border-radius:6px}
 .dots button:hover span{opacity:1;transform:translateY(-50%)}
-.toq{display:none}
-@media (pointer:coarse){.mou{display:none}.toq{display:inline}}
+@media (pointer:coarse){.mou{display:none!important}.toq{display:inline}}
+@media (pointer:fine){.toq{display:none!important}}
 .hint{position:fixed;will-change:opacity;white-space:nowrap;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--pedra);z-index:20;display:flex;align-items:center;gap:10px;transition:opacity .5s}
 .mouse{width:18px;height:28px;border:1.5px solid var(--pedra);border-radius:10px;position:relative}
 .mouse:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:var(--brasa);border-radius:2px;animation:wheel 1.6s 3 both}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
-/* cenas */
+/* cenas: ocupam a área entre o menu e o rodapé. alta = conteúdo maior que a área, rola por dentro */
+:root{--topo:72px;--base:44px;--dur:.65s}
 .stage{position:fixed;inset:0;perspective:1200px}
-.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:90px 90px 80px;opacity:0;visibility:hidden;transform:scale(.55);filter:blur(14px);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),filter var(--dur) var(--ease),visibility 0s var(--dur)}
-.scene.active{opacity:1;visibility:visible;transform:scale(1);filter:blur(0);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),filter var(--dur) var(--ease),visibility 0s}
+.scene{position:absolute;inset:var(--topo) 0 var(--base);display:flex;align-items:center;justify-content:center;padding:0 90px;opacity:0;visibility:hidden;transform:translate3d(0,9vh,-140px) rotateX(-7deg);transition:transform .24s cubic-bezier(.4,0,.8,.5),opacity .18s linear,visibility 0s .24s}
+.scene.active{will-change:opacity;opacity:1;visibility:visible;transform:none;transition:transform .6s cubic-bezier(.2,.75,.2,1) .13s,opacity .14s linear .13s,visibility 0s .13s}
 .js.entrando .scene.active{opacity:0;visibility:hidden}
+.scene.alta{align-items:flex-start;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+.mais-abaixo .stage:after{content:"";position:absolute;inset:auto 0 var(--base);height:32px;background:linear-gradient(transparent,var(--carvao));pointer-events:none}
+.mais-abaixo .hint{background:var(--carvao)}
+.toq,.ver-mais{display:none}
+.mais-abaixo .hint .avancar{display:none}.mais-abaixo .hint .ver-mais{display:inline}
 .leitura .scene+.scene,.amostra body>:not(.stage){display:none}
-.scene.past{transform:scale(2.4);opacity:0;filter:blur(18px)}
-.scene.future{transform:scale(.55)}
+.scene.past{transform:translate3d(0,-9vh,-140px) rotateX(7deg)}
+:is(h1,h2):focus{outline:none}
 .wrap{width:min(1180px,100%);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .wrap.one{grid-template-columns:minmax(0,1fr)}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--brasa-clara);margin-bottom:18px;text-transform:uppercase}
 h1{font-size:clamp(40px,6vw,86px);line-height:1;letter-spacing:-.03em;font-weight:700}
-h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:14ch}
-.lead{font-size:clamp(16px,1.4vw,20px);color:var(--areia);margin-top:22px;max-width:34ch;line-height:1.5}
+h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:9.4em}
+.lead{font-size:clamp(16px,1.4vw,20px);color:var(--areia);margin-top:22px;max-width:21.5em;line-height:1.5}
 /* animação dos elementos ao entrar */
-.in{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s var(--ease)}
+.in{opacity:0;transform:translateY(24px)}
+.scene.active:not(.ready) .in{transition:opacity .25s ease,transform .45s cubic-bezier(.2,.75,.25,1)}
+/* a tela que sai vai inteira: os elementos dela só voltam ao início depois que ela some */
+.js .scene:not(.active) :is(.in,.pl>span,.tb tbody tr,.passos li,.ba i,.col .c,.hb .tr i,.bar i){transition:opacity 0s .3s,transform 0s .3s}
+.scene.past .in{transform:translateY(-24px)}
+/* título: a máscara é a palavra, e --l é a linha dela */
+.scene .in.linhas{opacity:1;transform:none;transition:none}
+.pl{display:inline-block;clip-path:inset(-.12em -.12em -.2em)}
+.pl>span{display:inline-block;transform:translateY(1.4em);transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+.scene.past .pl>span{transform:translateY(-1.4em)}
+.scene.active .pl>span{transform:none;transition-delay:calc(140ms + var(--l,0)*50ms)}
+/* algarismo que gira: a casa tem a largura do algarismo final */
+.gd{display:inline-block;position:relative;clip-path:inset(0 -.05em)}
+.gv{visibility:hidden}
+.gc{position:absolute;left:0;right:0;top:0;text-align:center;white-space:pre}
 .scene.active .in{opacity:1;transform:none}
-.scene.active .in.d1{transition-delay:.35s}
-.scene.active .in.d2{transition-delay:.5s}
-.scene.active .in.d3{transition-delay:.65s}
-.scene.active .in.d4{transition-delay:.8s}
-.scene.active .in.d5{transition-delay:.95s}
-.scene.active .in.d6{transition-delay:1.1s}
+.scene.active .in.d1{transition-delay:0.14s}
+.scene.active .in.d2{transition-delay:0.18s}
+.scene.active .in.d3{transition-delay:0.22s}
+.scene.active .in.d4{transition-delay:0.26s}
+.scene.active .in.d5{transition-delay:0.30s}
+.scene.active .in.d6{transition-delay:0.34s}
 /* cards */
-.card{background:linear-gradient(180deg,rgba(61,58,54,.55),rgba(61,58,54,.28));border:1px solid rgba(232,228,220,.08);border-radius:22px;padding:26px;position:relative;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
-.card:hover{border-color:rgba(226,168,122,.45)}
+.card{background:radial-gradient(300px circle at var(--mx,-600px) var(--my,-600px),rgba(226,168,122,.13),transparent 70%),linear-gradient(180deg,rgba(61,58,54,.55),rgba(61,58,54,.28));border:1px solid rgba(232,228,220,.08);border-radius:22px;padding:26px;position:relative;transition:transform .25s ease,border-color .25s}
+/* a borda acende perto do mouse: um anel de 1,5 px recortado do gradiente */
+:is(.card,.tb)::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),var(--brasa-clara),transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:1}
+:is(a,button).card:hover{border-color:var(--brasa-clara)}
 .card .num{font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1}
 .card .lbl{font-size:14px;color:var(--areia);margin-top:8px;line-height:1.4;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+button.card{text-align:left;cursor:pointer}
+button.card :is(.num,.lbl,.ct,.nm,.sub,.big){display:block}
+:is(a,button,.barras,[tabindex]):focus-visible{outline:2px solid var(--brasa-clara);outline-offset:3px}
+/* sinal de "abre" no canto. Vira "menos" com a conta aberta */
+.conta::after{content:"";position:absolute;right:18px;top:18px;width:14px;height:14px;background:linear-gradient(var(--brasa-clara) 0 0) center/100% 2px no-repeat,linear-gradient(var(--brasa-clara) 0 0) center/2px 100% no-repeat;transition:background-size .25s}
+.conta[aria-expanded=true]{border-color:var(--brasa-clara)}
+.conta[aria-expanded=true]::after{background-size:100% 2px,2px 0}
+.conta{display:flex;flex-direction:column;container-type:inline-size}
+/* "R$ 48,92" ocupa 4,5 vezes o tamanho da letra; os 20 px são do sinal no canto */
+.conta .num{font-size:min(clamp(30px,3vw,46px),(100cqi - 20px)/4.5);white-space:nowrap}
+.grid2:has(.conta){grid-auto-rows:1fr}
+.vira{display:grid;margin-top:8px}
+.vira>*{grid-area:1/1;transition:opacity .25s,translate .3s var(--ease),visibility 0s}
+.card .vira .lbl{margin:0}
+.ct{font-size:14px;line-height:1.4;color:var(--off);font-variant-numeric:tabular-nums}
+html:not(.js) .vira .ct{grid-row:2;margin-top:6px}
+.js .conta[aria-expanded=false] .ct,.js .conta[aria-expanded=true] .lbl{opacity:0;visibility:hidden;transition-delay:0s,0s,.25s}
+.js .conta[aria-expanded=false] .ct{translate:0 8px}
+.js .conta[aria-expanded=true] .lbl{translate:0 -8px}
 .ico{width:42px;height:42px;border-radius:12px;background:rgba(192,96,24,.16);display:grid;place-items:center;margin-bottom:18px}
 .ico svg{width:22px;height:22px;fill:var(--brasa)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -84,18 +137,20 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .versus{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .versus .card.hot{background:linear-gradient(180deg,#cf6a1d,var(--brasa-escura));border-color:transparent}
 .versus .mes+.num{margin-top:18px}
+.versus .card{container-type:inline-size}
+.versus .num{white-space:nowrap;font-size:min(clamp(28px,3.4vw,54px),21cqi)}
 .versus .mes{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--areia)}
 .chips{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .chip{padding:12px 18px;border-radius:999px;background:rgba(192,96,24,.16);font-weight:700;font-size:16px}
 .chip b{color:var(--brasa-clara)}
 /* diário */
 /* gráficos: --v é o tamanho da barra em % da maior; a barra existe sem JavaScript */
-.barras{display:flex;align-items:stretch;margin:14px 0 6px;height:clamp(190px,40vh,366px)}
+.barras{display:flex;align-items:stretch;margin:14px 0 6px;height:clamp(170px,35vh,350px)}
 .ba{flex:1;min-width:0;display:grid;grid-template:1fr 20px / minmax(0,1fr);padding-top:20px}
 .ba .tr{position:relative}
 .ba i{position:absolute;left:18%;right:18%;bottom:0;height:calc(var(--v)*1%);border-radius:4px 4px 2px 2px;background:var(--brasa-clara);opacity:.75}
 .ba.max i{background:var(--brasa);opacity:1}
-.ba:hover i{background:var(--off);opacity:1}
+@media (hover:hover){.ba:hover i{background:var(--off);opacity:1}}
 .ba .vl{position:absolute;left:50%;bottom:calc(var(--v)*1%);transform:translate(-50%,-4px);font-size:12px;font-weight:700}
 .ba .dl{visibility:hidden;position:relative;z-index:1;justify-self:center;align-self:end;font-size:11px;line-height:1;color:var(--areia);white-space:nowrap}
 .ba .kp{visibility:inherit}
@@ -111,7 +166,7 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .hb .tr{height:40px;border-radius:12px;background:rgba(61,58,54,.45);overflow:hidden}
 .hb .tr i{display:block;height:100%;width:calc(var(--v)*1%);background:var(--brasa-clara);border-radius:12px;transform-origin:left}
 .hb.max .tr i{background:var(--brasa)}
-.hb:hover .tr i{background:var(--off)}
+@media (hover:hover){.hb:hover .tr i{background:var(--off)}}
 .hb b{font-size:22px}
 .bar{height:8px;border-radius:8px;background:rgba(245,242,236,.12);margin:14px 0 18px;overflow:hidden}
 .bar i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:8px;background:var(--off);transform-origin:left}
@@ -126,6 +181,9 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .js .ba i,.js .col .c{transform-origin:bottom;transition:transform .5s var(--ease) calc(.25s + var(--i,0)*8ms),background .2s,opacity .2s}
 .js .hb .tr i,.js .bar i{transition:transform .5s var(--ease) .3s,background .2s}
 .js .scene:not(.active) :is(.ba i,.col .c){transform:scaleY(0)}
+/* o valor aparece quando a barra chega nele */
+.js .col .v{transition:opacity .25s ease .5s}
+.js .scene:not(.active) .col .v{opacity:0;transition:opacity 0s .3s}
 .js .scene:not(.active) :is(.hb .tr i,.bar i){transform:scaleX(0)}
 /* linha do tempo do atendimento */
 .passos{list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -133,32 +191,57 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .passos time{font-weight:700;color:var(--areia);font-variant-numeric:tabular-nums}
 .passos .ia{background:rgba(192,96,24,.2);border-color:rgba(226,168,122,.28)}
 .passos .ia time{color:var(--brasa-clara)}
-.tip{position:fixed;pointer-events:none;background:var(--off);color:var(--carvao);font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s;z-index:30;white-space:nowrap}
+/* linhas de tabela e passos entram em sequência, 40 ms cada */
+.js .tb tbody tr{transition:background .2s,opacity .35s ease calc(160ms + var(--i,0)*40ms),transform .45s cubic-bezier(.2,.75,.25,1) calc(160ms + var(--i,0)*40ms)}
+.js .scene:not(.active) :is(.tb tbody tr,.passos li){opacity:0;transform:translateX(22px)}
+.js .scene:not(.active) .tb tbody tr{transform:translateY(18px)}
+/* passo a passo: relógio e botões */
+.passos li{transition:opacity .2s,border-color .2s,background .2s}
+.js .scene.active:not(.ready) .passos li{transition:opacity .35s ease calc(160ms + var(--i)*40ms),transform .45s cubic-bezier(.2,.75,.25,1) calc(160ms + var(--i)*40ms)}
+.passos .depois{opacity:.3}
+.passos [aria-current]{border-color:var(--brasa-clara);background:rgba(192,96,24,.42)}
+.js .passos li{cursor:pointer}
+.js .passos li:hover{border-color:var(--brasa-clara)}
+.relogio{margin-top:26px;max-width:460px}
+.rel-tela{display:flex;align-items:baseline;gap:16px;font-variant-numeric:tabular-nums}
+.rel-tela b{font-size:44px;line-height:1.1;letter-spacing:-.02em}
+.andando .rel-tela b{color:var(--brasa-clara)}
+.rel-tela span{font-size:18px;color:var(--areia)}
+.rel-faixa{height:6px;border-radius:6px;background:rgba(245,242,236,.12);margin:14px 0 18px;overflow:hidden}
+.rel-faixa i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:6px;background:var(--brasa);transition:width .45s var(--ease)}
+.rel-bts,.det-nav,.seletor{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+:is(.rel-bts,.det-nav,.seletor) button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(232,228,220,.14);background:rgba(61,58,54,.45);color:var(--areia);font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+:is(.rel-bts,.det-nav,.seletor) button:hover{border-color:var(--brasa-clara)}
+:is(.rel-bts,.det-nav,.seletor) button[aria-disabled=true]{opacity:.4;cursor:default;border-color:transparent}
+.seletor button[aria-pressed=true],#rel-ver{background:var(--brasa-clara);border-color:var(--brasa-clara);color:var(--carvao)}
+html:not(.js) :is(.rel-bts,.seletor){display:none}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row-stats{display:flex;gap:18px;margin-top:26px}
 .row-stats .card{flex:1}
 /* funil */
 .funnel{display:flex;flex-direction:column;gap:12px}
+.direita{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 /* procura */
 /* campeões */
-.champs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.champs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:20px;margin-top:40px}
 .champ .rank{width:46px;height:46px;border-radius:50%;background:var(--brasa);display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:20px}
-.champ h3{font-size:22px;letter-spacing:-.01em}
+.champ .nm{font-size:22px;font-weight:700;letter-spacing:-.01em;padding-right:14px}
 .champ .sub{font-size:14px;color:var(--pedra);margin-top:4px}
 .champ .big{font-size:clamp(34px,3.4vw,50px);font-weight:700;color:var(--brasa-clara);margin-top:24px;letter-spacing:-.02em;line-height:1}
 .champ .big+.lbl{font-size:15px;color:var(--areia);margin-top:8px}
-.scene.ready .tilt{transition:transform .2s ease,border-color .25s,opacity .8s ease}
-.scene.active .champ{animation:flip .9s var(--ease) backwards}
-.scene.active .champ:nth-child(2){animation-delay:.15s}
-.scene.active .champ:nth-child(3){animation-delay:.3s}
-@keyframes flip{from{opacity:0;transform:rotateX(-60deg) translateY(40px)}to{opacity:1;transform:none}}
-/* fim */
+.scene.ready .tilt{transition:transform .2s ease,border-color .25s}
+.scene.active .champ{animation:sobe .4s cubic-bezier(.2,.75,.25,1) .13s backwards}
+.scene.active .champ:nth-child(2){animation-delay:.17s}
+.scene.active .champ:nth-child(3){animation-delay:.21s}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}}
 .steps{display:flex;flex-direction:column;gap:16px}
 .steps .card{display:flex;gap:18px;align-items:center;padding:22px 24px}
 .steps .card .ico{margin:0;flex:none}
 .steps .card p{font-size:17px;line-height:1.4}
 .sign{margin-top:36px;display:flex;align-items:center;gap:16px;color:var(--pedra);font-size:14px}
 .sign img{height:26px}
-.glow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,168,122,.10),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:1;left:-500px;top:-500px}
+.glow{will-change:transform;margin:-170px 0 0 -170px;position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,168,122,.10),transparent 65%);pointer-events:none;transform:translate(-500px,-500px);z-index:1;left:0;top:0}
 /* celular */
 @media (max-width:860px){
   .wrap{grid-template-columns:1fr;gap:26px}
@@ -175,19 +258,20 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
   .hint{bottom:16px}
 }
 @media (max-width:860px){
-  .scene{padding:70px 44px 60px 22px}
+  :root{--topo:104px}
+  .scene{padding:0 44px 0 22px}
   h2{font-size:clamp(26px,7.4vw,34px)}
   .champ{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
   .champ .rank{grid-row:span 3;margin:0}
   .champ .sub{display:none}
-  .champ h3{font-size:17px}
+  .champ .nm{font-size:17px}
   .champ .big{font-size:26px;margin-top:6px}
   .champ .big+.lbl{grid-column:2;font-size:13px;margin-top:2px}
   .scene .sign{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .scene,.scene.past,.scene.future{transform:none!important;filter:none!important}
-  .mouse:after{animation:none}
+  .scene{transform:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 .meta{background:#0866FF}
 .whatsapp{background:#25D366}
@@ -197,7 +281,19 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
 .selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .selos>span{display:flex;align-items:center;font-size:13px;font-weight:700;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(61,58,54,.55);border:1px solid rgba(232,228,220,.08)}
 .selos .eb{margin-right:8px;vertical-align:0}
-.champ .thumb{display:block;height:auto;border-radius:12px;border:1px solid rgba(232,228,220,.1)}
+.foto{display:block;position:relative;border-radius:16px;overflow:hidden;transition:transform .18s ease-out}
+.foto img{display:block;width:100%;height:auto}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--bx,50%) var(--by,0%),rgba(255,255,255,.3),transparent 55%);opacity:0;transition:opacity .25s}
+@media (hover:hover){.foto:hover::after{opacity:1}}
+.champ .thumb{border-radius:12px}
+/* símbolo de tocar: círculo claro com o triângulo escuro, na miniatura e na capa do vídeo */
+:root{--tocar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23181614' d='M8.5 5.5v13l10.5-6.5z'/%3E%3C/svg%3E")}
+.mini{display:block;position:relative;width:fit-content}
+.mini::before{content:"";position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:var(--bt,44px);aspect-ratio:1;border-radius:50%;background:rgba(245,241,234,.94) var(--tocar) center/62% no-repeat;box-shadow:0 4px 18px rgba(24,22,20,.45);transition:transform .2s}
+.ads .mini{--bt:20px}
+.mini.sem::before,#det-tocar[hidden]{display:none}
+@media (hover:hover){:is(.champ,.ads tr):hover .mini::before{transform:scale(1.14)}}
+.champ.saiu{opacity:0!important}
 @media (min-width:861px){
   .champ{display:grid;grid-template-columns:clamp(90px,8vw,116px) 1fr;column-gap:20px;align-items:start}
   .champ .thumb{grid-column:1;grid-row:1 / span 5;width:100%}
@@ -207,10 +303,9 @@ h2{font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.025em;font
   .selos{gap:6px;margin-top:14px}
   .selos>span{font-size:11px;padding:5px 10px 5px 5px}
   .champ .rank{display:none}
-  .champ .thumb{grid-row:span 3;width:52px;margin:0;border-radius:8px}
+  .champ .thumb{--bt:28px;grid-row:span 3;align-self:start;width:52px;margin:0;border-radius:8px}
 }
 @media (min-width:861px) and (max-height:780px){
-  .scene{padding-top:76px;padding-bottom:56px}
   h2{font-size:clamp(28px,3.2vw,44px)}
   .row-stats{margin-top:16px}
   .row-stats .card{padding:16px 20px}
@@ -234,13 +329,13 @@ a.ir:hover{border-color:var(--brasa-clara)}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gr .larga{grid-column:span 2}
 .mes-h1{font-size:clamp(40px,5.6vw,80px)}
-.nota{font-size:14px!important;color:var(--areia)!important;opacity:.85;max-width:46ch;margin-top:14px!important}
+.nota{font-size:14px!important;color:var(--areia)!important;opacity:.85;max-width:29em;margin-top:14px!important}
 .in.nota{opacity:0}
 .scene.active .in.nota{opacity:.85}
 .wrap.one{gap:22px}
 .wrap.one .champs{margin-top:14px}
 .wrap.one .row-stats{margin-top:6px}
-.tb{margin-top:22px;border-radius:20px;overflow:hidden;border:1px solid rgba(232,228,220,.1);background:rgba(61,58,54,.35)}
+.tb{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;border:1px solid rgba(232,228,220,.1);background:rgba(61,58,54,.35)}
 .tb table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
 .tb th{font-size:12.5px;color:var(--areia);font-weight:600;text-align:right;padding:12px 18px;background:rgba(61,58,54,.5);line-height:1.3}
 .tb td{text-align:right;padding:clamp(7px,1.4vh,14px) 18px;border-top:1px solid rgba(232,228,220,.07)}
@@ -261,8 +356,65 @@ a.ir:hover{border-color:var(--brasa-clara)}
 .ads td.im{width:62px;padding-right:0}
 .ads td.im img{display:block;width:44px;height:44px;object-fit:cover;border-radius:10px}
 .ads td:nth-child(2){text-align:left;font-weight:700}
+.lista{gap:14px}
+.lista .acima{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.lista .eyebrow{margin:0}
+.lista .seletor>span{font-size:14px;color:var(--areia);margin-right:4px}
+.lista h2{max-width:none;font-size:clamp(26px,2.55vw,36px);margin-top:12px}
+.lista .tb{margin:0}
+.lista .nota{max-width:none;margin-top:0!important}
+.ads tbody tr{height:clamp(36px,5.6vh,46px)}
+.ads tbody td{padding-block:0}
+.ads td.im img{width:clamp(28px,4.2vh,34px);height:clamp(28px,4.2vh,34px);border-radius:8px}
+.ads td button{background:none;border:0;padding:0;font-weight:700;text-align:left}
+.js .ads tbody tr{cursor:pointer}
+.js .ads tbody tr:hover{background:rgba(226,168,122,.14)}
+.ads tr:has(:focus-visible){outline:2px solid var(--brasa-clara);outline-offset:-2px}
+.ads td button:focus-visible{outline:none}
+.js [data-por=c] .c,.js [data-por=m] .m,.js [data-por=g] .g{font-weight:700;background:rgba(192,96,24,.14)}
+.js [data-por] thead [aria-sort]{color:var(--off)}
+/* detalhe do anúncio */
+.det{--folga:1.5em;--alto:min(calc(94svh - 2*var(--folga)),74vw);margin:auto;font-size:16px;width:min(59em,92vw);max-height:94svh;padding:0;border:0;background:none;color:var(--off);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;outline:none}
+.det.voando{overflow:visible}
+.det::backdrop{background:rgba(24,22,20,.88)}
+.det-cx{position:relative;display:grid;grid-template:1fr auto/auto minmax(0,1fr);gap:1.2em 2.5em;padding:var(--folga)}
+.det-fundo{position:absolute;inset:0;border-radius:24px;background:var(--carvao2);border:1px solid rgba(232,228,220,.12);transform-origin:0 0}
+.det-cx>:not(.det-fundo){position:relative}
+.det-img{grid-row:1/3;display:grid;place-items:center}
+.voando .foto{transform-origin:0 0}
+.det .foto{height:var(--alto);aspect-ratio:9/16}
+.det .foto :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.det .foto video{object-fit:contain;display:none;outline:none}
+.tocando video{display:block!important}.tocando::after,.tocando #det-tocar{display:none}
+#det-tocar{position:absolute;inset:0;z-index:1;width:100%;display:grid;place-items:center;border:0;padding:0;border-radius:inherit;color:var(--off);background:linear-gradient(transparent 72%,rgba(24,22,20,.7));font:inherit;cursor:pointer;transition:opacity .2s}
+#det-tocar:focus-visible{outline:3px solid var(--brasa-clara);outline-offset:-3px}
+#det-tocar i{width:clamp(72px,5.5em,130px);aspect-ratio:1;border-radius:50%;background:rgba(245,241,234,.94) var(--tocar) center/62% no-repeat;box-shadow:0 10px 36px rgba(24,22,20,.5);transition:transform .2s}
+#det-tocar:hover i{transform:scale(1.08)}
+#det-dur{position:absolute;left:1.1em;bottom:.9em;font-weight:700;font-variant-numeric:tabular-nums}
+#det-falha{position:absolute;z-index:2;left:1em;right:1em;bottom:3.2em;padding:.7em 1em;border-radius:12px;background:rgba(24,22,20,.92);font-weight:600;text-align:center}
+.voando #det-tocar{opacity:0}
+.det-tx{align-self:center}
+.det h2{font-size:1.9em;line-height:1.12;max-width:none;outline:none}
+.det dl{margin-top:1.1em}
+.det dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.62em 0;border-top:1px solid rgba(232,228,220,.1)}
+.det dt{color:var(--areia)}
+.det dd{font-size:1.3em;font-weight:700;font-variant-numeric:tabular-nums}
+.det-nota{font-size:.75em;line-height:1.45;color:var(--areia);opacity:.85;margin-top:1em}
+#det-pos{font-size:.875em;color:var(--areia);min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+.apresentando .det{font-size:clamp(17px,1.32vw,28px)}
+.apresentando :is(.det-nota,.det .eyebrow){font-size:max(.75em,.94vw)}
+.apresentando .det-nav button{font-size:max(14px,.94vw);min-height:2.6em;padding:0 1.2em}
+#det-fechar{margin-left:auto}
+/* cartões da conta em coluna única */
+@media (max-width:1000px){
+  .grid2:has(.conta){grid-template-columns:1fr;gap:8px;grid-auto-rows:auto}
+  .conta{display:grid;container-type:normal;grid-template-columns:98px 1fr;gap:12px;align-items:center;padding:10px 38px 10px 14px}
+  .conta .num{font-size:22px}
+  .wrap:has(.conta){gap:18px}
+  .conta .vira{margin:0;align-items:center}.conta .lbl,.ct{font-size:12.5px;line-height:1.35}
+}
 .livre table{font-size:20px}
-.champ h3{line-height:1.2}
+.champ .nm{line-height:1.2}
 .champ .sub{color:var(--areia)}
 @media (min-width:861px) and (max-width:1250px){
   .secs a{padding:7px 8px;font-size:11px}
@@ -277,9 +429,10 @@ a.ir:hover{border-color:var(--brasa-clara)}
   .cols{height:200px;gap:6px}.col .v{font-size:10px}.col .k{font-size:9px}
   .hb{grid-template-columns:92px 1fr 34px;font-size:15px}.hb .tr{height:30px}
   .step .fill{height:58px;min-width:max-content;padding:0 16px;gap:10px}.step .fill b{font-size:24px}.step .fill span{font-size:13px}.step.last .fill{min-width:62px}.step .pct{font-size:13px;min-width:0}
-  .passos{gap:5px}.passos li{grid-template-columns:48px 1fr;gap:10px;padding:7px 12px;font-size:13px;border-radius:11px}
-  .scene[data-label="Atendimento de 9 minutos"] .wrap{gap:14px}
-  .scene{padding-top:104px!important}
+  .passos{gap:4px}.passos li{grid-template-columns:48px 1fr;gap:10px;padding:6px 12px;font-size:13px;border-radius:11px}
+  .atend{gap:14px}.atend .lead:not(.nota){display:none}
+  .relogio{margin-top:14px}.rel-tela{white-space:nowrap}.rel-tela b{font-size:28px}.rel-tela span{font-size:15px}.rel-faixa{margin:8px 0 12px}
+  :is(.rel-bts,.det-nav,.seletor) button{min-height:44px;padding:0 13px}
   .secs{top:54px;left:10px;right:10px;transform:none;overflow-x:auto;scrollbar-width:none}
   .secs a{font-size:11px;padding:6px 10px}
   .scene[data-label="Anúncios"] .lead{display:none}
@@ -297,11 +450,19 @@ a.ir:hover{border-color:var(--brasa-clara)}
   .feito p{font-size:12.5px;margin-top:3px;line-height:1.35}
   .livre table{font-size:14px}
   .livre th:nth-child(4),.livre td:nth-child(4){display:none}
-  .ads td{padding:5px 7px}
   .ads td.im{width:42px}
-  .ads td.im img{width:32px;height:32px}
-  .ads td:nth-child(2){white-space:normal!important;font-size:12.5px}
-  .ads th:nth-child(2),.ads td:nth-child(3),.ads th:nth-child(3),.ads td:nth-child(4),.ads th:nth-child(6),.ads td:nth-child(7){display:none}
+  .ads td:nth-child(2){white-space:normal!important}
+  .js [data-por=c] :is(.m,.g),.js [data-por=m] :is(.c,.g),.js [data-por=g] :is(.c,.m),html:not(.js) .ads :is(.m,.g){display:none}
+  .lista>div:first-child{display:flex;flex-direction:column;gap:12px}.lista .acima{display:contents}.lista h2{font-size:22px;margin:0}.lista .seletor{order:1}
+  .lista .seletor{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:6px;width:100%}.lista .seletor>span{grid-column:1/-1;font-size:12px}
+  .lista .seletor button{padding:0 6px;font-size:12px;line-height:1.15}
+  .ads tbody tr{height:44px}.ads td button{display:block;width:100%;height:44px}
+  .det{--alto:min(68dvh,calc((100vw - 40px)*16/9));width:100vw;max-width:none;height:100dvh;max-height:none}.det-fundo{border:0;border-radius:0}
+  .det-cx{grid-template:auto 1fr auto/minmax(0,1fr);gap:16px;min-height:100%;padding:16px 20px 0}
+  .det-img{grid-row:auto}.det-tx{align-self:start}
+  .det .eyebrow{margin-bottom:8px;font-size:11px;letter-spacing:.09em}.det h2{font-size:22px}
+  .det dl{margin-top:10px}.det dl div{padding:7px 0;font-size:14px}.det dd{font-size:17px}
+  .det-cx .det-nav{position:sticky;bottom:0;z-index:3;flex-wrap:nowrap;margin:0 -20px;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:var(--carvao2);border-top:1px solid rgba(232,228,220,.12)}.det-nav button{min-width:52px}#det-tocar i{width:72px}.det-nav .pal{display:none}
   .tb:not(.ads):not(.livre) th:nth-child(2),.tb:not(.ads):not(.livre) td:nth-child(2),.tb:not(.ads):not(.livre) th:nth-child(3),.tb:not(.ads):not(.livre) td:nth-child(3),.tb:not(.ads):not(.livre) th:nth-child(6),.tb:not(.ads):not(.livre) td:nth-child(6),.tb:not(.ads):not(.livre) th:nth-child(8),.tb:not(.ads):not(.livre) td:nth-child(8){display:none}
   .scene .lead{font-size:14px}
   .nota{font-size:12px!important}
@@ -324,116 +485,1110 @@ a.ir:hover{border-color:var(--brasa-clara)}
   .scene .feito small+b{display:inline}
   .livre td:first-child{white-space:normal!important}
   .livre td,.livre th{padding-left:4px!important;padding-right:7px!important}
-  .tb.ads th{font-size:9px;padding:8px 5px!important}
-  .tb.ads td{padding:5px 5px!important;font-size:12px}
-  .tb.ads td:nth-child(2){font-size:11.5px;line-height:1.25}
+  .tb.ads th{font-size:11px;padding:8px 5px!important}
+  .tb.ads td{padding:0 5px!important;font-size:14px}
+  .tb.ads td:nth-child(2){font-size:13px;line-height:1.25}
   .tb.ads td.im{padding-right:0!important}
 }
 @media (min-width:861px) and (max-height:780px){
-  .barras{height:clamp(184px,36vh,270px)}
+  .barras{height:clamp(170px,33vh,260px)}
 }
-/* celular baixo: o conteúdo desce para o meio do espaço abaixo do menu, os gráficos encolhem e saem os selos, que repetem os percentuais do título */
+/* tablet: a disposição é a do celular, com letra maior e todas as colunas e textos */
+@media (min-width:600px) and (max-width:860px){
+  .secs a{font-size:13px;padding:8px 14px}
+  .scene .lead{font-size:16px}.scene .nota{font-size:13px!important}.scene .eyebrow{font-size:13px;letter-spacing:.14em}
+  .scene[data-label="Anúncios"] .lead,.atend .lead:not(.nota){display:block}.pc{display:inline}.tb small{display:block}
+  .col .v{font-size:16px}.col .k{font-size:13px}.ba .vl{display:block}
+  .conta .lbl,.ct,.scene[data-label="Comparação"] .lbl{font-size:14px}.feito p{font-size:14px}.feito small{font-size:13px}
+  .passos li{font-size:15px}
+  .tb:not(.ads) :is(th,td),.js .tb.ads[class] :is(th,td){display:table-cell!important}
+  .tb table{font-size:clamp(12px,1.85vw,14px)}.tb th,.tb.ads th{font-size:clamp(10px,1.6vw,12px)}.tb.ads td{font-size:clamp(12px,1.8vw,13.5px)}
+  .tb:not(.ads):not(.livre) :is(th,td){padding-left:4px;padding-right:6px}
+}
+/* celular baixo: os gráficos encolhem e saem os selos, que repetem os percentuais do título */
 @media (max-width:860px) and (max-height:720px){
-  .scene .wrap{position:relative;top:23px}
   .scene[data-label="Comparação"] .chips{display:none}
   .scene[data-label="Dia a dia"] .barras{height:19vh}
   .orbe{--b:236px}.orb .core span{font-size:10.5px}.wrap:has(.orbe) .selos{display:none}
 }
+/* tela muito baixa (celular deitado): só as abas ficam no topo */
+@media (max-height:480px){
+  :root{--topo:56px;--base:12px}
+  .top{display:none}.secs{top:10px}.det{--alto:calc(100dvh - 92px)}
+}
+/* modo apresentação: só o conteúdo, ampliado, e o número da tela */
+.apresentando{--topo:28px;--base:28px}
+.apresentando :is(.secs,.dots,.hint,.progress,.top a,#apresentar){display:none}
+.apresentando .scene{padding:0 5vw;justify-content:flex-start}
+.apresentando .scene .wrap{--min:calc(.94vw/var(--z,1));flex:none;width:var(--w,1180px);transform:scale(var(--z,1));transform-origin:0 50%}
+.apresentando .scene :is(.eyebrow,.lbl,.ct,.nota,.leg,.mes,.vl,.dl,.k,.sub,small,.orb .core span,.step span,.step .pct,.champ .big+.lbl,.feito p,.passos li,.tb th,.selos>span,.sign,.seletor button,.seletor>span,.rel-bts button,.viz-seletor button,.viz-nota,.viz-k,.viz-n small){font-size:max(14px,var(--min))!important}
+.apresentando .top{inset:auto 0 0 auto;height:auto;display:block;padding:0 26px 16px}
+.apresentando .count{font-size:0;letter-spacing:0}
+.apresentando .scene .eyebrow{letter-spacing:.06em}
+.apresentando :is(.nota,.viz-nota){text-wrap:balance}
+.apresentando .viz-avaliacoes .viz-nota{text-wrap:pretty}
+.apresentando :is(.viz-avaliacoes,.viz-idade) .viz-leitura{font-size:min(17px,3cqi)}
+/* o círculo da capa ocupa no máximo a coluna dele */
+.apresentando .orbe{width:min(var(--b),100%)}
+.apresentando .orb{width:100%;height:auto;aspect-ratio:1;container-type:inline-size}
+.apresentando .orb .core b{font-size:23cqi}
+.apresentando .count b{font-size:max(14px,.94vw);color:var(--pedra)}
+.sem-cursor,.sem-cursor *{cursor:none!important}
+/* a última linha de um texto não fica com uma palavra só */
+.lead,.nota,.viz-nota,.lbl{text-wrap:pretty}
+/* moldura do modo apresentação, no documento de fora */
+#moldura{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:var(--carvao);opacity:0;transition:opacity .3s}
+#moldura.pronta{opacity:1}
+/* sem JavaScript: relatório comum, uma tela embaixo da outra */
+html:not(.js),html:not(.js) body{height:auto;overflow:visible}
+html:not(.js) .top{position:absolute}
+html:not(.js) .stage{position:static;padding-top:var(--topo)}
+html:not(.js) .scene{position:static;opacity:1;visibility:visible;transform:none;padding-top:48px;padding-bottom:48px}
+html:not(.js) :is(.in,.in.nota){opacity:1;transform:none}
+html:not(.js) :is(.dots,.hint,.progress,.count){display:none}
+/* gráficos interativos (graficos.js). Toda classe começa com viz */
+.viz{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.viz-topo{display:grid;gap:12px;align-items:center}
+/* leitura: altura fixa, para nada se mexer quando o texto muda */
+.viz-leitura{height:2.6em;font-size:16px;line-height:1.3;color:var(--areia);font-variant-numeric:tabular-nums;align-content:center}
+.viz-leitura b{color:var(--off)}
+.viz-leitura b+span{color:var(--brasa-clara);font-weight:700}
+/* seletor */
+.viz-seletor{display:flex;gap:6px}
+.viz-seletor button{flex:1;min-width:0;height:44px;padding:0 4px;border-radius:14px;border:1px solid rgba(232,228,220,.14);background:rgba(61,58,54,.45);color:var(--areia);font:600 12px/1.15 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,color .2s}
+.viz-seletor button[aria-pressed=true]{background:var(--brasa-clara);border-color:var(--brasa-clara);color:var(--carvao);font-weight:700}
+.viz-seletor button:focus-visible{outline:2px solid var(--brasa-clara);outline-offset:3px}
+@media (hover:hover){.viz-seletor button:hover{border-color:var(--brasa-clara)}}
+@container (min-width:500px){
+  .viz-leitura{height:1.3em;font-size:17px}
+  .viz-seletor{gap:8px}
+  .viz-seletor button{flex:none;height:40px;padding:0 18px;border-radius:999px;font-size:14px}
+}
+@container (min-width:900px){
+  .viz-topo:has(.viz-seletor){grid-template-columns:auto minmax(0,1fr);gap:28px}
+  .viz-leitura{font-size:20px}
+}
+/* palco: uma tela de desenho por página, atrás do conteúdo. A espiral em SVG da capa passa a ser desenhada nela */
+.viz-tela{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.viz-viva .orb svg{visibility:hidden}
+.viz-viva .orb{transform:none!important;translate:none!important}
+/* custos: o valor sobe um pouco para a moldura de pontos não encostar nele */
+.viz-viva .col .v{transform:translate(-50%,-13px)}
+/* lugar reservado para os grupos de pontos, entre o título e a tabela */
+.viz-vaga{display:grid;gap:8px}
+.viz-vaga[hidden],.viz-legenda[hidden]{display:none}
+.viz-areas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:44px}
+.viz-areas .viz-nota{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--off)}
+.viz-area{height:clamp(48px,8.4svh,84px)}
+.viz-legenda{margin-top:18px}
+/* fim: o conteúdo fica embaixo do nome e sobe para o centro quando os pontos vão para os cartões */
+.viz-final:not(.viz-fecho) .wrap{transition:translate .75s cubic-bezier(.45,0,.2,1)}
+.viz-fecho .wrap{translate:0 var(--viz-desce)}
+/* textos do gráfico somem antes de os pontos passarem e aparecem quando eles chegam */
+.viz-vaga>*,.viz>*{transition:opacity .25s .12s}
+.scene:not(.active) :is(.viz-vaga,.viz)>*{opacity:0;transition:opacity .14s}
+/* pontos */
+.viz-palco{position:relative;height:var(--viz-alto,clamp(200px,42svh,370px));touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.viz-palco:after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--viz-pe,24px) - 1px);height:1px;background:rgba(232,228,220,.16);pointer-events:none}
+.viz-col{position:absolute;top:0;bottom:0;border-radius:10px;text-align:center;pointer-events:none;transition:background .2s}
+.viz-col.viz-on{background:rgba(232,228,220,.06)}
+.viz-palco:focus-visible .viz-on,.viz-barras>:focus-visible .viz-on{outline:2px solid var(--brasa-clara);outline-offset:-1px;border-radius:8px}
+.viz-n,.viz-k{position:absolute;left:0;right:0}
+.viz-n{font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}
+.viz-n small{display:block;font-size:12px;font-weight:400;color:var(--areia)}
+.viz-k{top:calc(100% - var(--viz-pe,24px) + 8px);padding:0 2px;white-space:pre-line;font-size:13px;line-height:1.25;color:var(--areia)}
+.viz-on .viz-k{color:var(--off);font-weight:700}
+.viz-zero .viz-n{color:var(--pedra)}
+.viz-dias .viz-k{left:-20px;right:-20px;font-size:12px}
+.viz-dias .viz-n{font-size:14px}
+.viz-fina .viz-col:not(.viz-forte,.viz-on) .viz-n{visibility:hidden}
+.viz-fina .viz-n{left:-12px;right:-12px}
+.viz-dias .viz-zero .viz-n{visibility:hidden}
+/* na troca de visão o total surge e está legível em 0,4 s. Mudança de tamanho da janela não passa por aqui: nada some nem espera */
+.viz-surge :is(.viz-n,.viz-k){animation:viz-surge .25s both}
+.viz-surge .viz-n{animation-delay:.15s}
+@keyframes viz-surge{from{opacity:0}}
+.viz-nota{font-size:13px;line-height:1.45;color:var(--areia)}
+.viz-cor{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:var(--brasa-clara)}
+.viz-cor.viz-laranja{background:var(--brasa)}
+.viz-cor.viz-fraca{opacity:.45;margin-left:10px}
+.viz-tempo{--viz-alto:clamp(220px,41svh,350px)}
+.viz-tempo .viz-nota{min-height:1.45em}
+.viz-avaliacoes{--viz-alto:clamp(150px,34svh,290px)}
+.viz-dias{--viz-alto:clamp(170px,34svh,330px)}
+/* barras */
+.viz-barras{gap:6px}
+.viz-barras>[tabindex]{touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.viz-barras .hbars{margin-top:12px}
+.js .viz-barras .hb .tr i{transition:transform .5s var(--ease) .3s,background .2s,opacity .2s}
+.viz-percorre :is(.ba,.hb .tr) i{opacity:.45}
+.viz-barras .viz-percorre .viz-on i{background:var(--off);opacity:1}
+.viz-percorre .viz-on .dl{color:var(--off);font-weight:700}
+.viz-percorre .hb.viz-on span{font-weight:700}
+/* celular */
+@media (max-width:860px){
+  .viz{gap:10px}
+  .viz-topo{gap:8px}
+  .viz-palco{height:var(--viz-alto,clamp(170px,27svh,320px))}
+  .viz-vaga{gap:6px}.viz-areas{gap:14px}.viz-areas .viz-nota{font-size:11px;margin-top:5px}
+  .viz-area{height:clamp(48px,8svh,64px)}
+  .viz-n,.viz-dias .viz-n{font-size:12px}.viz-n small{font-size:11px}
+  .viz-k,.viz-dias .viz-k,.viz-nota{font-size:11px;line-height:1.3}
+  .viz-tempo{--viz-alto:clamp(190px,33svh,360px)}
+  .viz-tempo .viz-nota{min-height:3.9em}
+  .viz-avaliacoes{--viz-alto:clamp(124px,17svh,300px)}
+  .viz-dias{--viz-alto:clamp(150px,21svh,300px)}
+  .viz-barras .ba:is(.max,.viz-on) .vl{display:block;font-size:11px}
+  .viz-barras .barras{height:min(200px,16.5svh)}
+  /* espaço para a leitura e o seletor caberem junto com o texto da tela */
+  .scene:has(.viz){padding-bottom:28px}
+  .scene:has(.viz-avaliacoes) .wrap{gap:16px}
+  .scene:has(.viz-avaliacoes) .eyebrow{margin-bottom:10px}
+  .scene:has(.viz-avaliacoes) h2{max-width:none}
+  .scene:has(.viz-avaliacoes) .lead{font-size:13px;line-height:1.4}
+  .scene:has(.viz-avaliacoes) .nota{margin-top:8px!important;line-height:1.4}
+  .viz-avaliacoes+.card{display:flex;align-items:center;gap:14px;padding:10px 16px}
+  .viz-avaliacoes+.card .num{font-size:22px}
+  .viz-avaliacoes+.card .lbl{margin:0;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.viz *,.viz-vaga *,.viz-final .wrap{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bg" id="bg"></div><div class="grain"></div><div class="glow" id="glow"></div>
-<header class="top"><a href="../"><img src="../logo-hurtz.png" alt="Hurtz Company"></a><div class="count"><b id="cur">01</b> / <span id="tot">06</span></div></header>
-<nav class="secs"><a href="../">Início</a><a href="../ano/">O ano</a><a href="../outubro/" class="on">Outubro</a><a href="../novembro/">Novembro</a><a href="../dezembro/">Dezembro</a><a href="../ia/">IA</a><a href="../anuncios/">Anúncios</a></nav><nav class="dots" id="dots" aria-label="Seções"><button class="on" aria-label="Outubro"><span>Outubro</span></button><button aria-label="Resultado"><span>Resultado</span></button><button aria-label="Dia a dia"><span>Dia a dia</span></button><button aria-label="Anúncios"><span>Anúncios</span></button><button aria-label="Avaliações"><span>Avaliações</span></button><button aria-label="Continuar"><span>Continuar</span></button></nav><div class="progress" id="prog" style="width:16.667%"></div><div class="hint" id="hint"><div class="mouse"></div><span class="mou">ROLE PARA AVANÇAR</span><span class="toq">ARRASTE PARA AVANÇAR</span></div><div class="tip" id="tip"></div>
+<header class="top"><a href="../"><img src="../logo-hurtz.png" alt="Hurtz Company"></a><div class="dir"><button id="apresentar" title="Tela cheia, para apresentar (tecla P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/></svg><span>Apresentar</span></button><div class="count"><b id="cur">01</b> / <span id="tot">06</span></div></div></header>
+<nav class="secs"><a href="../">Início</a><a href="../ano/">O ano</a><a href="../outubro/" class="on" aria-current="page">Outubro</a><a href="../novembro/">Novembro</a><a href="../dezembro/">Dezembro</a><a href="../ia/">IA</a><a href="../anuncios/">Anúncios</a></nav><nav class="dots" id="dots" aria-label="Seções"><button class="on" aria-label="Outubro"><span>Outubro</span></button><button aria-label="Resultado"><span>Resultado</span></button><button aria-label="Dia a dia"><span>Dia a dia</span></button><button aria-label="Anúncios"><span>Anúncios</span></button><button aria-label="Avaliações"><span>Avaliações</span></button><button aria-label="Continuar"><span>Continuar</span></button></nav><div class="progress" id="prog" style="transform:scaleX(0.16667)"></div><div class="hint" id="hint"><div class="mouse"></div><span class="mou avancar">ROLE PARA AVANÇAR</span><span class="toq avancar">ARRASTE PARA AVANÇAR</span><span class="mou ver-mais">ROLE PARA VER MAIS</span><span class="toq ver-mais">ARRASTE PARA VER MAIS</span></div>
 <main class="stage" id="stage"><section class="scene active" data-label="Outubro">
 <div class="wrap"><div><div class="eyebrow in">Outubro · 10 a 31/10/2026</div><h1 class="in d1 mes-h1">Outubro</h1><p class="lead in d2">Período a partir de 10/10. Investimento, conversas, anúncios e avaliações marcadas.</p><div class="selos in d3"><span><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Meta Ads</span><span><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>WhatsApp</span></div></div><div class="orbe in d2"><div class="orb" data-depth="18"><svg viewBox="0 0 540 540" aria-hidden="true"><circle cx="456.8" cy="270.0" r="10.53"/><circle cx="131.5" cy="396.8" r="10.53"/><circle cx="286.5" cy="82.0" r="10.53"/><circle cx="385.4" cy="420.6" r="10.53"/><circle cx="82.2" cy="236.8" r="10.53"/><circle cx="431.7" cy="167.1" r="10.53"/><circle cx="220.0" cy="456.0" r="10.53"/><circle cx="180.8" cy="98.2" r="10.53"/><circle cx="452.7" cy="336.7" r="10.53"/><circle cx="89.3" cy="344.6" r="10.53"/><circle cx="353.2" cy="92.1" r="10.53"/><circle cx="329.1" cy="458.3" r="10.53"/><circle cx="98.5" cy="170.6" r="10.53"/><circle cx="464.5" cy="227.2" r="10.53"/><circle cx="154.9" cy="433.7" r="10.53"/><circle cx="244.2" cy="70.7" r="10.53"/><circle cx="424.4" cy="400.1" r="10.53"/><circle cx="67.4" cy="278.4" r="10.53"/><circle cx="414.4" cy="126.3" r="10.53"/><circle cx="260.6" cy="474.4" r="10.53"/><circle cx="138.3" cy="112.2" r="10.53"/><circle cx="474.6" cy="297.5" r="10.53"/><circle cx="99.9" cy="388.4" r="10.53"/><circle cx="315.7" cy="66.9" r="10.53"/><circle cx="374.0" cy="451.4" r="10.53"/><circle cx="70.0" cy="206.2" r="10.53"/><circle cx="461.4" cy="181.6" r="10.53"/><circle cx="188.3" cy="465.3" r="10.53"/><circle cx="198.0" cy="70.0" r="10.53"/><circle cx="458.9" cy="369.3" r="10.53"/><circle cx="62.8" cy="324.6" r="10.53"/><circle cx="386.3" cy="89.0" r="10.53"/><circle cx="306.6" cy="482.8" r="10.53"/><circle cx="98.6" cy="137.3" r="10.53"/><circle cx="486.9" cy="252.0" r="10.53"/><circle cx="121.6" cy="430.4" r="10.53"/><circle cx="271.0" cy="50.7" r="10.53"/><circle cx="418.0" cy="433.1" r="10.53"/><circle cx="49.9" cy="249.6" r="10.53"/><circle cx="446.7" cy="135.9" r="10.53"/><circle cx="230.2" cy="489.1" r="10.53"/><circle cx="150.9" cy="80.9" r="10.53"/><circle cx="486.3" cy="329.3" r="10.53"/><circle cx="69.7" cy="372.8" r="10.53"/><circle cx="348.5" cy="58.1" r="10.53"/><circle cx="355.5" cy="480.0" r="10.53"/><circle cx="64.3" cy="172.6" r="10.53"/><circle cx="488.2" cy="202.7" r="10.53"/><circle cx="154.2" cy="467.7" r="10.53"/><circle cx="221.7" cy="45.2" r="10.53"/><circle cx="458.2" cy="403.6" r="10.53"/><circle cx="40.2" cy="298.7" r="10.53"/><circle cx="420.6" cy="93.0" r="10.53"/><circle cx="278.5" cy="503.0" r="10.53"/><circle cx="105.8" cy="103.4" r="10.53"/><circle cx="504.4" cy="281.9" r="10.53"/><circle cx="88.5" cy="420.0" r="10.53"/><circle cx="302.6" cy="36.0" r="10.53"/><circle cx="404.5" cy="465.2" r="10.53"/><circle cx="38.2" cy="216.7" r="10.53"/><circle cx="477.6" cy="152.3" r="10.53"/><circle cx="196.2" cy="497.7" r="10.53"/><circle cx="170.3" cy="51.5" r="10.53"/><circle cx="491.8" cy="364.0" r="10.53"/><circle cx="42.2" cy="350.7" r="10.53"/><circle cx="383.8" cy="56.0" r="10.53"/><circle cx="330.9" cy="505.4" r="10.53"/><circle cx="65.5" cy="137.1" r="10.53"/><circle cx="511.3" cy="229.7" r="10.53"/><circle cx="118.8" cy="463.3" r="10.53"/><circle cx="250.8" cy="24.6" r="10.53"/><circle cx="450.5" cy="438.5" r="10.53"/><circle cx="22.4" cy="267.6" r="10.53"/><circle cx="454.7" cy="104.0" r="10.53"/><circle cx="245.9" cy="518.0" r="10.53"/><circle cx="119.9" cy="70.3" r="10.53"/><circle cx="516.3" cy="316.0" r="10.53"/><circle cx="56.7" cy="402.9" r="10.53"/><circle cx="337.7" cy="27.2" r="10.53"/><circle cx="384.4" cy="495.4" r="10.53"/><circle cx="32.7" cy="180.8" r="10.53"/><circle cx="505.9" cy="175.2" r="10.53"/><circle cx="159.7" cy="499.9" r="10.53"/><circle cx="195.8" cy="25.3" r="10.53"/><circle cx="490.6" cy="400.7" r="10.53"/><circle cx="18.4" cy="322.8" r="10.53"/><circle cx="420.3" cy="60.5" r="10.53"/><circle cx="300.8" cy="526.7" r="10.53"/><circle cx="73.4" cy="101.1" r="10.53"/><circle cx="529.8" cy="261.7" r="10.53"/><circle cx="83.5" cy="452.1" r="10.53"/><circle cx="284.5" cy="9.0" r="10.53"/><circle cx="436.0" cy="472.8" r="10.53"/><circle cx="9.9" cy="232.5" r="10.53"/><circle cx="487.7" cy="121.6" r="10.53"/><circle cx="209.6" cy="527.2" r="10.53"/><circle cx="140.5" cy="39.0" r="10.53"/><circle cx="522.2" cy="353.1" r="10.53"/><circle cx="27.3" cy="379.4" r="10.53"/><circle cx="375.4" cy="24.8" r="10.53"/><circle cx="358.2" cy="522.7" r="10.53"/><circle cx="33.7" cy="142.9" r="10.53"/><circle cx="530.7" cy="203.9" r="10.53"/><circle cx="122.0" cy="495.4" r="10.53"/></svg><div class="core"><div><b data-count="104">104</b><span>conversas no WhatsApp<br>vindas dos anúncios</span></div></div></div><p class="leg">1 ponto = 1 conversa</p></div></div>
 </section>
-<section class="scene future" data-label="Resultado">
-<div class="wrap"><div><div class="eyebrow in"><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Meta Ads · 10 a 31/10</div><h2 class="in d1">104 conversas com R$ 664,04 investidos</h2><p class="lead in d2" style="max-width:40ch">Conversa = pessoa que clicou no anúncio e mandou mensagem no WhatsApp da clínica. Custo por conversa = investimento ÷ conversas. Dias com anúncio veiculado: 14 de 22. Fonte: Gerenciador de Anúncios.</p></div>
-<div class="grid2"><div class="card in d2 tilt"><div class="num" data-count="104">104</div><div class="lbl">conversas iniciadas no WhatsApp</div></div><div class="card in d3 tilt"><div class="num" data-count="6.39" data-decimals="2" data-prefix="R$ ">R$ 6,39</div><div class="lbl">custo por conversa</div></div><div class="card in d4 tilt"><div class="num" data-count="60">60</div><div class="lbl">pessoas mandaram a 2ª mensagem</div></div><div class="card in d5 tilt"><div class="num" data-count="28191">28.191</div><div class="lbl">pessoas alcançadas pelos anúncios</div></div></div></div>
+<section class="scene future" data-label="Resultado" data-pontos="bloco">
+<div class="wrap"><div><div class="eyebrow in"><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Meta Ads · 10 a 31/10</div><h2 class="in d1">104 conversas com R$ 664,04 investidos</h2><p class="lead in d2" style="max-width:25.2em">Conversa = pessoa que clicou no anúncio e mandou mensagem no WhatsApp da clínica. Custo por conversa = investimento ÷ conversas. Dias com anúncio veiculado: 14 de 22. Fonte: Gerenciador de Anúncios.</p></div>
+<div class="grid2"><button class="card conta in d2 tilt" aria-expanded="false"><span class="num" data-count="104">104</span><span class="vira"><span class="lbl">conversas iniciadas no WhatsApp</span><span class="ct">104 conversas em 14 dias com anúncio</span></span></button><button class="card conta in d3 tilt" aria-expanded="false"><span class="num" data-count="6.39" data-decimals="2" data-prefix="R$ ">R$ 6,39</span><span class="vira"><span class="lbl">custo por conversa</span><span class="ct">R$ 664,04 ÷ 104 conversas = R$ 6,39</span></span></button><button class="card conta in d4 tilt" aria-expanded="false"><span class="num" data-count="60">60</span><span class="vira"><span class="lbl">pessoas mandaram a 2ª mensagem</span><span class="ct">2ª mensagem = pessoas que continuaram a conversa depois da primeira mensagem</span></span></button><button class="card conta in d5 tilt" aria-expanded="false"><span class="num" data-count="28191">28.191</span><span class="vira"><span class="lbl">pessoas alcançadas pelos anúncios</span><span class="ct">Pessoas alcançadas = pessoas diferentes que viram pelo menos um anúncio</span></span></button></div></div>
 </section>
 <section class="scene future" data-label="Dia a dia">
-<div class="wrap one"><div><div class="eyebrow in"><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>Conversas por dia · 10/10 a 23/10</div><h2 class="in d1" style="max-width:none">Conversas iniciadas pelos anúncios, dia a dia</h2></div><div class="barras in d2" data-un="conversas" style="--n:14"><div class="ba" data-d="10/10" data-v="9" style="--v:69.23;--i:0"><div class="tr"><i></i><span class="vl">9</span></div><span class="dl kp kc">10/10</span></div><div class="ba" data-d="11/10" data-v="4" style="--v:30.77;--i:1"><div class="tr"><i></i><span class="vl">4</span></div><span class="dl kp">11/10</span></div><div class="ba" data-d="12/10" data-v="4" style="--v:30.77;--i:2"><div class="tr"><i></i><span class="vl">4</span></div><span class="dl kp">12/10</span></div><div class="ba" data-d="13/10" data-v="3" style="--v:23.08;--i:3"><div class="tr"><i></i><span class="vl">3</span></div><span class="dl kp kc">13/10</span></div><div class="ba" data-d="14/10" data-v="5" style="--v:38.46;--i:4"><div class="tr"><i></i><span class="vl">5</span></div><span class="dl kp">14/10</span></div><div class="ba" data-d="15/10" data-v="7" style="--v:53.85;--i:5"><div class="tr"><i></i><span class="vl">7</span></div><span class="dl kp">15/10</span></div><div class="ba" data-d="16/10" data-v="6" style="--v:46.15;--i:6"><div class="tr"><i></i><span class="vl">6</span></div><span class="dl kp kc">16/10</span></div><div class="ba" data-d="17/10" data-v="9" style="--v:69.23;--i:7"><div class="tr"><i></i><span class="vl">9</span></div><span class="dl kp">17/10</span></div><div class="ba" data-d="18/10" data-v="11" style="--v:84.62;--i:8"><div class="tr"><i></i><span class="vl">11</span></div><span class="dl kp">18/10</span></div><div class="ba" data-d="19/10" data-v="7" style="--v:53.85;--i:9"><div class="tr"><i></i><span class="vl">7</span></div><span class="dl kp kc">19/10</span></div><div class="ba" data-d="20/10" data-v="12" style="--v:92.31;--i:10"><div class="tr"><i></i><span class="vl">12</span></div><span class="dl kp">20/10</span></div><div class="ba max" data-d="21/10" data-v="13" style="--v:100;--i:11"><div class="tr"><i></i><span class="vl">13</span></div><span class="dl kp">21/10</span></div><div class="ba" data-d="22/10" data-v="8" style="--v:61.54;--i:12"><div class="tr"><i></i><span class="vl">8</span></div><span class="dl kp kc">22/10</span></div><div class="ba" data-d="23/10" data-v="6" style="--v:46.15;--i:13"><div class="tr"><i></i><span class="vl">6</span></div><span class="dl kp">23/10</span></div></div>
-<div class="row-stats"><div class="card in d3 tilt"><div class="num" data-count="7.4" data-decimals="1">7,4</div><div class="lbl">conversas por dia de anúncio, em média</div></div><div class="card in d4 tilt"><div class="num" data-count="13">13</div><div class="lbl">conversas no melhor dia, 21/10</div></div><div class="card in d5 tilt"><div class="num" data-count="14">14</div><div class="lbl">dias com anúncio veiculado</div></div></div></div>
+<div class="wrap one"><div><div class="eyebrow in"><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>Conversas dos anúncios por dia · 10/10 a 23/10</div><h2 class="in d1" style="max-width:none">Melhor dia: 13 conversas em 21/10</h2></div><div class="barras in d2" data-viz="barras" data-un="conversas" style="--n:14"><div class="ba" data-d="10/10" data-v="9" style="--v:69.23;--i:0"><div class="tr"><i></i><span class="vl">9</span></div><span class="dl kp kc">10/10</span></div><div class="ba" data-d="11/10" data-v="4" style="--v:30.77;--i:1"><div class="tr"><i></i><span class="vl">4</span></div><span class="dl kp">11/10</span></div><div class="ba" data-d="12/10" data-v="4" style="--v:30.77;--i:2"><div class="tr"><i></i><span class="vl">4</span></div><span class="dl kp">12/10</span></div><div class="ba" data-d="13/10" data-v="3" style="--v:23.08;--i:3"><div class="tr"><i></i><span class="vl">3</span></div><span class="dl kp kc">13/10</span></div><div class="ba" data-d="14/10" data-v="5" style="--v:38.46;--i:4"><div class="tr"><i></i><span class="vl">5</span></div><span class="dl kp">14/10</span></div><div class="ba" data-d="15/10" data-v="7" style="--v:53.85;--i:5"><div class="tr"><i></i><span class="vl">7</span></div><span class="dl kp">15/10</span></div><div class="ba" data-d="16/10" data-v="6" style="--v:46.15;--i:6"><div class="tr"><i></i><span class="vl">6</span></div><span class="dl kp kc">16/10</span></div><div class="ba" data-d="17/10" data-v="9" style="--v:69.23;--i:7"><div class="tr"><i></i><span class="vl">9</span></div><span class="dl kp">17/10</span></div><div class="ba" data-d="18/10" data-v="11" style="--v:84.62;--i:8"><div class="tr"><i></i><span class="vl">11</span></div><span class="dl kp">18/10</span></div><div class="ba" data-d="19/10" data-v="7" style="--v:53.85;--i:9"><div class="tr"><i></i><span class="vl">7</span></div><span class="dl kp kc">19/10</span></div><div class="ba" data-d="20/10" data-v="12" style="--v:92.31;--i:10"><div class="tr"><i></i><span class="vl">12</span></div><span class="dl kp">20/10</span></div><div class="ba max" data-d="21/10" data-v="13" style="--v:100;--i:11"><div class="tr"><i></i><span class="vl">13</span></div><span class="dl kp">21/10</span></div><div class="ba" data-d="22/10" data-v="8" style="--v:61.54;--i:12"><div class="tr"><i></i><span class="vl">8</span></div><span class="dl kp kc">22/10</span></div><div class="ba" data-d="23/10" data-v="6" style="--v:46.15;--i:13"><div class="tr"><i></i><span class="vl">6</span></div><span class="dl kp">23/10</span></div></div>
+<div class="row-stats"><div class="card in d3"><div class="num" data-count="7.4" data-decimals="1">7,4</div><div class="lbl">conversas por dia de anúncio, em média</div></div><div class="card in d4"><div class="num" data-count="13">13</div><div class="lbl">conversas no melhor dia, 21/10</div></div><div class="card in d5"><div class="num" data-count="14">14</div><div class="lbl">dias com anúncio (R$ 1 ou mais). Fonte: Meta Ads</div></div></div></div>
 </section>
 <section class="scene future" data-label="Anúncios">
-<div class="wrap one"><div><div class="eyebrow in"><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Anúncios · 10 a 31/10</div><h2 class="in d1" style="max-width:28ch">Anúncios com mais avaliações marcadas</h2><p class="lead in d2" style="max-width:78ch">Avaliação marcada = dia e hora combinados no WhatsApp, com confirmação da clínica, em conversa que chegou pelo anúncio. Criativos veiculados no período: 7. Fontes: Meta Ads e WhatsApp da clínica.</p></div>
-<div class="champs"><div class="card champ tilt"><div class="rank">1</div><img class="thumb" src="../img/120252930435750376.jpg" alt=""><h3>Dra. na entrada da clínica</h3><div class="sub">48 conversas · R$ 5,48 por conversa</div><div class="big" data-count="5">5</div><div class="lbl">avaliações marcadas</div></div><div class="card champ tilt"><div class="rank">2</div><img class="thumb" src="../img/120250940420200376.jpg" alt=""><h3>Implante para Parauapebas e região</h3><div class="sub">41 conversas · R$ 5,64 por conversa</div><div class="big" data-count="2">2</div><div class="lbl">avaliações marcadas</div></div></div></div>
+<div class="wrap one"><div><div class="eyebrow in"><span class="eb meta"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"></path></svg></span>Anúncios · 10 a 31/10</div><h2 class="in d1" style="max-width:18.9em">Dra. na entrada da clínica: 5 das 7 avaliações de outubro</h2><p class="lead in d2" style="max-width:49.2em">Avaliação marcada = dia e hora combinados no WhatsApp, com confirmação da clínica, em conversa que chegou pelo anúncio. Em empate, vem antes o que teve mais conversas. Criativos veiculados no período: 7. Fontes: Meta Ads e WhatsApp da clínica.</p></div>
+<div class="champs" style="--n:2"><button class="card champ tilt" data-ad="0" aria-haspopup="dialog"><span class="rank">1</span><span class="thumb foto mini"><img src="../img/120252930435750376.jpg" alt=""></span><span class="nm">Dra. na entrada da clínica</span><span class="sub">48 conversas · R$ 5,48 por conversa</span><span class="big" data-count="5">5</span><span class="lbl">avaliações marcadas</span></button><button class="card champ tilt" data-ad="1" aria-haspopup="dialog"><span class="rank">2</span><span class="thumb foto mini"><img src="../img/120250940420200376.jpg" alt=""></span><span class="nm">Implante para Parauapebas e região</span><span class="sub">41 conversas · R$ 5,64 por conversa</span><span class="big" data-count="2">2</span><span class="lbl">avaliações marcadas</span></button></div></div>
 </section>
 <section class="scene future" data-label="Avaliações">
-<div class="wrap"><div><div class="eyebrow in"><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>Avaliações marcadas · 10 a 31/10</div><h2 class="in d1">7 avaliações marcadas no WhatsApp</h2><p class="lead in d2" style="max-width:42ch">Marcada = dia e hora combinados, com confirmação escrita da clínica e sem cancelamento depois. Contagem por leitura das conversas, pelo mês em que o paciente chamou.</p><p class="lead in d3 nota">O Meta contou 104 conversas. 92 aparecem no WhatsApp da clínica com a marca do anúncio e são a base desta tela. Marcação por ligação ou na recepção não entra. Marcação não é comparecimento.</p></div>
-<div class="funnel">
+<div class="wrap"><div><div class="eyebrow in"><span class="eb whatsapp"><svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span>Avaliações marcadas · 10 a 31/10</div><h2 class="in d1">7 avaliações marcadas entre 92 pacientes de anúncio</h2><p class="lead in d2" style="max-width:26.5em">Marcada = dia e hora combinados, com confirmação escrita da clínica e sem cancelamento depois. Fonte: leitura das conversas, pelo mês em que o paciente chamou.</p><p class="lead in d3 nota">O Meta contou 104 conversas. 92 aparecem no WhatsApp da clínica com a marca do anúncio e são a base desta tela. Marcação por ligação ou na recepção não entra. Marcação não é comparecimento.</p></div>
+<div class="direita"><div data-viz="avaliacoes"><div class="funnel">
 <div class="step" style="--v:100"><div class="fill"><b data-count="92">92</b><span>pacientes chegaram pelo anúncio</span></div></div>
-<div class="step last" style="--v:7.61"><div class="fill"><b data-count="7">7</b></div><div class="pct">com avaliação marcada: 8% dos pacientes</div></div>
-<div class="card in d5" style="margin-top:8px"><div class="num" data-count="94.86" data-decimals="2" data-prefix="R$ ">R$ 94,86</div><div class="lbl">de investimento por avaliação marcada (investimento do período ÷ avaliações marcadas)</div></div></div></div>
+<div class="step last" style="--v:7.61"><div class="fill"><b data-count="7">7</b></div><div class="pct">com avaliação marcada: 8% dos pacientes</div></div></div></div>
+<div class="card in d5"><div class="num" data-count="94.86" data-decimals="2" data-prefix="R$ ">R$ 94,86</div><div class="lbl">de investimento por avaliação marcada (investimento do período ÷ avaliações marcadas)</div></div></div></div>
 </section>
 <section class="scene future" data-label="Continuar">
 <div class="wrap fim"><div><div class="eyebrow in">Continuar</div><h2 class="in d1">Ver outro mês ou o ano inteiro</h2><div class="sign in d4"><img src="../logo-hurtz.png" alt="Hurtz Company">tráfego e inteligência para clínicas</div></div>
 <div class="gr in d2"><a class="card tilt ir hot larga" href="../ano/"><small>Período inteiro</small><b>O ano →</b></a><a class="card tilt ir" href="../novembro/"><small>01 a 30/11</small><b>Novembro →</b></a><a class="card tilt ir" href="../dezembro/"><small>01 a 31/12</small><b>Dezembro →</b></a><a class="card tilt ir" href="../ia/"><small>Desde 07/11</small><b>Atendimento da IA →</b></a><a class="card tilt ir" href="../anuncios/"><small>Todos, com custo e avaliações</small><b>Anúncios →</b></a></div></div>
 </section></main>
-<script type="application/json" id="dados">{"pagina":"outubro","periodo":"10 a 31/10/2026","lido":"28/12/2026","ultimoAnuncio":"21/12/2026","dias":[{"d":"10/10","n":9,"anuncio":true},{"d":"11/10","n":4,"anuncio":true},{"d":"12/10","n":4,"anuncio":true},{"d":"13/10","n":3,"anuncio":true},{"d":"14/10","n":5,"anuncio":true},{"d":"15/10","n":7,"anuncio":true},{"d":"16/10","n":6,"anuncio":true},{"d":"17/10","n":9,"anuncio":true},{"d":"18/10","n":11,"anuncio":true},{"d":"19/10","n":7,"anuncio":true},{"d":"20/10","n":12,"anuncio":true},{"d":"21/10","n":13,"anuncio":true},{"d":"22/10","n":8,"anuncio":true},{"d":"23/10","n":6,"anuncio":true}],"avaliacoes":{"base":92,"marcadas":7},"anuncios":[{"img":"120252930435750376.jpg","nome":"Dra. na entrada da clínica","g":263.24,"c":48,"m":5},{"img":"120250940420200376.jpg","nome":"Implante para Parauapebas e região","g":231.21,"c":41,"m":2},{"img":"120251636834910376.jpg","nome":"Dra. de jaleco no consultório","g":100.63,"c":11,"m":0},{"img":"120253356955400376.jpg","nome":"Sente vergonha do seu sorriso?","g":57.77,"c":4,"m":0}]}</script>
+<dialog class="det" id="detalhe" aria-labelledby="det-nome"><div class="det-cx"><div class="det-fundo" id="det-fundo"></div><div class="det-img"><div class="foto" id="det-foto"><img id="det-img" alt=""><video id="det-video" controls playsinline preload="none"></video><button id="det-tocar"><i></i><span id="det-dur"></span></button><p id="det-falha" role="alert" hidden>O vídeo não carregou. Tente de novo.</p></div></div><div class="det-tx"><div class="eyebrow">Anúncio · 10 a 31/10/2026</div><h2 id="det-nome" aria-live="polite"></h2><dl id="det-linhas"></dl><p class="det-nota">Avaliação marcada = dia e hora combinados no WhatsApp, com confirmação da clínica. Fontes: Meta Ads e WhatsApp da clínica.</p></div><div class="det-nav"><button id="det-ant" aria-label="Anterior">← <span class="pal">Anterior</span></button><span id="det-pos"></span><button id="det-prox" aria-label="Próximo"><span class="pal">Próximo</span> →</button><button id="det-fechar">Fechar</button></div></div></dialog>
+<script type="application/json" id="dados">{"pagina":"outubro","periodo":"10 a 31/10/2026","lido":"28/12/2026","ultimoAnuncio":"21/12/2026","dias":[{"d":"10/10","n":9,"anuncio":true},{"d":"11/10","n":4,"anuncio":true},{"d":"12/10","n":4,"anuncio":true},{"d":"13/10","n":3,"anuncio":true},{"d":"14/10","n":5,"anuncio":true},{"d":"15/10","n":7,"anuncio":true},{"d":"16/10","n":6,"anuncio":true},{"d":"17/10","n":9,"anuncio":true},{"d":"18/10","n":11,"anuncio":true},{"d":"19/10","n":7,"anuncio":true},{"d":"20/10","n":12,"anuncio":true},{"d":"21/10","n":13,"anuncio":true},{"d":"22/10","n":8,"anuncio":true},{"d":"23/10","n":6,"anuncio":true}],"avaliacoes":{"base":92,"marcadas":7},"anuncios":[{"img":"120252930435750376.jpg","seg":50,"nome":"Dra. na entrada da clínica","g":263.24,"c":48,"m":5},{"img":"120250940420200376.jpg","seg":17,"nome":"Implante para Parauapebas e região","g":231.21,"c":41,"m":2},{"img":"120251636834910376.jpg","seg":0,"nome":"Dra. de jaleco no consultório","g":100.63,"c":11,"m":0},{"img":"120253356955400376.jpg","seg":14,"nome":"Sente vergonha do seu sorriso?","g":57.77,"c":4,"m":0}]}</script>
 <script>{const n=document.querySelector('.secs'),a=n.querySelector('.on');if(a)n.scrollLeft=a.offsetLeft-60}</script>
-<script>// Páginas internas: troca de tela por roda, tecla e toque, contadores e movimento do ponteiro. Todo o conteúdo já vem escrito no HTML.
+<script>// Palco de pontos e gráficos das páginas internas. Cria só uma função global: Viz.montar(raiz, dados), com os dados agregados de #dados.
+// Uma tela de desenho só por página, atrás do conteúdo. Os mesmos pontos voam da formação de uma tela para a da próxima.
+// Peças: percorrer (mouse, dedo e teclado), enxame (voo e desenho), formações (espiral, bloco, meses, colunas, cartões, nome, borda),
+// pontos (tempo, avaliações, horário, idade, dias) e barras (hora e procedimento, em HTML).
+window.Viz = (() => {
+  const LARANJA = [192, 96, 24], CLARO = [226, 168, 122], BRANCO = [245, 241, 236];
+  const TOM = 220; // ms da troca de cor
+  const CONVERSA = ['conversa', 'conversas'], MENSAGEM = ['mensagem', 'mensagens'];
+
+  // ---------- texto e conta
+  const soma = (lista, f) => lista.reduce((s, x) => s + f(x), 0);
+  const limite = (v, a, b) => Math.max(a, Math.min(b, v));
+  const quantos = (n, [um, varios]) => n.toLocaleString('pt-BR') + ' ' + (n === 1 ? um : varios);
+  const parte = (n, base) => { const p = Math.round(n / base * 100); return p || !n ? p + '%' : 'menos de 1%'; };
+  const juntar = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
+  const MES = { '10': 'out', '11': 'nov', '12': 'dez' }, diaMes = d => { const [dia, mes] = d.split('/'); return dia + '\n' + MES[mes]; }; // 17/10 em duas linhas, para coluna estreita
+  const maiores = itens => { const m = Math.max(...itens.map(x => x.n)); return itens.filter(x => x.n === m); };
+  // leitura sem nada escolhido: o maior item, ou os maiores quando há empate
+  const leituraDoMaior = (itens, titulo, unidade) => { const m = maiores(itens); return m.length === 1 ? m[0].ler : [titulo + ': ' + juntar(m.map(x => x.curto || x.nome)), quantos(m[0].n, unidade) + ' cada']; };
+
+  // ---------- tela
+  const cria = (tag, classe, texto = '') => { const e = document.createElement(tag); e.className = classe; e.textContent = texto; return e; };
+  const criaLeitura = () => { const p = cria('p', 'viz-leitura'); p.setAttribute('aria-live', 'polite'); return p; };
+  const ler = (p, partes) => p.replaceChildren(...partes.flatMap((t, i) => i ? [' · ', cria('span', '', t)] : [cria('b', '', t)]));
+  const suave = (a, b, v) => { const k = limite((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+  const acaso = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; // sorteio fixo por índice
+  const fluxo = (a, b) => limite(1.2 * (Math.sin(a / 180 + .6) * Math.cos(b / 150) + .5 * Math.sin(a / 81 + b / 126)), -1, 1); // vizinhos curvam para o mesmo lado
+  const parado = el => matchMedia('(prefers-reduced-motion: reduce)').matches || !!el.closest('.semtrans');
+
+  // Uma parada de Tab. Setas andam, Esc sai, mouse e dedo escolhem o item sob o ponteiro. mostrar(null) volta ao repouso
+  function percorrer(el, { total, achar, mostrar, inicial }) {
+    let atual = null;
+    const ir = i => { if (i !== atual) mostrar(atual = i); }, sair = () => ir(null), apontar = e => ir(limite(achar(e, el.getBoundingClientRect()), 0, total() - 1));
+    el.tabIndex = 0; el.dataset.gesto = 'local'; el.setAttribute('role', 'application'); el.setAttribute('aria-roledescription', 'gráfico');
+    el.addEventListener('pointerdown', apontar);
+    el.addEventListener('pointermove', apontar);
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sair(); });
+    el.addEventListener('focus', () => { if (atual === null && el.matches(':focus-visible')) ir(inicial()); });
+    el.addEventListener('blur', sair);
+    el.addEventListener('keydown', e => {
+      const lado = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.altKey || e.ctrlKey || e.metaKey || !(lado || ['Escape', 'Enter', ' '].includes(e.key))) return;
+      e.preventDefault(); e.stopPropagation();
+      if (lado) ir(atual === null ? inicial() : limite(atual + lado, 0, total() - 1));
+      if (e.key === 'Escape') { sair(); el.blur(); }
+    });
+    el.closest('.scene')?.addEventListener('cena', sair);
+    return sair;
+  }
+
+  // Botões com aria-pressed. Uma parada de Tab, setas trocam a opção
+  function seletor(nomes, rotulo, escolher) {
+    const caixa = cria('div', 'viz-seletor'), botoes = nomes.map(n => cria('button', '', n));
+    const marcar = i => { botoes.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.tabIndex = k === i ? 0 : -1; }); escolher(i); };
+    caixa.setAttribute('role', 'group'); caixa.setAttribute('aria-label', rotulo); caixa.append(...botoes);
+    botoes.forEach((b, i) => { b.type = 'button'; b.onclick = () => marcar(i); });
+    caixa.addEventListener('keydown', e => {
+      const lado = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!lado || e.altKey) return;
+      e.preventDefault(); e.stopPropagation();
+      const i = limite(botoes.indexOf(e.target) + lado, 0, botoes.length - 1); botoes[i].focus(); marcar(i);
+    });
+    return { caixa, marcar };
+  }
+
+  // cores: valores que saem de onde estão e chegam ao alvo. fila = 0 a 1, a vez de cada ponto
+  function trilho(n, k) {
+    const de = new Float32Array(n * k), alvo = new Float32Array(n * k), agora = new Float32Array(n * k), fila = new Float32Array(n);
+    let inicio = 0, dura = 0, atraso = 0;
+    return {
+      agora, alvo, fila,
+      partir(ms, espera = 0) { de.set(agora); inicio = performance.now(); dura = ms; atraso = espera; if (!ms) agora.set(alvo); },
+      andar(t) {
+        if (!dura) return false;
+        for (let i = 0; i < n; i++) { const e = suave(0, 1, (t - inicio - atraso * fila[i]) / dura); for (let j = i * k; j < i * k + k; j++) agora[j] = de[j] + (alvo[j] - de[j]) * e; }
+        if (t >= inicio + dura + atraso) dura = 0;
+        return dura > 0;
+      }
+    };
+  }
+
+  // liga cada lugar de S a um de T sem embaralhar: corta os dois grupos ao meio pelo lado mais comprido, até sobrar 1 de cada (ideia de enxame-par.js)
+  function casar(S, T, ligar) {
+    if (S.length === 1) return ligar(S[0], T[0]);
+    const vao = (l, e) => { let a = Infinity, b = -Infinity; for (const p of l) { a = Math.min(a, p[e]); b = Math.max(b, p[e]); } return b - a; };
+    const [e, f] = vao(S, 'x') + vao(T, 'x') >= vao(S, 'y') + vao(T, 'y') ? ['x', 'y'] : ['y', 'x'], ordem = (p, q) => p[e] - q[e] || p[f] - q[f], meio = S.length >> 1;
+    S.sort(ordem); T.sort(ordem);
+    casar(S.slice(0, meio), T.slice(0, meio), ligar); casar(S.slice(meio), T.slice(meio), ligar);
+  }
+
+  // ---------- enxame: N pontos e uma tela de desenho atrás do conteúdo. O ponto i é sempre o mesmo, da capa ao fim
+  // Voo: mola crítica com chegada exata, a mesma fórmula de enxame-motor.js. A posição depende só do tempo, então quadro perdido não muda o caminho
+  // Fora dos gráficos o lugar também anda: p.anda(T) escreve em B a posição na hora T (s), o raio, o brilho e a cauda. O voo persegue o lugar em movimento, sem salto na chegada nem na saída
+  const VOO = { w0: .46, w1: .74, atraso: .1 }, MARGEM = 70, B = new Float64Array(5); // s, px
+  const onde = (p, T) => { B[0] = p.x; B[1] = p.y; B[2] = p.r; B[3] = 1; B[4] = 0; if (p.anda) p.anda(T); if (p.sobra) B[2] = 0; return B; };
+  function criarEnxame(N, estagio) {
+    const tela = cria('canvas', 'viz-tela'), ctx = tela.getContext('2d'), campo = () => new Float32Array(N);
+    const x = campo(), y = campo(), r = campo(), vx = campo(), vy = campo(), ox = campo(), oy = campo(), cor = trilho(N, 4);
+    const X0 = campo(), Y0 = campo(), R0 = campo(), VX = campo(), VY = campo(), rig = campo(), atraso = campo(), curva = campo(), z = campo(), brilho = campo().fill(1), cauda = campo(), K0 = campo(), C0 = campo();
+    for (let i = 0; i < N; i++) { z[i] = acaso(i + 50) * 2 - 1; rig[i] = 10 + 2 * acaso(i + 900); }
+    let lugares = [], posto = [], ordenada = false, W = 0, H = 0, quadro = 0, antes = 0, voo = 0, T = 0, T0 = 0, vivo = false, pausa = false, lentos = 0, meia = 0, agenda = null, rato = null, empurra = false, rolagem = 0, recorte = null;
+    estagio.prepend(tela);
+
+    function medirTela() {
+      const dpr = Math.min(2, devicePixelRatio || 1); W = estagio.clientWidth; H = estagio.clientHeight;
+      if (tela.width !== Math.round(W * dpr) || tela.height !== Math.round(H * dpr)) { tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // recebe a formação nova. modo: 'parado' = já no lugar, 'troca' = dentro do mesmo gráfico, em linha reta, 'voo' = de uma tela para outra, em curva
+    function formar(lista, { emOrdem = false, modo = 'voo', lado = 1 } = {}) {
+      const novos = lista.slice(0, N), primeira = !posto.length;
+      for (let k = 0; novos.length < N; k++) { const l = lista[Math.floor((k + .5) * lista.length / (N - lista.length))]; novos.push({ ...l, r: 0, alfa: 0, sobra: true }); } // quem sobra apaga perto de um lugar ocupado
+      for (const p of novos) if (p.anda) { onde(p, T + .6); p.x = B[0]; p.y = B[1]; } // quem vai para onde se decide pelo lugar na hora da chegada
+      if (primeira) posto = novos.map((_, i) => i);
+      else if (modo !== 'parado') religar(novos, emOrdem && ordenada && lista.length === N);
+      lugares = novos; ordenada = emOrdem && lista.length === N; agenda = null; vivo = !parado(document.body) && novos.some(p => p.anda); T0 = T;
+      const agora = performance.now();
+      if (modo === 'parado') { posto.forEach((l, i) => { onde(lugares[l], T); x[i] = B[0]; y[i] = B[1]; r[i] = B[2]; brilho[i] = B[3]; cauda[i] = B[4]; vx[i] = vy[i] = ox[i] = oy[i] = 0; }); voo = 0; pintar(0); desenhar(); return; }
+      if (primeira) nascer();
+      posto.forEach((l, i) => {
+        // X0, Y0 e VX, VY são a distância e a velocidade em relação ao lugar, que pode estar andando
+        const p = lugares[l]; onde(p, T + .02); const ax = B[0], ay = B[1]; onde(p, T); X0[i] = x[i] - B[0]; Y0[i] = y[i] - B[1]; VX[i] = vx[i] - (ax - B[0]) / .02; VY[i] = vy[i] - (ay - B[1]) / .02;
+        const d = Math.hypot(X0[i], Y0[i]), v = Math.hypot(VX[i], VY[i]), teto = Math.max(120, Math.min(1400, rig[i] * d)), f = v > teto ? teto / v : 1; VX[i] *= f; VY[i] *= f; // velocidade limitada: não passa do alvo
+        R0[i] = r[i]; K0[i] = brilho[i]; C0[i] = cauda[i];
+        curva[i] = modo === 'troca' ? 0 : Math.min(56, d * .22) * fluxo(x[i], y[i]);
+        const vez = limite(x[i] / W, 0, 1); atraso[i] = VOO.atraso * (lado < 0 ? 1 - vez : vez);
+      });
+      voo = agora; pintar(420); rodar();
+    }
+    // página aberta direto: os pontos vêm da borda
+    function nascer() { posto.forEach((l, i) => { const a = i * 2.39996, d = Math.max(W, H) * (.55 + .2 * acaso(i)); x[i] = W / 2 + Math.cos(a) * d; y[i] = H / 2 + Math.sin(a) * d * .7; r[i] = 1; const t = lugares[l].tom; cor.agora.set([...t, 0], i * 4); }); }
+
+    // quem vai para onde. Em ordem: as duas formações contam as conversas na ordem do tempo e o ponto continua na sua semana e no seu mês
+    function religar(novos, manter) {
+      const vai = [], ligar = (de, para) => vai[de.i] = para.i;
+      novos.forEach((l, i) => l.i = i);
+      if (!manter) { casar(posto.map((_, i) => ({ x: x[i], y: y[i], i })), novos.slice(), ligar); posto = vai; return; }
+      lugares.forEach((l, i) => l.i = i);
+      for (let a = 0, b = 0; a < N; a = b) { while (b < N && lugares[b].c === lugares[a].c && novos[b].c === novos[a].c) b++; casar(lugares.slice(a, b), novos.slice(a, b), ligar); }
+      posto = posto.map(l => vai[l]);
+    }
+
+    function pintar(ms, espera = 0, fila = null) {
+      posto.forEach((l, i) => { const p = lugares[l]; cor.alvo.set([...p.tom, p.alfa], i * 4); cor.fila[i] = fila ? fila(p) : 0; });
+      cor.partir(ms, espera); rodar();
+    }
+
+    // posição de todos no tempo t (s desde a partida). Devolve se ainda há voo
+    function voar(t, dt) {
+      posto.forEach((l, i) => {
+        // quem sai depois tem mola mais lenta, em vez de esperar parado: assim ninguém freia na partida
+        const vez = atraso[i], g = rig[i] - 25 * vez, E = Math.exp(-g * t), e = 1 - (1 + g * t) * E, w = 1 - suave(VOO.w0, VOO.w1, t - vez);
+        const sx = X0[i], sy = Y0[i], n = Math.hypot(sx, sy), m = n > .5 ? curva[i] * 4 * e * (1 - e) / n : 0, f = 1 - (1 - e) * w, k = curva[i] ? 6.75 * f * f * (1 - f) : 0; onde(lugares[l], T0 + t);
+        const nx = B[0] + w * ((sx + (VX[i] + g * sx) * t) * E - sy * m), ny = B[1] + w * ((sy + (VY[i] + g * sy) * t) * E + sx * m);
+        if (dt > 0) { vx[i] = (nx - x[i]) / dt; vy[i] = (ny - y[i]) / dt; }
+        x[i] = nx; y[i] = ny; r[i] = (R0[i] + (B[2] - R0[i]) * f) * (1 + .4 * z[i] * k); brilho[i] = K0[i] + (B[3] - K0[i]) * f; cauda[i] = C0[i] + (B[4] - C0[i]) * f; // perto cresce, longe encolhe
+      });
+      T = T0 + t;
+      if (t < VOO.w1 + VOO.atraso) return true;
+      if (!vivo) { vx.fill(0); vy.fill(0); } return false;
+    }
+    // formado: cada ponto segue o lugar dele
+    function seguir(dt) {
+      T += dt; posto.forEach((l, i) => { onde(lugares[l], T); vx[i] = (B[0] - x[i]) / dt; vy[i] = (B[1] - y[i]) / dt; x[i] = B[0]; y[i] = B[1]; r[i] = B[2]; brilho[i] = B[3]; cauda[i] = B[4]; });
+    }
+
+    // mouse perto afasta de leve. Devolve se ainda há movimento
+    function afastar(dt) {
+      let mexe = false; const k = 1 - Math.exp(-dt * 14);
+      for (let i = 0; i < N; i++) {
+        let ax = 0, ay = 0;
+        if (rato) { const dx = x[i] - rato.x, dy = y[i] - rolagem - rato.y, d = Math.hypot(dx, dy); if (d < MARGEM && d > .1) { const f = (1 - d / MARGEM) ** 2 * (vivo ? Math.min(14, 6 + r[i] * 3) : Math.min(12, 3 + r[i] * 1.2)) / d; ax = dx * f; ay = dy * f; } }
+        const mx = (ax - ox[i]) * k, my = (ay - oy[i]) * k; ox[i] += mx; oy[i] += my; if (Math.abs(mx) + Math.abs(my) > .02) mexe = true;
+      }
+      if (!mexe && !rato) { ox.fill(0); oy.fill(0); }
+      return mexe;
+    }
+
+    const nomes = new Map(), nomeDaCor = v => { let n = nomes.get(v); if (!n) { if (nomes.size > 900) nomes.clear(); nomes.set(v, n = '#' + v.toString(16).padStart(6, '0')); } return n; };
+    function desenhar() {
+      const c = cor.agora; ctx.clearRect(0, 0, W, H); ctx.save();
+      if (recorte && !voo) { ctx.beginPath(); ctx.rect(0, recorte[0], W, recorte[1]); ctx.clip(); }
+      // primeiro todas as caudas, depois todos os pontos: a placa de vídeo junta formas iguais numa ordem só
+      for (let vez = 0; vez < 2; vez++) for (let i = 0, ultima = -1; i < N; i++) {
+        const k = i * 4, raio = r[i]; if (c[k + 3] < .004 || raio < .05) continue;
+        const v = Math.hypot(vx[i], vy[i]), rastro = v > 2 ? Math.min(20, v * .018) + cauda[i] : 0; if (!vez && rastro <= 1.5) continue;
+        const px = x[i] + ox[i], py = y[i] + oy[i] - rolagem, luz = Math.min(1, c[k + 3] * brilho[i]), tom = (c[k] & 255) << 16 | (c[k + 1] & 255) << 8 | c[k + 2] & 255;
+        if (tom !== ultima) { ultima = tom; ctx.fillStyle = ctx.strokeStyle = nomeDaCor(tom); }
+        ctx.beginPath();
+        if (vez) { ctx.globalAlpha = luz; ctx.arc(px, py, raio, 0, 6.2832); ctx.fill(); continue; }
+        const ux = vx[i] / v, uy = vy[i] / v; ctx.globalAlpha = .4 * luz;
+        if (voo) { ctx.moveTo(px - uy * raio * .8, py + ux * raio * .8); ctx.lineTo(px + uy * raio * .8, py - ux * raio * .8); ctx.lineTo(px - ux * (rastro + raio), py - uy * (rastro + raio)); ctx.fill(); } // cauda que afina para trás
+        else { ctx.lineWidth = raio; ctx.moveTo(px, py); ctx.lineTo(px - ux * (rastro + raio) * .85, py - uy * (rastro + raio) * .85); ctx.stroke(); } // corrente formada: um traço custa menos para a placa de vídeo
+      }
+      ctx.restore();
+    }
+
+    // o quadro só é pedido enquanto algo se mexe. Gráfico formado, detalhe aberto e aba escondida param tudo
+    function passo(t) {
+      quadro = 0; const ms = antes ? t - antes : 1000 / 60, dt = limite(ms / 1000, .001, .05), corre = vivo && !pausa; let segue = false;
+      // só a corrente se mexendo e a máquina não acompanha: 30 quadros por segundo durante 15 s, depois tenta de novo
+      if (corre && !voo) { if (t < meia) { if (antes && ms < 30) return rodar(); } else if ((lentos = Math.max(0, lentos + (ms > 24 ? 1 : -.2))) > 10) { meia = t + 15000; lentos = 0; } }
+      if (voo) { if (voar(Math.max(0, (t - voo) / 1000), antes ? ms / 1000 : 0)) segue = true; else { voo = 0; segue = corre; } }
+      else if (corre) { seguir(dt); segue = true; }
+      if (cor.andar(t)) segue = true;
+      if (empurra || rato) { empurra = afastar(dt); segue = segue || empurra; }
+      if (agenda) { if (t >= agenda.t) { const f = agenda.f; agenda = null; f(); } segue = true; }
+      desenhar(); antes = segue ? t : 0; if (segue) rodar();
+    }
+    const rodar = () => { quadro = quadro || requestAnimationFrame(passo); };
+
+    return {
+      formar, pintar, medirTela, get lugares() { return lugares; }, get voando() { return !!voo; }, get hora() { return T; },
+      // o que está na tela agora: x, y, raio, cor 0xRRGGBB, opacidade
+      foto() { const c = cor.agora, l = []; for (let i = 0; i < N; i++) { const k = i * 4, a = Math.min(1, c[k + 3] * brilho[i]), X = x[i] + ox[i], Y = y[i] + oy[i] - rolagem; if (a > .08 && r[i] > .3 && X > 0 && X < W && Y > 0 && Y < H) l.push(Math.round(X), Math.round(Y), Math.round(r[i] * 10) / 10, (c[k] & 255) << 16 | (c[k + 1] & 255) << 8 | c[k + 2] & 255, Math.round(a * 100) / 100); } return l; },
+      pausar(v) { if (v !== pausa) { pausa = v; rodar(); } },
+      depois(ms, f) { agenda = { t: performance.now() + ms, f }; rodar(); },
+      apontar(p) { if (!p && !rato) return; rato = p; empurra = true; rodar(); },
+      // tela que rola por dentro: os pontos acompanham o conteúdo e não aparecem sobre o menu
+      rolar(v, area) { rolagem = v; recorte = area; rodar(); },
+      soltarRolagem() { if (rolagem) for (let i = 0; i < N; i++) y[i] -= rolagem; rolagem = 0; recorte = null; }
+    };
+  }
+
+  // ---------- lugares
+  // caixa do elemento na tela, sem contar o movimento de entrada (offset não enxerga transform). A escala do modo apresentação, --z no .wrap, conta
+  const escalaDe = e => e.classList.contains('wrap') && parseFloat(e.style.getPropertyValue('--z')) || 1;
+  function caixaDe(el, estagio) {
+    let x = 0, y = 0, w = el.offsetWidth, h = el.offsetHeight;
+    for (let e = el; e && e !== estagio; e = e.offsetParent) { const z = escalaDe(e), meio = e.offsetHeight / 2; x = x * z + e.offsetLeft; y = meio + (y - meio) * z + e.offsetTop; w *= z; h *= z; }
+    return { x, y, w, h };
+  }
+
+  // maior passo em que n pontos cabem em L por A
+  function medir(n, L, A, teto, fileira) {
+    let passo = 0, lado = 1;
+    for (let l = fileira || 1; l <= (fileira || n); l++) { const p = Math.min(L / l, A / Math.ceil(n / l), teto); if (p > passo) { passo = p; lado = l; } }
+    return { passo, lado };
+  }
+  // n lugares numa grade a partir do canto de baixo à esquerda, contados fileira a fileira da esquerda para a direita
+  function grade(n, { passo, lado }, x0, chao, extra) {
+    const l = [], usado = Math.min(lado, n);
+    for (let q = 0; q < usado; q++) for (let k = q; k < n; k += lado) l.push({ x: x0 + (q + .5) * passo, y: chao - (Math.floor(k / lado) + .5) * passo, ...extra(k) });
+    return l;
+  }
+  // n lugares a distâncias iguais numa linha quebrada
+  function aoLongo(linha, n, extra) {
+    const trecho = linha.slice(1).map((p, i) => Math.hypot(p[0] - linha[i][0], p[1] - linha[i][1])), total = soma(trecho, v => v), l = [];
+    for (let i = 0, t = 0, ate = 0; i < n; i++) { const s = (i + .5) * total / n; while (t < trecho.length - 1 && ate + trecho[t] < s) ate += trecho[t++]; const f = trecho[t] ? (s - ate) / trecho[t] : 0, [a, b] = [linha[t], linha[t + 1]]; l.push({ x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, ...extra(i) }); }
+    return l;
+  }
+  // retângulo de cantos redondos em 4 lados e 4 cantos: o mesmo trecho de duas molduras fica frente a frente
+  function moldura([x0, y0, x1, y1], raio) {
+    const R = limite(Math.min(x1 - x0, y1 - y0) / 2, 1, raio), l = [];
+    for (const [cx, cy, a, lx, ly] of [[x1 - R, y0 + R, -90, 0, 1], [x1 - R, y1 - R, 0, -1, 0], [x0 + R, y1 - R, 90, 0, -1], [x0 + R, y0 + R, 180, 1, 0]]) {
+      for (let g = 0; g < 90; g += 9) { const t = (a + g) * Math.PI / 180; l.push([cx + Math.cos(t) * R, cy + Math.sin(t) * R]); }
+      const t = (a + 90) * Math.PI / 180, px = cx + Math.cos(t) * R, py = cy + Math.sin(t) * R, L = lx ? x1 - x0 - 2 * R : y1 - y0 - 2 * R; for (let k = 0; k < 24; k++) l.push([px + lx * L * k / 24, py + ly * L * k / 24]);
+    }
+    return [...l, l[0]];
+  }
+  // pista fechada: em(s, k) escreve em B o ponto a s voltas do começo. k de 0 a 1 vai da linha de fora à de dentro, no máximo teto px
+  function pista(fora, dentro = null, teto = 0) {
+    const K = 400, ate = [0]; for (let i = 1; i < fora.length; i++) ate.push(ate[i - 1] + Math.hypot(fora[i][0] - fora[i - 1][0], fora[i][1] - fora[i - 1][1]));
+    const total = ate[ate.length - 1], P = new Float32Array((K + 1) * 4);
+    for (let j = 0, t = 0; j <= K; j++) {
+      const s = total * j / K; while (t < ate.length - 2 && ate[t + 1] < s) t++; const f = limite((s - ate[t]) / (ate[t + 1] - ate[t] || 1), 0, 1), em = (l, e) => l[t][e] + (l[t + 1][e] - l[t][e]) * f, x = em(fora, 0), y = em(fora, 1);
+      let dx = 0, dy = 0; if (dentro) { dx = em(dentro, 0) - x; dy = em(dentro, 1) - y; const d = Math.hypot(dx, dy) || 1, corta = (1 + (d / teto) ** 4) ** -.25; dx *= corta; dy *= corta; }
+      P.set([x, y, dx, dy], j * 4);
+    }
+    return { total, em(s, k = 0) { const v = (s - Math.floor(s)) * K, j = Math.min(K - 1, v | 0) * 4, f = v - j / 4, a = P[j] + P[j + 2] * k, b = P[j + 1] + P[j + 3] * k; B[0] = a + (P[j + 4] + P[j + 6] * k - a) * f; B[1] = b + (P[j + 5] + P[j + 7] * k - b) * f; } };
+  }
+  function contorno({ x, y, w, h }, folga, raio) {
+    const l = [], R = raio + folga, x0 = x - folga, y0 = y - folga, x1 = x + w + folga, y1 = y + h + folga;
+    for (const [cx, cy, a] of [[x1 - R, y0 + R, -90], [x1 - R, y1 - R, 0], [x0 + R, y1 - R, 90], [x0 + R, y0 + R, 180]]) for (let g = 0; g <= 90; g += 15) { const t = (a + g) * Math.PI / 180; l.push([cx + Math.cos(t) * R, cy + Math.sin(t) * R]); }
+    return [...l, l[0]];
+  }
+
+  // ---------- gráfico de pontos: título, seletor, leitura, nomes e totais em HTML. Os pontos são os do enxame
+  function pontos(caixa, fig, enxame, estagio) {
+    const N = fig.base; if (fig.visoes.some(v => soma(v.itens, x => x.n) !== N)) throw new Error('soma dos pontos diferente da base ' + N);
+    const palco = cria('div', 'viz-palco'), nota = cria('p', 'viz-nota'), leitura = criaLeitura(), topo = cria('div', 'viz-topo');
+    let visao = fig.visoes[0], escolhido = null, meus = [], ativa = false;
+
+    // cor e opacidade de cada lugar conforme o item escolhido
+    function tingir(aceso = true) {
+      const foco = escolhido ?? visao.foco ?? null;
+      for (const l of meus) { const [tom, alfa] = fig.tinta(visao.itens[l.c], l.k, l.c === escolhido, aceso); l.tom = tom; l.alfa = foco === null || foco === l.c ? alfa : alfa * fig.apaga; }
+    }
+    // nome embaixo e total em cima de cada coluna. Em coluna estreita, só os nomes e totais que cabem
+    function rotular(surgir) {
+      const n = visao.itens.length, largura = palco.clientWidth / n, pula = fig.fileira ? Math.ceil(44 / largura) : 1;
+      palco.replaceChildren(...visao.itens.map((x, i) => {
+        const c = cria('div', 'viz-col' + (x.n ? '' : ' viz-zero') + (x.forte ? ' viz-forte' : '')), b = cria('b', 'viz-n', x.valor ?? x.n); if (x.apoio) b.append(cria('small', '', x.apoio));
+        c.style.left = i * largura + 'px'; c.style.width = largura + 'px'; c.append(b, cria('span', 'viz-k', i % pula ? '' : largura < 80 && x.estreito || x.nome)); return c;
+      }));
+      palco.classList.toggle('viz-fina', largura < 24); palco.classList.toggle('viz-surge', surgir); return largura;
+    }
+    function arrumar(surgir = false) {
+      const largura = rotular(surgir), cols = [...palco.children], maior = s => Math.max(...cols.map(c => c.querySelector(s).offsetHeight)), pe = maior('.viz-k') + 9, alto = maior('.viz-n') + 6, cx = caixaDe(palco, estagio);
+      const g = medir(Math.max(...visao.itens.map(x => x.n)), Math.min(largura * .8, largura - Math.min(4, largura * .2)), palco.clientHeight - pe - alto, 25, fig.fileira);
+      const z = cx.w / palco.offsetWidth || 1, naTela = { passo: g.passo * z, lado: g.lado }, chao = cx.y + cx.h - pe * z; // rótulos na medida da página, pontos na medida da tela
+      meus = visao.itens.flatMap((x, c) => grade(x.n, naTela, cx.x + (largura * (c + .5) - Math.min(g.lado, x.n) * g.passo / 2) * z, chao, k => ({ c, k, r: naTela.passo * fig.tinta(x, k, false, true)[2] / 2 })));
+      visao.itens.forEach((x, c) => cols[c].querySelector('.viz-n').style.bottom = pe + Math.ceil(x.n / g.lado) * g.passo + 4 + 'px');
+      palco.style.setProperty('--viz-pe', pe + 'px'); tingir();
+    }
+    function mostrar(i) {
+      escolhido = i; [...palco.children].forEach((c, k) => c.classList.toggle('viz-on', k === i));
+      ler(leitura, i === null ? visao.resumo : visao.itens[i].ler); tingir(); if (ativa) enxame.pintar(parado(palco) ? 0 : TOM);
+    }
+    function trocar(i) {
+      const antes = visao; visao = fig.visoes[i]; sair(); palco.setAttribute('aria-label', visao.rotulo + '.' + (varias ? ' Use as setas para os lados.' : ''));
+      ler(leitura, visao.resumo); nota.replaceChildren(...visao.nota.map(t => typeof t === 'string' ? t : cria('i', 'viz-cor viz-' + t.cor)));
+      if (meus.length && visao.itens === antes.itens) { tingir(); if (ativa) enxame.pintar(parado(palco) ? 0 : TOM); return; }
+      arrumar(ativa && !parado(palco)); if (ativa) enxame.formar(meus, { emOrdem: fig.emOrdem, modo: parado(palco) ? 'parado' : 'troca' });
+    }
+    const varias = visao.itens.length > 1, opcoes = seletor(fig.visoes.map(v => v.nome), fig.seletor, trocar);
+    if (fig.visoes.length > 1) topo.append(opcoes.caixa);
+    topo.append(leitura); caixa.classList.add('viz'); caixa.replaceChildren(topo, palco, nota);
+    const sair = varias ? percorrer(palco, { total: () => visao.itens.length, achar: (e, r) => Math.floor((e.clientX - r.left) / r.width * visao.itens.length), mostrar, inicial: () => visao.foco ?? visao.itens.indexOf(maiores(visao.itens)[0]) }) : () => palco.setAttribute('role', 'img');
+    opcoes.marcar(0);
+    return {
+      grafico: true, emOrdem: fig.emOrdem, lugares() { arrumar(); return meus; }, aoSair() { ativa = false; },
+      // avaliações: primeiro a base inteira, depois as marcadas acendem uma a uma
+      aoEntrar(modo) {
+        ativa = true; if (!fig.acende || modo === 'parado') return;
+        tingir(false); enxame.pintar(420); const M = soma(visao.itens, x => x.marcadas); let vez = 0; meus.forEach(l => l.vez = l.k < visao.itens[l.c].marcadas ? vez++ / M : 0);
+        enxame.depois(620, () => { tingir(); enxame.pintar(160, 640, l => l.vez || 0); });
+      }
+    };
+  }
+
+  // ---------- formações das telas sem gráfico. Cada uma devolve os lugares na hora de voar
+  const formacoes = {
+    // capa: os mesmos lugares da espiral em SVG, que é o desenho da página sem JavaScript
+    espiral(cena, estagio) {
+      const orbe = cena.querySelector('.orb'), circulos = [...orbe.querySelectorAll('circle')].map(c => ['cx', 'cy', 'r'].map(a => +c.getAttribute(a))), lado = orbe.querySelector('svg').viewBox.baseVal.width;
+      // o anel inteiro gira devagar em volta do círculo, começando do repouso, e uma onda de tamanho passa por ele
+      let t0 = 0, Tc = -1, co = 1, se = 0, forca = 0; const hora = T => { if (T === Tc) return; Tc = T; const u = Math.max(0, T - t0), a = .085 * (u - 1.2 * (1 - Math.exp(-u / 1.2))); co = Math.cos(a); se = Math.sin(a); forca = suave(0, 2.5, u); };
+      return { comecar(T) { t0 = T; Tc = -1; }, lugares() {
+        const c = caixaDe(orbe, estagio), e = c.w / lado, mx = c.x + c.w / 2, my = c.y + c.h / 2;
+        return circulos.map(([a, b, raio]) => { const x = c.x + a * e, y = c.y + b * e, r = raio * e, dx = x - mx, dy = y - my, fase = 3 * Math.atan2(dy, dx) - Math.hypot(dx, dy) / c.w * 9; return { x, y, r, tom: CLARO, alfa: .85, anda(T) { hora(T); const o = Math.sin(fase - T * 1.1) * forca; B[0] = mx + dx * co - dy * se; B[1] = my + dx * se + dy * co; B[2] = r * (1 + .16 * o); B[3] = 1 + .14 * o; } }; });
+      } };
+    },
+    // total: uma parede de pontos em cima e embaixo dos cartões, na área livre ao lado do texto
+    bloco(cena, estagio, { N, unidade }) {
+      const texto = cena.querySelector('.wrap>div'), cartoes = texto.nextElementSibling, legenda = cria('p', 'viz-nota viz-legenda', '1 ponto = 1 ' + unidade); legenda.prepend(cria('i', 'viz-cor')); texto.append(legenda);
+      const area = () => {
+        const c = caixaDe(cartoes, estagio), t = caixaDe(texto, estagio), z = escalaDe(cena.firstElementChild), folga = 20 * z, topo = cena.offsetTop + 12, chao = cena.offsetTop + cena.clientHeight - 12;
+        return { c, z, folga, emCima: c.y - folga - topo, embaixo: chao - c.y - c.h - folga, aoLado: c.x >= t.x + t.w };
+      };
+      const parede = () => { const a = area(); if (a.aoLado) for (let p = 28 * a.z; p >= 9; p -= .25) { const cols = Math.floor(a.c.w / p), cima = Math.max(0, Math.floor(a.emCima / p)), baixo = Math.max(0, Math.floor(a.embaixo / p)); if (cols * (cima + baixo) >= N) return { ...a, p, cols, cima, baixo }; } return null; };
+      let t0 = 0;
+      return {
+        comecar(T) { t0 = T; },
+        vaga: { el: legenda, cabe: () => !!parede() },
+        // as fileiras saem dos cartões para fora, uma em cima e uma embaixo, para as duas partes ficarem iguais
+        lugares() {
+          const { c, p, cols, cima, baixo, folga } = parede(), r = p * .35, passo = (c.w - 2 * r) / (cols - 1), l = [];
+          for (let k = 0; l.length < N; k++) for (const [ha, y] of [[k < cima, c.y - folga - r - k * p], [k < baixo, c.y + c.h + folga + r + k * p]]) if (ha) for (let q = 0; q < cols && l.length < N; q++) {
+            // ondulação que atravessa as fileiras. A de dentro quase não anda: não chega nos cartões
+            const x = c.x + r + q * passo, sobe = Math.min(p * .3, 1.5 + k * 1.3) * (y < c.y ? 1 : -1), fase = x / 105 + k * .55;
+            l.push({ x, y, r, tom: CLARO, alfa: .86, anda(T) { const f = suave(0, 1.6, T - t0), o = Math.sin(fase - (T - t0) * 1.7) * f; B[0] = x; B[1] = y + sobe * o; B[2] = r * (1 + .15 * o); B[3] = 1 + .16 * o; } });
+          }
+          return l;
+        }
+      };
+    },
+    meses: (cena, estagio, base) => emGrupos(cena, estagio, base, base.dados.conversas.meses, true), // na ordem do tempo
+    plataformas: (cena, estagio, base) => emGrupos(cena, estagio, base, destacar(base.dados.conversas.plataformas.map(p => ({ ...p }))), false),
+    // custos: moldura das 3 colunas, cada mês em volta da sua
+    colunas(cena, estagio, { N, dados }) {
+      const barras = [...cena.querySelectorAll('.col .c')], meses = (dados.conversas || {}).meses, n = meses && meses.length === barras.length ? meses.map(m => m.n) : barras.map((_, i) => Math.floor(N * (i + 1) / barras.length) - Math.floor(N * i / barras.length));
+      return { emOrdem: true, lugares: () => barras.flatMap((b, c) => { const { x, y, w, h } = caixaDe(b, estagio), f = 4; return aoLongo([[x - f, y + h], [x - f, y + 8], [x + 4, y - f], [x + w - 4, y - f], [x + w + f, y + 8], [x + w + f, y + h]], n[c], () => ({ c, r: 1.6, tom: b.closest('.max') ? BRANCO : CLARO, alfa: .8 })); }) };
+    },
+    // contorno de cada cartão. Com poucos pontos, uma moldura só em volta do grupo, senão as linhas vizinhas se atropelam
+    cartoes(cena, estagio, { N }) {
+      return { lugares() {
+        const pequena = estagio.clientWidth <= 860, z = escalaDe(cena.firstElementChild), folga = (pequena ? 3 : 6) * z, curva = (pequena ? 16 : 20) * z, volta = c => 2 * (c.w + c.h); let cx = [...cena.querySelectorAll('.card')].map(c => caixaDe(c, estagio));
+        if (soma(cx, volta) / N > 16 * z) { const x = Math.min(...cx.map(c => c.x)), y = Math.min(...cx.map(c => c.y)); cx = [{ x, y, w: Math.max(...cx.map(c => c.x + c.w)) - x, h: Math.max(...cx.map(c => c.y + c.h)) - y }]; }
+        const total = soma(cx, volta), raio = limite(total / N * .17, pequena ? 1.3 : 1.8, 3 * z); let dado = 0, ate = 0;
+        // os pontos andam em volta do cartão, todos no mesmo sentido e com a mesma distância, e uma onda de luz corre na frente deles
+        return cx.flatMap(c => { ate += volta(c); const n = Math.round(N * ate / total) - dado; dado += n; const l = pista(contorno(c, folga, curva)); return Array.from({ length: n }, (_, i) => ({ r: raio, tom: CLARO, alfa: .8, anda(T) { const s = (i + .5) / n + 24 * z * T / l.total, o = Math.sin(6.2832 * (s + T / 7)); l.em(s); B[2] = raio * (1 + .28 * o); B[3] = .9 + .3 * o; } })); });
+      } };
+    },
+    // fim: o nome grande em cima, na largura do conteúdo, com a tela inteira embaixo dele. Depois o conteúdo sobe para o centro e os pontos vão para os cartões
+    nome(cena, estagio, base) {
+      const nome = document.title.split('|').pop().trim(), cartoes = formacoes.cartoes(cena, estagio, base), soltar = () => cena.classList.remove('viz-fecho');
+      cena.classList.add('viz-final'); let t0 = 0;
+      return {
+        comecar(T) { t0 = T; },
+        lugares() {
+          const c = caixaDe(cena.firstElementChild, estagio), H = cena.clientHeight, vao = H * .06, sobra = H * .96 - c.h - vao; if (sobra < 36) return cartoes.lugares();
+          const letra = escrever(nome, c.w, sobra, base.N), y = cena.offsetTop + (H - letra.h - vao - c.h) / 2;
+          cena.style.setProperty('--viz-desce', y + letra.h + vao - c.y + 'px'); cena.classList.add('viz-fecho');
+          return letra.pontos.map(([a, b]) => ({ x: c.x + a, y: y + b, r: letra.r, tom: BRANCO, alfa: 1, anda(T) { const o = Math.sin(a / 120 - (T - t0) * 2.4) * suave(.5, 1.2, T - t0); B[0] = c.x + a; B[1] = y + b + letra.r * .55 * o; B[2] = letra.r * (1 + .06 * o); } }));
+        },
+        aoSair: soltar, depois: { ms: 2250, lugares() { soltar(); return cartoes.lugares(); } }
+      };
+    },
+    // telas de texto: corrente em volta da tela, entre a borda e o conteúdo. A pista vai da borda (0) até a caixa do conteúdo (1), então nenhum ponto passa sobre o texto.
+    // Três quartos dos pontos formam cordões de duas fitas que giram uma em volta da outra enquanto correm: quem está na frente é maior e mais claro, quem está atrás é menor e mais fraco.
+    // De tempos em tempos alguns se soltam do cordão em curva e voltam. O resto é poeira lenta ao fundo
+    borda(cena, estagio, { N }) {
+      return { fixa: true, lugares() {
+        const W = estagio.clientWidth, H = estagio.clientHeight, pequena = W <= 860, z = escalaDe(cena.firstElementChild), folga = pequena ? 5 : 16, caixa = s => { const e = document.querySelector(s); return e && e.offsetWidth ? e.getBoundingClientRect() : null; };
+        const c = caixaDe(cena.firstElementChild, estagio), topo = cena.offsetTop, pe = topo + cena.offsetHeight, menu = caixa('.secs'), bolas = caixa('.dots'), aviso = cena.classList.contains('alta') && caixa('.hint'), conta = !menu && caixa('.count');
+        const fora = [pequena ? 6 : 14, menu ? (menu.bottom + topo) / 2 : 14, bolas ? bolas.left - (pequena ? 6 : 14) : W - 14, H - (pequena ? 9 : 14)];
+        const dentro = [Math.max(fora[0] + 2, c.x - folga), Math.max(fora[1] + 2, Math.max(topo, c.y) - folga), Math.min(fora[2] - 2, c.x + c.w + folga), Math.min(fora[3] - 2, Math.max(Math.min(pe, c.y + c.h), aviso ? aviso.bottom : 0) + folga)];
+        const l = pista(moldura(fora, Math.min(90, W * .1)), moldura(dentro, folga * 2), pequena ? 90 : 170), tam = pequena ? .66 : Math.max(1, W / 1500), vel = pequena ? 34 : 56 * tam;
+        const nos = Array.from({ length: N }, (_, i) => i).filter(i => acaso(i + 11) < .76), G = N > 200 ? 4 : 3, cabe = Math.ceil(nos.length / G), longo = Math.min(l.total / G * .72, cabe * (pequena ? 3.4 : 7.2 * tam)), voltas = Math.max(1, Math.round(longo / (pequena ? 90 : 230 * tam)));
+        const apaga = () => { if (conta) B[3] *= suave(10, 34, Math.hypot(Math.max(conta.left - B[0], 0, B[0] - conta.right), Math.max(conta.top - B[1], 0, B[1] - conta.bottom))); };
+        const poeira = i => { const perto = acaso(i + 7), faixa = acaso(i + 31), r = (.7 + .9 * perto) * tam, v = (8 + 16 * perto) * tam, fase = 6.28 * acaso(i + 131); return { r, tom: CLARO, alfa: .2 + .34 * perto, anda(T) { l.em(i / N + v * T / l.total, limite(faixa + .06 * Math.sin(T * .6 + fase), 0, 1)); B[2] = r; B[3] = .75 + .25 * Math.sin(T * .9 + fase); apaga(); } }; };
+        const cordao = (i, j) => {
+          const g = j % G, k = Math.floor(j / G), u = (k + .5) / cabe, fita = k % 2, abre = Math.min(1, (1 - u) / .2) ** .6 * u ** .7, fase = 6.2832 * voltas * u + Math.PI * fita + g * 1.7, solto = acaso(i + 211) < .2, ciclo = 8 + 7 * acaso(i + 171), quando = acaso(i + 131), lado = acaso(i + 151) < .5 ? .02 : .98, r = 2.7 * tam * (.6 + .4 * abre), cor = acaso(i + 77);
+          return { r, tom: cor < .09 ? BRANCO : fita ? LARANJA : CLARO, alfa: .9, anda(T) {
+            const q = (T / ciclo + quando) % 1 / .45, sai = solto && q < 1 ? Math.sin(Math.PI * q) ** 2 : 0, a = fase - T * 1.15, d = Math.cos(a), meio = .46 + .1 * Math.sin(T * .31 + g * 2), k = meio + .4 * abre * Math.sin(a);
+            l.em(g / G + (vel * T + longo * u + 5 * tam * d - 95 * tam * sai) / l.total, limite(k + (lado - k) * sai, 0, 1)); B[2] = r * (1 + .5 * d); B[3] = (.68 + .32 * d) * (.62 + .38 * u); B[4] = (2.5 + 2.5 * d) * tam; apaga();
+          } };
+        };
+        const vez = new Map(nos.map((i, j) => [i, j])); return Array.from({ length: N }, (_, i) => vez.has(i) ? cordao(i, vez.get(i)) : poeira(i));
+      } };
+    }
+  };
+  // um grupo de pontos por item, lado a lado, entre o título e a tabela
+  function emGrupos(cena, estagio, { unidade }, itens, emOrdem) {
+    const vaga = abrirVaga(cena.querySelector('.wrap'), itens.map(x => x.nome + ' · ' + quantos(x.n, CONVERSA)), unidade);
+    return { vaga, emOrdem, lugares() { const cx = vaga.areas.map(a => caixaDe(a, estagio)), g = medir(Math.max(...itens.map(x => x.n)), cx[0].w, cx[0].h, 26); return itens.flatMap((x, c) => grade(x.n, g, cx[c].x, cx[c].y + cx[c].h, () => ({ c, r: g.passo * .35, tom: x.forte ? LARANJA : CLARO, alfa: .95 }))); } };
+  }
+  // lugar reservado para os grupos, depois do título. Some quando a tela não tem altura para ele
+  function abrirVaga(pai, nomes, unidade) {
+    const el = cria('div', 'viz-vaga'), areas = nomes.map(() => cria('div', 'viz-area')), linha = cria('div', 'viz-areas');
+    linha.append(...nomes.map((n, i) => { const c = cria('div', ''); c.append(areas[i], cria('span', 'viz-nota', n)); return c; })); el.append(linha, cria('p', 'viz-nota', '1 ponto = 1 ' + unidade)); pai.children[0].after(el);
+    return { el, areas };
+  }
+  // texto em até N pontos, no maior tamanho que cabe em L por A. Cada lugar da grade em zigue-zague entra se a letra cobre metade do ponto.
+  // Entre 24 encaixes da grade, fica o que deixa menos pontos em dúvida. Acento agudo e pingo do i ficam fora da grade, com 3 pontos cada: nela o ú parecia ü
+  const escrever = (() => {
+    const VIZINHOS = [[0, 0], [.7, 0], [-.7, 0], [0, .7], [0, -.7], [.5, .5], [-.5, .5], [.5, -.5], [-.5, -.5]]; let chave = '', feito = null; // guarda o último, para a entrada da tela não pagar a conta
+    return (texto, L, A, N) => {
+      const nova = [texto, Math.round(L), Math.round(A), N, document.fonts?.check('700 20px Inter')].join(); if (nova === chave) return feito;
+      const t = document.createElement('canvas'), c = t.getContext('2d', { willReadFrequently: true }), fonte = px => { c.font = `700 ${px}px Inter,Arial,sans-serif`; return c.measureText(texto); };
+      const m = fonte(100), alto = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, px = 100 * Math.min(L / m.width, A / alto), w = t.width = Math.ceil(m.width * px / 100), h = t.height = Math.ceil(alto * px / 100);
+      const base = m.actualBoundingBoxAscent * px / 100, letras = [...texto.normalize('NFC')], nua = l => l === 'i' || l === 'í' ? 'ı' : l.normalize('NFD').replace('\u0301', ''), liso = letras.map(nua).join(''); fonte(px); c.fillText(liso, 0, base);
+      const largo = l => c.measureText(l).width, topo = l => c.measureText(l).actualBoundingBoxAscent, sinais = letras.flatMap((l, i) => nua(l) === l ? [] : [{ x: largo(liso.slice(0, i)) + largo(liso[i]) / 2, alto: topo(l), baixo: topo(liso[i]), pingo: l === 'i' }]); N -= sinais.length * 3;
+      const cheio = c.getImageData(0, 0, w, h).data, dentro = (a, b) => a >= 0 && b >= 0 && a < w && b < h && cheio[((b | 0) * w + (a | 0)) * 4 + 3] > 128;
+      const amostra = (p, fx, fy) => {
+        const pontos = [], raio = p * .43; let duvida = 0;
+        for (let j = 0, b = p * fy; b < h + p / 2; b += p * .87, j++) for (let a = p * fx + (j % 2 ? p / 2 : 0); a < w + p / 2; a += p) { let k = 0; for (const [u, v] of VIZINHOS) if (dentro(a + u * raio, b + v * raio)) k++; if (k > 4) pontos.push([a, b]); duvida += Math.min(k, 9 - k); }
+        return { pontos, raio, duvida };
+      };
+      // começa perto do tamanho certo, pela área pintada: subir de 2 px em 2% varria a imagem quase 100 vezes e travava a tela por mais de meio segundo
+      let tinta = 0; for (let i = 3; i < cheio.length; i += 4) if (cheio[i] > 128) tinta++;
+      let p = 2 * 1.02 ** Math.max(0, Math.floor(Math.log(Math.sqrt(tinta / N / .87) * .8 / 2) / Math.log(1.02))); while (amostra(p, .5, .5).pontos.length > N) p *= 1.02;
+      let melhor = null; for (let i = 0; i < 24; i++) { const x = amostra(p, i % 4 / 4, Math.floor(i / 4) / 6); if (x.pontos.length <= N && (!melhor || x.duvida < melhor.duvida)) melhor = x; }
+      melhor = melhor || amostra(p, .5, .5); chave = nova;
+      const marcas = sinais.flatMap(({ x, alto, baixo, pingo }) => { const y = base - (pingo ? alto - p * .62 : (alto + baixo) / 2 + p * .12); return (pingo ? [[0, -.3], [-.27, .17], [.27, .17]] : [[-.3, .46], [.1, 0], [.5, -.46]]).map(([a, b]) => [x + a * p, y + b * p]); });
+      return feito = { pontos: [...melhor.pontos, ...marcas], r: melhor.raio, h };
+    };
+  })();
+
+  // ---------- figuras: o que cada gráfico de pontos mostra. tinta devolve cor, opacidade e tamanho do ponto em relação ao passo
+  const simples = (x, k, escolhido) => [escolhido ? BRANCO : x.forte ? LARANJA : CLARO, 1, .7];
+  const destacar = (itens, quais = maiores(itens)) => { quais.forEach(x => x.forte = true); return itens; };
+
+  const figuras = {
+    tempo({ conversas: d }) {
+      const inicio = d.semanas[0].ini, fatia = x => x.n ? parte(x.n, d.base) + ' do período' : 'sem anúncio';
+      const visao = (nome, rotulo, titulo, itens, texto) => ({ nome, rotulo, itens: destacar(itens), resumo: leituraDoMaior(itens, titulo, CONVERSA), nota: [{ cor: 'clara' }, '1 ponto = 1 conversa. ' + texto] });
+      const semanas = d.semanas.map(s => ({ n: s.n, nome: s.ini + ' a ' + s.fim, curto: s.ini, estreito: diaMes(s.ini), ler: ['Semana de ' + s.ini + ' a ' + s.fim, quantos(s.n, CONVERSA), fatia(s)] }));
+      const meses = d.meses.map(m => ({ n: m.n, nome: m.nome, ler: [m.nome, quantos(m.n, CONVERSA), m.dias + ' dias com anúncio'] }));
+      const plataformas = d.plataformas.map(p => ({ n: p.n, nome: p.nome, ler: [p.nome, quantos(p.n, CONVERSA), fatia(p)] }));
+      return {
+        base: d.base, emOrdem: true, seletor: 'Agrupar as conversas', apaga: .45, tinta: simples, visoes: [
+          visao('Por semana', 'Conversas por semana', 'Maiores semanas', semanas, `Semana = 7 dias seguidos, a partir de ${inicio}. A última vai de ${semanas[semanas.length - 1].nome}. Semana com 0 = sem anúncio no ar.`),
+          visao('Por mês', 'Conversas por mês', 'Maiores meses', meses, `${d.meses[0].nome} conta a partir de ${inicio}.`),
+          visao('Por plataforma', 'Conversas por plataforma', 'Maiores plataformas', plataformas, 'Plataforma = onde o anúncio apareceu. Status do WhatsApp = anúncio exibido entre os status dos contatos.')]
+      };
+    },
+
+    avaliacoes({ avaliacoes: d }) {
+      const fracao = x => `${x.marcadas} de ${x.base} pacientes`, taxa = x => ` (${parte(x.marcadas, x.base)})`;
+      const itens = (d.meses || [{ ...d, nome: '' }]).map(m => ({ n: m.base, marcadas: m.marcadas, nome: m.nome, valor: m.marcadas + ' de ' + m.base, ler: [m.nome, fracao(m) + taxa(m)] }));
+      const nota = [{ cor: 'laranja' }, 'com avaliação marcada ', { cor: 'fraca' }, 'sem. 1 ponto = 1 paciente de anúncio no WhatsApp.'];
+      const visao = (nome, foco, resumo) => ({ nome, foco, resumo, itens, nota, rotulo: 'Pacientes de anúncio e avaliações marcadas' });
+      return {
+        base: d.base, seletor: 'Escolher o período', apaga: .35, acende: true, tinta: (x, k, _, aceso) => k < x.marcadas && aceso ? [LARANJA, 1, .9] : [CLARO, .35, .7],
+        visoes: [visao('Período inteiro', null, [fracao(d) + ' de anúncio com avaliação marcada' + taxa(d)]), ...(d.meses || []).map((m, i) => visao(m.nome, i, itens[i].ler))]
+      };
+    },
+
+    horario({ horario: d }) {
+      const nota = nome => [{ cor: 'laranja' }, nome + '. 1 ponto = 1 paciente de anúncio no WhatsApp. Horário de funcionamento: segunda a sexta, 8h às 18h; sábado, 8h às 12h.'];
+      const visao = (nome, fechada) => {
+        const conta = f => fechada ? f.fechada : f.n - f.fechada, total = soma(d.faixas, conta), frase = (n, base) => `${n} de ${base} pacientes (${parte(n, base)})`;
+        const itens = d.faixas.map(f => ({ n: f.n, nome: f.nome + '\n' + f.horas, valor: conta(f) + ' de ' + f.n, grupo: k => k < f.fechada === fechada, ler: [f.nome + ', ' + f.horas, nome.toLowerCase(), frase(conta(f), f.n)] }));
+        return { nome, itens, resumo: [nome, frase(total, d.base)], nota: nota(nome), rotulo: 'Pacientes pelo horário da primeira mensagem, ' + nome.toLowerCase() };
+      };
+      return { base: d.base, seletor: 'Situação da clínica na primeira mensagem', apaga: .45, tinta: (x, k) => x.grupo(k) ? [LARANJA, 1, .7] : [CLARO, .25, .7], visoes: [visao('Clínica fechada', true), visao('Clínica aberta', false)] };
+    },
+
+    dias({ dias: l }) {
+      const base = soma(l, x => x.n), itens = destacar(series.dias(l).itens), anuncio = l.filter(x => x.anuncio).length;
+      return { base, emOrdem: true, seletor: '', apaga: .45, tinta: simples, fileira: 1, visoes: [{ nome: 'Dia', itens, resumo: leituraDoMaior(itens, 'Maiores dias', CONVERSA), nota: [{ cor: 'clara' }, `1 ponto = 1 conversa. Dias com anúncio no ar: ${anuncio}. Dia sem ponto = nenhuma conversa.`], rotulo: 'Conversas por dia' }] };
+    },
+
+    idade({ idade: d }) {
+      const DESTAQUE = ['25 a 34 anos', '35 a 44 anos', '45 a 54 anos'], frase = n => `${n} de ${d.base} conversas com idade informada (${parte(n, d.base)})`; // as faixas do título da tela
+      const itens = d.faixas.map(f => ({ n: f.n, nome: f.nome, apoio: parte(f.n, d.base), ler: [f.nome, frase(f.n)] })), grupo = itens.filter(x => DESTAQUE.includes(x.nome));
+      return { base: d.base, seletor: '', apaga: .45, tinta: simples, visoes: [{ nome: 'Idade', itens: destacar(itens, grupo), resumo: ['25 a 54 anos', frase(soma(grupo, x => x.n))], nota: [{ cor: 'laranja' }, '25 a 54 anos. 1 ponto = 1 conversa com idade informada.'], rotulo: 'Conversas por idade' }] };
+    }
+  };
+
+  // ---------- barras de dia, hora e procedimento: o gráfico em HTML continua o mesmo e ganha leitura, mouse, dedo e teclado
+  const series = {
+    dias: l => { const base = soma(l, x => x.n), m = maiores(l)[0].n; return { rotulo: 'Conversas por dia', titulo: 'Maiores dias', unidade: CONVERSA, itens: l.map(x => ({ n: x.n, nome: x.d, ler: !x.n && !x.anuncio ? [x.d, 'sem anúncio'] : [x.d, quantos(x.n, CONVERSA), x.n === m ? 'maior do mês' : parte(x.n, base) + ' do mês'] })) }; },
+    horas: l => { const base = soma(l, x => x.n), m = maiores(l)[0].n; return { rotulo: 'Mensagens por hora do dia', titulo: 'Maiores horas', unidade: MENSAGEM, itens: l.map(x => ({ n: x.n, nome: x.h + 'h', ler: [`${x.h}h às ${x.h + 1}h`, quantos(x.n, MENSAGEM), x.n === m ? 'maior do período' : parte(x.n, base) + ' do total'] })) }; },
+    procedimentos: ({ base, itens }) => ({ rotulo: 'Procedimentos citados', titulo: 'Mais citados', unidade: CONVERSA, itens: itens.map(x => ({ n: x.n, nome: x.nome, ler: [x.nome, `${x.n} das ${base} conversas (${parte(x.n, base)})`] })) })
+  };
+  function barras(el, dados) {
+    const deitadas = el.classList.contains('hbars'), nome = deitadas ? 'procedimentos' : 'horas', s = series[nome](dados[nome]), partes = [...el.children];
+    if (partes.length !== s.itens.length) throw new Error('barras diferentes dos dados: ' + nome);
+    const caixa = cria('div', 'viz viz-barras'), leitura = criaLeitura(), resumo = leituraDoMaior(s.itens, s.titulo, s.unidade);
+    leitura.classList.add('in', 'd2'); ler(leitura, resumo); el.before(caixa); caixa.append(leitura, el); el.setAttribute('aria-label', s.rotulo + '. Use as setas para os lados.');
+    percorrer(el, {
+      total: () => partes.length, inicial: () => s.itens.indexOf(maiores(s.itens)[0]),
+      achar: (e, r) => Math.floor((deitadas ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) * partes.length),
+      mostrar(i) { el.classList.toggle('viz-percorre', i !== null); partes.forEach((b, k) => b.classList.toggle('viz-on', k === i)); ler(leitura, i === null ? resumo : s.itens[i].ler); }
+    });
+  }
+
+  // ---------- montagem: descobre a formação de cada tela e troca quando a tela entra (evento cena)
+  const quantosPontos = (raiz, d) => raiz.querySelectorAll('.orb circle').length || (d.conversas ? d.conversas.base : soma(d.dias || d.anuncios || [], x => x.n ?? x.c));
+  const formacaoDe = cena => cena.dataset.pontos || { 'Onde apareceu': 'plataformas' }[cena.dataset.label] || (cena.querySelector('.orb circle') ? 'espiral' : cena.querySelector('.col .c') ? 'colunas' : cena.querySelector('a.ir') ? 'cartoes' : 'borda');
+
+  // se um gráfico falhar, volta o HTML que já estava na página
+  function graficoDe(cena, dados, enxame, estagio) {
+    let feito = null;
+    cena.querySelectorAll('[data-viz]').forEach(el => {
+      const tipo = el.dataset.viz, reserva = [...el.childNodes];
+      try {
+        if (tipo !== 'barras') { el.classList.add('viz-' + tipo); feito = pontos(el, figuras[tipo](dados), enxame, estagio); }
+        else if (dados.dias && el.classList.contains('barras')) { const caixa = cria('div', 'viz-dias in d2'); el.before(caixa); caixa.append(el); try { feito = pontos(caixa, figuras.dias(dados), enxame, estagio); } catch (e) { caixa.replaceWith(el); throw e; } }
+        else barras(el, dados);
+      } catch (erro) { console.error('gráfico ' + tipo, erro); if (tipo !== 'barras') { el.classList.remove('viz'); el.replaceChildren(...reserva); } }
+    });
+    return feito;
+  }
+
+  function montar(raiz, dados) {
+    const estagio = document.getElementById('stage') || raiz, cenas = [...estagio.querySelectorAll('.scene')], N = quantosPontos(estagio, dados), enxame = criarEnxame(N, estagio);
+    const base = { N, dados, unidade: 'conversa' }, formas = new Map();
+    enxame.medirTela();
+    cenas.forEach(c => formas.set(c, graficoDe(c, dados, enxame, estagio) || formacoes[formacaoDe(c)](c, estagio, base)));
+    estagio.classList.add('viz-viva');
+    let atual = null, forma = null, medida = '';
+    // conteúdo que muda de tamanho sem a janela mudar (letra da apresentação, cartão aberto): os pontos se refazem no lugar novo
+    const tamanho = c => [estagio.clientWidth, estagio.clientHeight, c.firstElementChild.offsetWidth, c.firstElementChild.offsetHeight, escalaDe(c.firstElementChild)].join();
+    const conferir = () => { if (atual && tamanho(atual) !== medida) refazer(); }, olho = window.ResizeObserver && new ResizeObserver(conferir);
+    // a vaga só fica se a tela couber inteira com ela
+    const vagas = () => formas.forEach((f, c) => { if (!f.vaga) return; f.vaga.el.hidden = false; f.vaga.el.hidden = f.vaga.cabe && !f.vaga.cabe() || c.firstElementChild.offsetHeight * escalaDe(c.firstElementChild) > c.clientHeight; });
+    const daTela = c => { const f = formas.get(c); return f.vaga && f.vaga.el.hidden ? formacoes.borda(c, estagio, base) : f; };
+
+    function entrar(cena, modo) {
+      const g = daTela(cena), f = modo === 'parado' && g.depois || g, lado = atual && cenas.indexOf(cena) < cenas.indexOf(atual) ? -1 : 1, mudou = cena !== atual;
+      if (mudou) { formas.get(atual)?.aoSair?.(); enxame.soltarRolagem(); }
+      atual = cena; forma = g; if (mudou) g.comecar?.(enxame.hora); enxame.formar(f.lugares(), { emOrdem: f.emOrdem, modo, lado }); f.aoEntrar?.(mudou ? modo : 'parado');
+      if (f.depois) enxame.depois(f.depois.ms, () => enxame.formar(f.depois.lugares()));
+      medida = tamanho(cena); if (mudou && olho) { olho.disconnect(); olho.observe(cena.firstElementChild); }
+      rolar();
+    }
+    function rolar() { if (forma?.fixa) enxame.rolar(0, null); else if (atual) enxame.rolar(atual.scrollTop, atual.classList.contains('alta') ? [atual.offsetTop, atual.offsetHeight] : null); }
+    const refazer = () => { enxame.medirTela(); vagas(); if (atual) entrar(atual, enxame.voando ? 'voo' : 'parado'); };
+    // quem volta para a abertura encontra os pontos onde estavam: ela continua o movimento a partir daqui
+    if (window.top === window) addEventListener('pagehide', () => { try { sessionStorage.setItem('pontos', JSON.stringify({ t: Date.now(), W: innerWidth, H: innerHeight, p: enxame.foto() })); } catch (_) {} });
+    // detalhe do anúncio aberto (o vídeo precisa da máquina) e apresentação por cima da página param os pontos daqui
+    const janelas = [...document.querySelectorAll('dialog')], vigia = new MutationObserver(() => enxame.pausar(janelas.some(j => j.open) || !!document.getElementById('moldura')));
+    janelas.forEach(j => vigia.observe(j, { attributes: true, attributeFilter: ['open'] })); vigia.observe(document.body, { childList: true });
+    vagas();
+    estagio.addEventListener('cena', e => entrar(e.target, parado(estagio) ? 'parado' : 'voo'));
+    cenas.forEach(c => c.addEventListener('scroll', () => c === atual && rolar(), { passive: true }));
+    addEventListener('resize', () => requestAnimationFrame(refazer)); document.fonts?.ready.then(() => requestAnimationFrame(refazer)); // depois de a página se ajustar
+    if (!parado(estagio) || document.body.closest('.semtrans')) {
+      addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) enxame.apontar(formas.get(atual)?.grafico ? null : { x: e.clientX, y: e.clientY }); }); // no gráfico, o destaque da coluna basta
+      document.documentElement.addEventListener('pointerleave', () => enxame.apontar(null));
+    }
+  }
+  return { montar };
+})();
+</script>
+<script>// Movimento das telas: título que entra por linha, algarismos que giram, luz que muda de lugar, borda que acende perto do mouse e inclinação.
+// Só transform e opacity. Com movimento reduzido nada disto roda e a tela já aparece no estado final.
+(() => {
+  const raiz = document.documentElement; if (raiz.classList.contains('leitura') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const todos = (s, r = document) => [...r.querySelectorAll(s)], cenas = todos('.scene'), cria = (classe, texto = '') => { const e = document.createElement('span'); e.className = classe; e.textContent = texto; return e; };
+  const chegou = raiz.classList.contains('semtrans'); // veio da abertura: a 1ª tela já está pronta e não entra de novo
+
+  // ---------- título: cada palavra fica atrás de uma máscara, e as da mesma linha sobem juntas
+  const partir = no => no.nodeType !== 3 ? [no] : no.data.split(/([ \n]+)/).filter(Boolean).map(t => { if (/^[ \n]/.test(t)) return t; const p = cria('pl'); p.append(cria('', t)); return p; });
+  const titulos = todos('.scene h1,.scene h2').filter(h => !(chegou && h.closest('.scene') === cenas[0]));
+  titulos.forEach(h => { h.replaceChildren(...[...h.childNodes].flatMap(partir)); h.classList.add('linhas'); });
+  const numerar = () => titulos.map(h => { let topo = null, n = -1; return todos('.pl', h).map(p => { if (p.offsetTop !== topo) { topo = p.offsetTop; n++; } return [p, n]; }); }).flat().forEach(([p, n]) => p.style.setProperty('--l', n));
+  numerar(); addEventListener('resize', numerar); document.fonts?.ready.then(numerar);
+
+  // ---------- algarismos: cada um é uma coluna que gira e chega ao valor em até 0,5 s da troca. No fim volta o texto do gerador
+  function girar(el) {
+    if (el.dataset.gira) return; el.dataset.gira = 1;
+    const fim = el.textContent, colunas = [];
+    el.replaceChildren(...[...fim].map(ch => {
+      if (!/\d/.test(ch)) return ch;
+      const casa = cria('gd'), n = 5 + 2 * colunas.length, coluna = cria('gc', Array.from({ length: n }, (_, i) => (+ch + 1 + i - n + 40) % 10).join('\n'));
+      casa.append(cria('gv', ch), coluna); colunas.push([coluna, 100 - 100 / n]); return casa;
+    }));
+    const giros = colunas.map(([c, y], i) => c.animate([{ transform: 'none' }, { transform: `translateY(-${y}%)` }], { delay: 120, duration: Math.min(330, 250 + 20 * i), easing: 'cubic-bezier(.16,.75,.25,1)', fill: 'both' }).finished);
+    Promise.allSettled(giros).then(() => { el.textContent = fim; delete el.dataset.gira; });
+  }
+
+  // ---------- luz do fundo: um lugar por tela, com a 1ª igual à da abertura
+  const LUZ = [[0, 0], [-34, 26], [10, 34], [-30, -8], [14, -12], [-12, 30], [16, 20], [-36, 10]], fundo = document.getElementById('bg'), brilho = document.getElementById('glow');
+  document.addEventListener('cena', e => {
+    const c = e.target, i = cenas.indexOf(c), [x, y] = LUZ[i ? 1 + (i - 1) % (LUZ.length - 1) : 0];
+    fundo.style.transform = i ? `translate(${x}vw,${y}vh) scale(1.3)` : 'none';
+    if (!raiz.classList.contains('semtrans')) todos('[data-count]', c).forEach(girar);
+  });
+
+  // ---------- mouse
+  if (!matchMedia('(hover:hover)').matches) return;
+  let ponto = null;
+  const seguir = () => {
+    const { x, y } = ponto, cena = document.querySelector('.scene.active'); ponto = null; if (!cena) return;
+    const caixas = todos('.card,.tb', cena).map(el => [el, el.getBoundingClientRect(), el.offsetWidth]), px = x / innerWidth - .5, py = y / innerHeight - .5;
+    // na apresentação a tela é ampliada: a posição volta para a medida do próprio cartão
+    caixas.forEach(([el, r, largura]) => { const k = largura / r.width; el.style.setProperty('--mx', (x - r.left) * k + 'px'); el.style.setProperty('--my', (y - r.top) * k + 'px'); });
+    brilho.style.transform = `translate(${x}px,${y}px)`; fundo.style.translate = `${px * 5}vw ${py * 5}vh`;
+    todos('[data-depth]', cena).forEach(el => el.style.translate = `${px * el.dataset.depth}px ${py * el.dataset.depth}px`);
+  };
+  addEventListener('mousemove', e => { if (!ponto) requestAnimationFrame(seguir); ponto = { x: e.clientX, y: e.clientY }; });
+  // inclinação: até 3 graus no cartão que tem ação, até 6 na imagem do anúncio, com o reflexo no lugar do mouse
+  const inclinar = (el, graus) => {
+    el.addEventListener('mousemove', e => { if (el.classList.contains('tocando')) return; const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.transform = `perspective(800px) rotateX(${(.5 - y) * 2 * graus}deg) rotateY(${(x - .5) * 2 * graus}deg)`; el.style.setProperty('--bx', x * 100 + '%'); el.style.setProperty('--by', y * 100 + '%'); });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  };
+  todos('.tilt').forEach(el => inclinar(el, 3)); todos('.foto').forEach(el => inclinar(el, 6));
+})();
+</script>
+<script>// O que responde ao toque dentro das telas: conta dos cartões, detalhe e ordem dos anúncios, atendimento passo a passo.
+// Os números vêm de #dados. Cada bloco só liga se a página tiver o elemento.
+(() => {
+  if (document.documentElement.classList.contains('leitura')) return;
+  const $ = id => document.getElementById(id), todos = (s, r = document) => [...r.querySelectorAll(s)];
+  const dados = JSON.parse($('dados').textContent), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inteiro = v => v.toLocaleString('pt-BR'), reais = v => 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const mover = (el, de, ms = 280) => { if (!reduce) el.animate([de, { transform: 'none', opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
+
+  // ---------- conta dos cartões: um aberto por vez
+  const contas = todos('.conta'), abrirConta = alvo => contas.forEach(b => b.setAttribute('aria-expanded', b === alvo && b.getAttribute('aria-expanded') !== 'true'));
+  contas.forEach(b => b.addEventListener('click', () => abrirConta(b)));
+  if (contas.length) {
+    document.addEventListener('cena', () => abrirConta(null));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirConta(null); });
+  }
+
+  // ---------- anúncios: detalhe em janela, com Anterior e Próximo
+  const janela = $('detalhe'), anuncios = dados.anuncios || [];
+  let ordem = [], pos = 0, origem = null, donos = [], fechando = false;
+  // vídeo no lugar da capa: só baixa no clique e, quando para, larga o arquivo e volta ao início
+  const video = $('det-video'), quadro = $('det-foto');
+  function parar() {
+    if (!video.hasAttribute('src')) return;
+    video.pause(); video.removeAttribute('src'); video.load(); quadro.classList.remove('tocando');
+  }
+  function tocar() {
+    $('det-falha').hidden = true; quadro.style.transform = ''; quadro.classList.add('tocando');
+    video.src = '../video/' + anuncios[ordem[pos]].img.replace('.jpg', '.mp4'); video.focus({ preventScroll: true });
+    video.play().catch(() => {}); // interrompido por parar(), ou falha que o evento error já trata
+  }
+  function escrever() {
+    const a = anuncios[ordem[pos]];
+    parar(); $('det-falha').hidden = true; $('det-tocar').hidden = !a.seg; // sem vídeo, fica só a capa
+    $('det-dur').textContent = Math.floor(a.seg / 60) + ':' + String(a.seg % 60).padStart(2, '0') + ' · com som'; $('det-tocar').setAttribute('aria-label', `Tocar o vídeo de ${a.nome}, ${a.seg} segundos, com som`);
+    $('det-img').src = '../img/' + a.img; $('det-nome').textContent = a.nome; $('det-pos').textContent = pos + 1 + ' de ' + ordem.length;
+    const linhas = [['Conversas', inteiro(a.c)], ['Custo por conversa', reais(a.g / a.c)], ['Investimento', reais(a.g)], ['2ª mensagem', a.s2 === undefined ? null : inteiro(a.s2)], ['Avaliações marcadas', inteiro(a.m)], ['Situação', a.ligado === undefined ? null : a.ligado ? 'Ligado' : 'Pausado']];
+    $('det-linhas').replaceChildren(...linhas.filter(l => l[1] !== null).map(([nome, valor]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = nome; v.textContent = valor; d.append(t, v); return d; }));
+  }
+  function trocar(lado) {
+    pos = (pos + lado + ordem.length) % ordem.length; escrever();
+    todos('.det-img,.det-tx', janela).forEach(el => mover(el, { transform: `translateX(${lado * 48}px)`, opacity: 0 }));
+  }
+  // o cartão cresce do próprio lugar até o detalhe: o fundo sai do cartão e a imagem sai da miniatura. Ao fechar, faz o caminho de volta
+  function voar(dono, abrindo) {
+    const mini = dono.querySelector('img').getBoundingClientRect(), caixa = dono.getBoundingClientRect(), fundo = $('det-fundo'), foto = $('det-foto'), f = fundo.getBoundingClientRect(), i = foto.getBoundingClientRect(), k = mini.width / i.width;
+    const corte = Math.max(0, (i.height - mini.height / k) / 2); // a miniatura da lista é quadrada
+    const opcoes = { duration: abrindo ? 420 : 240, easing: 'cubic-bezier(.3,.8,.2,1)', fill: 'both' }, anda = (el, longe, perto, o = {}) => el.animate(abrindo ? [longe, perto] : [perto, longe], { ...opcoes, ...o });
+    const voos = [
+      anda(fundo, { transform: `translate(${caixa.left - f.left}px,${caixa.top - f.top}px) scale(${caixa.width / f.width},${caixa.height / f.height})` }, { transform: 'none' }),
+      anda(foto, { transform: `translate(${mini.left - i.left}px,${mini.top - i.top - corte * k}px) scale(${k})`, clipPath: `inset(${corte}px 0 round 16px)` }, { transform: 'none', clipPath: 'inset(0 0 round 16px)' }),
+      ...todos('.det-tx,.det-nav', janela).map(el => anda(el, { opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }, abrindo ? { delay: 210, duration: 230 } : { duration: 90 })),
+      anda(janela, { opacity: 0 }, { opacity: 1 }, { pseudoElement: '::backdrop' })];
+    if (abrindo) dono.classList.toggle('saiu', dono.matches('.champ'));
+    else { // no fim da volta o fundo some e o cartão aparece embaixo dele, já no lugar
+      dono.classList.remove('saiu'); const fim = { delay: 150, duration: 90, fill: 'both' };
+      voos.push(fundo.animate([{ opacity: 1 }, { opacity: 0 }], fim)); if (dono.matches('.champ')) voos.push(dono.animate([{ opacity: 0 }, { opacity: 1 }], fim));
+    }
+    janela.classList.add('voando');
+    return Promise.allSettled(voos.map(v => v.finished)).then(() => { voos.forEach(v => v.cancel()); janela.classList.remove('voando'); });
+  }
+  async function abrirDetalhe(dono, lista, i, irmaos) {
+    if (janela.open) return;
+    origem = dono; donos = irmaos; ordem = lista; pos = lista.indexOf(i); escrever();
+    try { await $('det-img').decode(); } catch (_) {} // é o mesmo arquivo da miniatura: já está carregado
+    if (janela.open) return;
+    janela.showModal(); janela.scrollTop = 0; if (!reduce) voar(dono, true);
+  }
+  // volta para o cartão do anúncio que está na tela; se ele não tem cartão, para o que foi clicado
+  async function fecharDetalhe() {
+    if (fechando || !janela.open) return; fechando = true; parar();
+    const dono = donos.find(d => +d.dataset.ad === ordem[pos]) || origem;
+    if (!reduce) { if (dono !== origem) origem.classList.remove('saiu'); await voar(dono, false); }
+    origem = dono; janela.close(); fechando = false;
+  }
+  if (janela) {
+    $('det-ant').onclick = () => trocar(-1); $('det-prox').onclick = () => trocar(1); $('det-fechar').onclick = fecharDetalhe;
+    janela.addEventListener('cancel', e => { e.preventDefault(); fecharDetalhe(); });
+    janela.addEventListener('close', () => { parar(); todos('.saiu').forEach(d => d.classList.remove('saiu')); (origem.querySelector('button') || origem).focus({ preventScroll: true }); });
+    janela.addEventListener('click', e => { if (e.target === janela) fecharDetalhe(); });
+    document.addEventListener('keydown', e => { const lado = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (janela.open && lado && e.target !== video) { e.preventDefault(); trocar(lado); } });
+    $('det-tocar').onclick = tocar;
+    video.addEventListener('error', () => { if (video.hasAttribute('src')) { parar(); $('det-falha').hidden = false; $('det-tocar').focus({ preventScroll: true }); } });
+    document.addEventListener('cena', () => janela.close()); addEventListener('pagehide', parar);
+    // no toque, o conteúdo acompanha o dedo e troca com 50 px. Sobre o vídeo tocando, o dedo é dos controles dele
+    let x0 = null, dx = 0; const partes = todos('.det-img,.det-tx', janela);
+    janela.addEventListener('touchstart', e => { x0 = e.target === video ? null : e.touches[0].clientX; dx = 0; }, { passive: true });
+    janela.addEventListener('touchmove', e => { if (x0 === null) return; dx = e.touches[0].clientX - x0; if (Math.abs(dx) > 10) partes.forEach(el => el.style.transform = `translateX(${dx * .6}px)`); }, { passive: true });
+    const soltar = () => partes.forEach(el => el.style.transform = '');
+    janela.addEventListener('touchend', () => { if (Math.abs(dx) > 50) trocar(-Math.sign(dx)); soltar(); }); janela.addEventListener('touchcancel', soltar);
+    // cartões de destaque: na ordem das avaliações marcadas, a mesma dos cartões
+    const porAvaliacao = anuncios.map((_, i) => i).sort((a, b) => anuncios[b].m - anuncios[a].m || anuncios[b].c - anuncios[a].c);
+    todos('.champ[data-ad]').forEach(b => b.addEventListener('click', () => abrirDetalhe(b, porAvaliacao, +b.dataset.ad, todos('.champ', b.closest('.scene')))));
+  }
+
+  // ---------- lista de anúncios: ordem escolhida no seletor, linhas deslizam até o lugar novo
+  const lista = $('lista');
+  if (lista) {
+    const corpo = lista.tBodies[0], linhas = [...corpo.rows], botoes = todos('[data-ordem]', $('ordem')), indice = tr => +tr.dataset.ad;
+    const ordenar = campo => {
+      const antes = new Map(linhas.map(tr => [tr, tr.getBoundingClientRect().top]));
+      linhas.forEach(tr => tr.getAnimations().forEach(a => a.cancel()));
+      linhas.sort((a, b) => anuncios[indice(b)][campo] - anuncios[indice(a)][campo] || indice(a) - indice(b));
+      corpo.append(...linhas); lista.dataset.por = campo;
+      botoes.forEach(b => b.setAttribute('aria-pressed', b.dataset.ordem === campo));
+      todos('th[data-col]', lista).forEach(th => th.dataset.col === campo ? th.setAttribute('aria-sort', 'descending') : th.removeAttribute('aria-sort'));
+      linhas.forEach(tr => { const agora = tr.getBoundingClientRect(), dy = (antes.get(tr) - agora.top) * tr.offsetHeight / agora.height; if (dy) mover(tr, { transform: `translateY(${dy}px)` }, 400); });
+    };
+    botoes.forEach(b => b.addEventListener('click', () => ordenar(b.dataset.ordem)));
+    linhas.forEach(tr => tr.addEventListener('click', () => abrirDetalhe(tr, linhas.map(indice), indice(tr), linhas)));
+  }
+
+  // ---------- passos de dentro da tela, no modo apresentação: as visões do gráfico de semanas, na ordem dos botões
+  document.addEventListener('avancar', e => {
+    const visoes = todos('[data-viz="tempo"] button[aria-pressed]', e.target), proxima = visoes[visoes.findIndex(b => b.getAttribute('aria-pressed') === 'true') + e.detail];
+    if (proxima) { e.preventDefault(); proxima.click(); }
+  });
+
+  // ---------- atendimento passo a passo: nada avança sozinho
+  const painel = $('relogio');
+  if (painel) {
+    const passos = dados.passos, itens = todos('.passos li'), cena = painel.closest('.scene'), ultimo = passos.length - 1, repouso = $('rel-hora').textContent, resumo = $('rel-min').textContent;
+    let atual = -1; // -1 = os 8 passos à vista
+    const mostrar = i => {
+      atual = i; const andando = i >= 0, p = passos[i];
+      painel.classList.toggle('andando', andando); $('rel-ver').hidden = andando; todos('[data-passo]', painel).forEach(b => b.hidden = !andando);
+      $('rel-hora').textContent = andando ? p.hora : repouso; $('rel-min').textContent = andando ? 'minuto ' + p.min : resumo; $('rel-txt').textContent = andando ? p.texto : '';
+      painel.style.setProperty('--v', andando ? 100 * p.min / passos[ultimo].min : 100);
+      itens.forEach((li, k) => { li.classList.toggle('depois', andando && k > i); if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+      $('rel-ant').setAttribute('aria-disabled', i <= 0); $('rel-prox').setAttribute('aria-disabled', i >= ultimo);
+    };
+    const andar = lado => mostrar(Math.min(ultimo, Math.max(0, atual + lado)));
+    $('rel-ver').onclick = () => { mostrar(0); $('rel-prox').focus(); };
+    $('rel-tudo').onclick = () => { mostrar(-1); $('rel-ver').focus(); };
+    $('rel-ant').onclick = () => andar(-1); $('rel-prox').onclick = () => andar(1);
+    itens.forEach((li, k) => li.addEventListener('click', () => mostrar(k)));
+    cena.addEventListener('avancar', e => { const i = atual + e.detail; if (i >= -1 && i <= ultimo) { e.preventDefault(); mostrar(i); } });
+    // com o passo a passo aberto, as setas para os lados são dele e Esc volta a mostrar tudo
+    document.addEventListener('keydown', e => {
+      if (atual < 0 || !cena.classList.contains('active')) return;
+      const lado = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (lado) { e.preventDefault(); e.stopPropagation(); andar(lado); } else if (e.key === 'Escape') mostrar(-1);
+    });
+  }
+})();
+</script>
+<script>// Páginas internas: troca de tela por roda, tecla e toque, rolagem dentro da tela e modo apresentação. Todo o conteúdo já vem escrito no HTML.
 (() => {
   const raiz = document.documentElement, $ = id => document.getElementById(id), cenas = [...document.querySelectorAll('.scene')];
   // dentro do quadro da abertura só a primeira tela interessa
   if (raiz.classList.contains('leitura')) { cenas.slice(1).forEach(c => c.remove()); return; }
   const N = cenas.length, bolinhas = [...$('dots').children], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const parada = () => reduce || !!document.body.closest('.semtrans');
+  const janela = () => !!document.querySelector('dialog[open]'); // com um detalhe aberto, roda, tecla e toque são dele
+  if (window.Viz) Viz.montar($('stage'), JSON.parse($('dados').textContent));
 
-  // contador: 0,6 s, só na primeira visita da tela. Termina no texto que veio do gerador
-  function contar(el) {
-    const fim = el.textContent, v = +el.dataset.count, d = +(el.dataset.decimals || 0), p = el.dataset.prefix || '', s = el.dataset.suffix || '', t0 = performance.now() + 250;
-    const passo = t => { const k = Math.max(0, (t - t0) / 600); if (k >= 1 || parada()) { el.textContent = fim; return; } el.textContent = p + (v * (1 - (1 - k) ** 3)).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + s; requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-  }
-
-  let atual = -1, trava = false, pronta = 0;
+  // pedido feito durante a troca fica guardado e é atendido no fim dela
+  let atual = -1, trocando = false, pedido = null, pronta = 0;
   function go(i) {
-    if (i < 0 || i >= N || i === atual || trava) return;
-    trava = true; setTimeout(() => trava = false, reduce ? 400 : 1150);
-    const c = cenas[atual = i];
+    if (i < 0 || i >= N) return;
+    if (trocando) { pedido = i; return; }
+    if (i === atual) return;
+    trocando = true; setTimeout(() => { const p = pedido; trocando = false; pedido = null; if (p !== null) go(p); }, reduce ? 60 : 650);
+    const antes = cenas[atual], c = cenas[atual = i];
     cenas.forEach((x, k) => { x.classList.toggle('active', k === i); x.classList.toggle('past', k < i); x.classList.toggle('future', k > i); x.classList.remove('ready'); });
-    clearTimeout(pronta); pronta = setTimeout(() => c.classList.add('ready'), reduce ? 50 : 1900);
-    if (!c.dataset.vista) { c.dataset.vista = 1; if (!parada()) c.querySelectorAll('[data-count]').forEach(contar); }
+    clearTimeout(pronta); pronta = setTimeout(() => c.classList.add('ready'), reduce ? 50 : 1000);
     bolinhas.forEach((b, k) => b.classList.toggle('on', k === i));
-    $('cur').textContent = String(i + 1).padStart(2, '0'); $('prog').style.width = (i + 1) / N * 100 + '%'; $('hint').style.opacity = i ? 0 : 1; $('tip').style.opacity = 0;
+    $('cur').textContent = String(i + 1).padStart(2, '0'); $('prog').style.transform = `scaleX(${(i + 1) / N})`;
     history.replaceState(null, '', '#' + (i + 1));
+    c.scrollTop = 0; dica(c);
+    // o foco que estava na tela antiga vai para o título da nova
+    if (antes && antes.contains(document.activeElement)) { const h = c.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    c.dispatchEvent(new CustomEvent('cena', { bubbles: true }));
   }
+  const andar = lado => go((pedido === null ? atual : pedido) + lado), doEndereco = () => Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
+  // na apresentação, avançar passa pelos passos de dentro da tela e, no fim, vai para a próxima página do menu. #999 = última tela
+  const apresentando = raiz.classList.contains('apresentando'), menu = [...document.querySelectorAll('.secs a')].slice(1), vizinha = lado => menu[menu.findIndex(a => a.classList.contains('on')) + lado];
+  function avancar(lado) {
+    if (apresentando && !cenas[atual].dispatchEvent(new CustomEvent('avancar', { bubbles: true, cancelable: true, detail: lado }))) return;
+    const alvo = (pedido === null ? atual : pedido) + lado, outra = apresentando && (alvo < 0 || alvo >= N) && vizinha(lado);
+    if (outra) location.href = outra.href + (lado < 0 ? '#999' : ''); else andar(lado);
+  }
+  addEventListener('hashchange', () => go(doEndereco()));
   bolinhas.forEach((b, i) => b.onclick = () => go(i));
 
-  // roda, teclado e toque
-  let soma = 0, ultima = 0, toque = null;
-  addEventListener('wheel', e => { e.preventDefault(); const agora = Date.now(); if (agora - ultima > 220) soma = 0; ultima = agora; soma += e.deltaY; if (Math.abs(soma) > 40) { go(atual + Math.sign(soma)); soma = 0; } }, { passive: false });
+  // tela com conteúdo maior que a área entre as barras: classe alta, que rola por dentro
+  const sobra = c => c.firstElementChild.offsetHeight - c.clientHeight, resta = (c, lado) => c.classList.contains('alta') && (lado > 0 ? c.scrollTop < sobra(c) - 2 : c.scrollTop > 1);
+  function dica(c) { const mais = resta(c, 1); raiz.classList.toggle('mais-abaixo', mais); $('hint').style.opacity = mais || !atual ? 1 : 0; }
+  // na apresentação a margem é a mesma em todas as telas (CSS) e a tela cresce a partir dela: procura a maior escala que cabe na altura,
+  // com a largura do texto acompanhando para ocupar a área de uma margem à outra
+  function ampliar(c) {
+    const w = c.firstElementChild, e = getComputedStyle(c), largura = c.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight);
+    const cabe = z => { w.style.setProperty('--z', z); w.style.setProperty('--w', Math.min(1400, largura / z) + 'px'); return w.offsetHeight * z <= c.clientHeight * .95; };
+    let de = .8, ate = Math.min(2, largura / 940);
+    if (!cabe(ate)) { for (let i = 0; i < 9; i++) { const z = (de + ate) / 2; if (cabe(z)) de = z; else ate = z; } cabe(de); }
+  }
+  function medir() { cenas.forEach(c => apresentando ? ampliar(c) : c.classList.toggle('alta', sobra(c) > 1)); if (atual >= 0) dica(cenas[atual]); }
+  cenas.forEach(c => c.addEventListener('scroll', () => c === cenas[atual] && dica(c), { passive: true }));
+  addEventListener('resize', medir); if (document.fonts) document.fonts.ready.then(medir); medir();
+
+  // roda, teclado e toque. Numa tela alta, só um gesto novo começado na borda troca de tela
+  // um gesto da roda = eventos com menos de 160 ms entre eles, e cada gesto passa 1 tela. Força nova no meio da inércia conta como outro gesto
+  let soma = 0, ultima = 0, mudou = 0, usado = false, forcas = [], toque = null;
+  addEventListener('wheel', e => {
+    if (janela() || e.ctrlKey) return;
+    const agora = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1), f = Math.abs(dy);
+    forcas = forcas.filter(x => agora - x.t < 150);
+    if (agora - ultima > 160 || (agora - mudou > 650 && f > 30 && f >= 2 * Math.min(...forcas.map(x => x.f)))) { soma = 0; usado = false; }
+    ultima = agora; forcas.push({ t: agora, f });
+    if (resta(cenas[atual], Math.sign(dy))) { usado = true; return; }
+    e.preventDefault(); soma += dy; if (usado || Math.abs(soma) < 30) return;
+    usado = true; mudou = agora; if (apresentando) avancar(Math.sign(soma)); else go(atual + Math.sign(soma));
+  }, { passive: false });
+  const rolarOuIr = lado => { const c = cenas[atual]; if (resta(c, lado)) c.scrollBy({ top: lado * c.clientHeight * .8, behavior: reduce ? 'auto' : 'smooth' }); else avancar(lado); };
   addEventListener('keydown', e => {
+    if (janela() || e.altKey || e.ctrlKey || e.metaKey) return;
     // Enter e Espaço são do link ou botão com foco. O navegador já faz isso, menos Espaço em link
     const foco = e.target.closest('a,button'); if (foco && (e.key === 'Enter' || e.key === ' ')) { if (e.key === ' ' && foco.tagName === 'A') { e.preventDefault(); foco.click(); } return; }
-    if (['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key)) { e.preventDefault(); go(atual + 1); }
-    if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); go(atual - 1); }
+    if (['ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); rolarOuIr(1); }
+    if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); rolarOuIr(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); avancar(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); avancar(-1); }
     if (e.key === 'Home') go(0); if (e.key === 'End') go(N - 1);
   });
-  addEventListener('touchstart', e => toque = [e.touches[0].clientX, e.touches[0].clientY], { passive: true });
-  addEventListener('touchend', e => { if (!toque) return; const dx = toque[0] - e.changedTouches[0].clientX, dy = toque[1] - e.changedTouches[0].clientY, m = Math.abs(dy) > Math.abs(dx) ? dy : dx; toque = null; if (Math.abs(m) > 40) go(atual + Math.sign(m)); }, { passive: true });
+  // área com arraste próprio (data-gesto="local"): o gesto na horizontal é dela
+  addEventListener('touchstart', e => { const p = e.touches[0], c = cenas[atual]; toque = janela() ? null : { x: p.clientX, y: p.clientY, local: !!e.target.closest('[data-gesto="local"]'), sobe: resta(c, -1), desce: resta(c, 1) }; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (!toque || janela()) return;
+    const p = e.changedTouches[0], dx = toque.x - p.clientX, dy = toque.y - p.clientY, vertical = Math.abs(dy) > Math.abs(dx), m = vertical ? dy : dx, t = toque; toque = null;
+    if (!vertical && t.local || vertical && (m > 0 ? t.desce : t.sobe)) return;
+    if (Math.abs(m) > (cenas[atual].classList.contains('alta') ? 60 : 40)) go(atual + Math.sign(m));
+  }, { passive: true });
 
-  // ponteiro: brilho, profundidade da capa, inclinação dos cartões e valor da barra
-  addEventListener('mousemove', e => {
-    const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
-    $('glow').style.left = e.clientX + 'px'; $('glow').style.top = e.clientY + 'px';
-    $('bg').style.setProperty('--gx', 40 + x * 40 + '%'); $('bg').style.setProperty('--gy', 15 + y * 40 + '%');
-    if (parada() || atual < 0) return;
-    cenas[atual].querySelectorAll('[data-depth]').forEach(el => el.style.translate = (x - .5) * el.dataset.depth + 'px ' + (y - .5) * el.dataset.depth + 'px');
-  });
-  if (!reduce) document.querySelectorAll('.tilt').forEach(c => {
-    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'perspective(700px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg) translateZ(6px)'; });
-    c.addEventListener('mouseleave', () => c.style.transform = '');
-  });
-  document.querySelectorAll('.barras').forEach(g => {
-    g.addEventListener('mousemove', e => { const b = e.target.closest('.ba'), t = $('tip'); if (!b) return; t.textContent = b.dataset.d + ' · ' + b.dataset.v + ' ' + g.dataset.un; t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px'; t.style.opacity = 1; });
-    g.addEventListener('mouseleave', () => $('tip').style.opacity = 0);
-  });
+  // ---------- modo apresentação: botão Apresentar ou tecla P. A página abre a si mesma numa moldura e a tela cheia é do documento de fora,
+  // então trocar de página dentro da moldura não sai da tela cheia. Esc ou P sai, na página e na tela em que a moldura estava
+  let moldura = null;
+  function apresentar() {
+    moldura = document.createElement('iframe'); moldura.id = 'moldura'; moldura.title = 'Apresentação'; moldura.src = '?apresentar' + location.hash;
+    moldura.onload = () => { moldura.classList.add('pronta'); moldura.contentWindow.focus(); };
+    moldura.addEventListener('sair', sair); document.body.append(moldura); raiz.requestFullscreen?.().catch(() => {});
+  }
+  function sair() {
+    if (!moldura) return;
+    const u = moldura.contentWindow.location, mesma = u.pathname === location.pathname, tela = u.hash; moldura.remove(); moldura = null;
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (mesma) location.hash = tela; else location.href = u.href;
+  }
+  const pedirSaida = () => frameElement.dispatchEvent(new Event('sair'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) sair(); });
+  addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || janela()) return; const p = e.key === 'p' || e.key === 'P'; if (apresentando ? p || e.key === 'Escape' : p) apresentando ? pedirSaida() : apresentar(); });
+  $('apresentar').onclick = e => { e.currentTarget.blur(); apresentar(); };
+  if (apresentando) {
+    let sono = 0; const acordar = () => { raiz.classList.remove('sem-cursor'); clearTimeout(sono); sono = setTimeout(() => raiz.classList.add('sem-cursor'), 2000); };
+    addEventListener('mousemove', acordar); acordar();
+    addEventListener('click', e => { if (!janela() && !e.target.closest('a,button,dialog,tbody tr,.passos li,[data-gesto="local"]')) avancar(1); });
+  }
 
   // abre na tela do endereço (#7 = tela 7). Vindo da abertura, a primeira já está pronta e parada
-  const inicio = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
+  const inicio = doEndereco();
   if (!raiz.classList.contains('entrando')) return go(inicio);
   cenas.forEach((c, k) => { c.classList.remove('active', 'future'); c.classList.add(k < inicio ? 'past' : 'future'); });
-  setTimeout(() => { raiz.classList.remove('entrando'); go(inicio); }, 60);
+  void raiz.offsetWidth; raiz.classList.remove('entrando'); go(inicio);
 })();
 </script></body></html>
