@@ -675,7 +675,7 @@ html:not(.js) :is(.dots,.hint,.progress,.count){display:none}
 <script>{const n=document.querySelector('.secs'),a=n.querySelector('.on');if(a)n.scrollLeft=a.offsetLeft-60}</script>
 <script>// Palco de pontos e gráficos das páginas internas. Cria só uma função global: Viz.montar(raiz, dados), com os dados agregados de #dados.
 // Uma tela de desenho só por página, atrás do conteúdo. Os mesmos pontos voam da formação de uma tela para a da próxima.
-// Peças: percorrer (mouse, dedo e teclado), enxame (voo e desenho), formações (espiral, bloco, meses, colunas, cartões, nome, borda),
+// Peças: percorrer (mouse, dedo e teclado), enxame (voo e desenho), formações (espiral, bloco, meses, cartões, nome, borda),
 // pontos (tempo, avaliações, horário, idade, dias) e barras (hora e procedimento, em HTML).
 window.Viz = (() => {
   const LARANJA = [192, 96, 24], CLARO = [226, 168, 122], BRANCO = [245, 241, 236];
@@ -918,12 +918,6 @@ window.Viz = (() => {
     for (let q = 0; q < usado; q++) for (let k = q; k < n; k += lado) l.push({ x: x0 + (q + .5) * passo, y: chao - (Math.floor(k / lado) + .5) * passo, ...extra(k) });
     return l;
   }
-  // n lugares a distâncias iguais numa linha quebrada
-  function aoLongo(linha, n, extra) {
-    const trecho = linha.slice(1).map((p, i) => Math.hypot(p[0] - linha[i][0], p[1] - linha[i][1])), total = soma(trecho, v => v), l = [];
-    for (let i = 0, t = 0, ate = 0; i < n; i++) { const s = (i + .5) * total / n; while (t < trecho.length - 1 && ate + trecho[t] < s) ate += trecho[t++]; const f = trecho[t] ? (s - ate) / trecho[t] : 0, [a, b] = [linha[t], linha[t + 1]]; l.push({ x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, ...extra(i) }); }
-    return l;
-  }
   // retângulo de cantos redondos em 4 lados e 4 cantos: o mesmo trecho de duas molduras fica frente a frente
   function moldura([x0, y0, x1, y1], raio) {
     const R = limite(Math.min(x1 - x0, y1 - y0) / 2, 1, raio), l = [];
@@ -1042,11 +1036,6 @@ window.Viz = (() => {
     },
     meses: (cena, estagio, base) => emGrupos(cena, estagio, base, base.dados.conversas.meses, true), // na ordem do tempo
     plataformas: (cena, estagio, base) => emGrupos(cena, estagio, base, destacar(base.dados.conversas.plataformas.map(p => ({ ...p }))), false),
-    // custos: moldura das 3 colunas, cada mês em volta da sua
-    colunas(cena, estagio, { N, dados }) {
-      const barras = [...cena.querySelectorAll('.col .c')], meses = (dados.conversas || {}).meses, n = meses && meses.length === barras.length ? meses.map(m => m.n) : barras.map((_, i) => Math.floor(N * (i + 1) / barras.length) - Math.floor(N * i / barras.length));
-      return { emOrdem: true, lugares: () => barras.flatMap((b, c) => { const { x, y, w, h } = caixaDe(b, estagio), f = 4; return aoLongo([[x - f, y + h], [x - f, y + 8], [x + 4, y - f], [x + w - 4, y - f], [x + w + f, y + 8], [x + w + f, y + h]], n[c], () => ({ c, r: 1.6, tom: b.closest('.max') ? BRANCO : CLARO, alfa: .8 })); }) };
-    },
     // contorno de cada cartão. Com poucos pontos, uma moldura só em volta do grupo, senão as linhas vizinhas se atropelam
     cartoes(cena, estagio, { N }) {
       return { lugares() {
@@ -1205,7 +1194,7 @@ window.Viz = (() => {
 
   // ---------- montagem: descobre a formação de cada tela e troca quando a tela entra (evento cena)
   const quantosPontos = (raiz, d) => raiz.querySelectorAll('.orb circle').length || (d.conversas ? d.conversas.base : soma(d.dias || d.anuncios || [], x => x.n ?? x.c));
-  const formacaoDe = cena => cena.dataset.pontos || { 'Onde apareceu': 'plataformas' }[cena.dataset.label] || (cena.querySelector('.orb circle') ? 'espiral' : cena.querySelector('.col .c') ? 'colunas' : cena.querySelector('a.ir') ? 'cartoes' : 'borda');
+  const formacaoDe = cena => cena.dataset.pontos || { 'Onde apareceu': 'plataformas' }[cena.dataset.label] || (cena.querySelector('.orb circle') ? 'espiral' : cena.querySelector('a.ir') ? 'cartoes' : 'borda');
 
   // se um gráfico falhar, volta o HTML que já estava na página
   function graficoDe(cena, dados, enxame, estagio) {
