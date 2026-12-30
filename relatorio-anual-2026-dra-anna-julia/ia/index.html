@@ -1163,13 +1163,13 @@ window.Viz = (() => {
     },
 
     horario({ horario: d }) {
-      const nota = nome => [{ cor: 'laranja' }, nome + '. 1 ponto = 1 paciente de anúncio no WhatsApp. Horário de funcionamento: segunda a sexta, 8h às 18h; sábado, 8h às 12h.'];
+      const nota = nome => [{ cor: 'laranja' }, nome + '. 1 ponto = 1 paciente de anúncio no WhatsApp. Horário comercial: segunda a sexta, 8h às 18h; sábado, 8h às 12h.'];
       const visao = (nome, fechada) => {
         const conta = f => fechada ? f.fechada : f.n - f.fechada, total = soma(d.faixas, conta), frase = (n, base) => `${n} de ${base} pacientes (${parte(n, base)})`;
         const itens = d.faixas.map(f => ({ n: f.n, nome: f.nome + '\n' + f.horas, valor: conta(f) + ' de ' + f.n, grupo: k => k < f.fechada === fechada, ler: [f.nome + ', ' + f.horas, nome.toLowerCase(), frase(conta(f), f.n)] }));
         return { nome, itens, resumo: [nome, frase(total, d.base)], nota: nota(nome), rotulo: 'Pacientes pelo horário da primeira mensagem, ' + nome.toLowerCase() };
       };
-      return { base: d.base, seletor: 'Situação da clínica na primeira mensagem', apaga: .45, tinta: (x, k) => x.grupo(k) ? [LARANJA, 1, .7] : [CLARO, .25, .7], visoes: [visao('Clínica fechada', true), visao('Clínica aberta', false)] };
+      return { base: d.base, seletor: 'Horário da primeira mensagem', apaga: .45, tinta: (x, k) => x.grupo(k) ? [LARANJA, 1, .7] : [CLARO, .25, .7], visoes: [visao('Fora do horário comercial', true), visao('No horário comercial', false)] };
     },
 
     dias({ dias: l }) {
